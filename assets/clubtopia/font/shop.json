@@ -46,7 +46,7 @@
       "type": "bitmap",
       "file": "clubtopia:ui/shop/card_0.png",
       "ascent": -22,
-      "height": 35,
+      "height": 34,
       "chars": [
         "\ue110"
       ]
@@ -55,7 +55,7 @@
       "type": "bitmap",
       "file": "clubtopia:ui/shop/card_0.png",
       "ascent": -58,
-      "height": 35,
+      "height": 34,
       "chars": [
         "\ue114"
       ]
@@ -64,7 +64,7 @@
       "type": "bitmap",
       "file": "clubtopia:ui/shop/card_1.png",
       "ascent": -22,
-      "height": 35,
+      "height": 34,
       "chars": [
         "\ue111"
       ]
@@ -73,7 +73,7 @@
       "type": "bitmap",
       "file": "clubtopia:ui/shop/card_1.png",
       "ascent": -58,
-      "height": 35,
+      "height": 34,
       "chars": [
         "\ue115"
       ]
@@ -82,7 +82,7 @@
       "type": "bitmap",
       "file": "clubtopia:ui/shop/card_2.png",
       "ascent": -22,
-      "height": 35,
+      "height": 34,
       "chars": [
         "\ue112"
       ]
@@ -91,7 +91,7 @@
       "type": "bitmap",
       "file": "clubtopia:ui/shop/card_2.png",
       "ascent": -58,
-      "height": 35,
+      "height": 34,
       "chars": [
         "\ue116"
       ]
@@ -154,7 +154,7 @@
       "type": "bitmap",
       "file": "clubtopia:ui/shop/buy_off.png",
       "ascent": -76,
-      "height": 18,
+      "height": 16,
       "chars": [
         "\ue104"
       ]

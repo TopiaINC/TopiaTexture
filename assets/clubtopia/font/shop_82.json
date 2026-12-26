@@ -41,8 +41,8 @@
     {
       "type": "bitmap",
       "file": "clubtopia:ui/shop/coin.png",
-      "ascent": -61,
-      "height": 9,
+      "ascent": -60,
+      "height": 12,
       "chars": [
         "\ue130"
       ]
@@ -50,8 +50,8 @@
     {
       "type": "bitmap",
       "file": "clubtopia:ui/shop/star.png",
-      "ascent": -61,
-      "height": 9,
+      "ascent": -60,
+      "height": 12,
       "chars": [
         "\ue131"
       ]

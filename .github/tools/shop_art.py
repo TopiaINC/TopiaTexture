@@ -69,10 +69,11 @@ def sprite(im, x, y, rows, pal):
         for i, c in enumerate(r):
             if c != '.': d.point((x + i, y + j), pal[c])
 
-coin_rows = ['..#####..','.#ooooo#.','#ohhooos#','#ohooods#','#ohoddos#','#ooodoos#','#ooooosd#','.#sssdd#.','..#####..']
-star_rows = ['....#....','...#h#...','...#h#...','####hh###','#hhhhhos#','.#hhhos#.','.#hhoos#.','#hos#sso#','###...###']
-COIN_PAL = {'#': '#7a3a0c', 'o': '#ffc83d', 'h': '#fff1a8', 's': '#e8982a', 'd': '#b8641a'}
-STAR_PAL = {'#': '#5b1d8a', 'o': '#e79bff', 'h': '#ffe3ff', 's': '#b45ae0'}
+def hud_icon(name):
+    """The HUD's own icon: the last 12 columns of its counter bar, without the see-through bar."""
+    im = Image.open(f'assets/minecraft/textures/clubtopia/font/{name}_hud_backdrop.png').convert('RGBA').crop((33, 0, 45, 12))
+    im.putalpha(im.getchannel('A').point(lambda a: 255 if a == 255 else 0))
+    return im
 
 # -- building blocks in the style of the other menus
 def tile(im, x0, y0, x1, y1, pal, lip=2):
@@ -93,6 +94,9 @@ def plate(im, x0, y0, x1, y1):
     d = ImageDraw.Draw(im)
     rect(d, x0, y0, x1, y1, BLACK); rect(d, x0 + 1, y0 + 1, x1 - 1, y1 - 1, STEEL); rect(d, x0 + 1, y0 + 1, x1 - 1, y0 + 1, STEEL_XL)
     rect(d, x0 + 1, y1 - 1, x1 - 1, y1 - 1, STEEL_D); rect(d, x0 + 2, y0 + 2, x1 - 2, y1 - 2, BLACK); rect(d, x0 + 3, y0 + 3, x1 - 3, y1 - 3, PLATE)
+def balance_plates(im):
+    """Coins and stars. 14 px clear inside, for the 12 px HUD icons."""
+    plate(im, 27, 112, 86, 129); plate(im, 89, 112, 148, 129)
 def shelf(d, x0, x1, y):
     rect(d, x0, y, x1, y + 3, BLACK); rect(d, x0 + 1, y + 1, x1 - 1, y + 2, WHITE); rect(d, x0 + 1, y + 1, x0 + 4, y + 2, WINDOW)
 def slot(d, x0, y0, x1, y1):
@@ -130,22 +134,22 @@ def awning(im):
 # -- browse
 im, d = window('SHOP')
 for g in range(3):
-    for y in (41, 77): slot(d, 8 + 54 * g, y, 59 + 54 * g, y + 33)
-plate(im, 27, 114, 148, 128)
+    for y in (41, 77): slot(d, 8 + 54 * g, y, 59 + 54 * g, y + 32)
+balance_plates(im)
 awning(im); im.save(TEX + 'panel.png')
 
 # -- one tab and one card per tab colour
 for n, pal in enumerate((PINK, BLUE, GOLD)):
     im, d = new(52, 15); tile(im, 0, 0, 51, 14, pal); im.save(TEX + f'tab_{n}.png')
-    im, d = new(52, 35); tile(im, 0, 0, 51, 34, pal)
-    for y in range(2, 17):                                   # stepped glow behind the item
+    im, d = new(52, 34); tile(im, 0, 0, 51, 33, pal)
+    for y in range(2, 18):                                   # stepped glow behind the item
         for x in range(2, 50):
             sx, sy = x // 2 * 2 - 25, y // 2 * 2 - 13
             r = sx * sx + sy * sy * 1.4
             if r < 110: d.point((x, y), pal[6])
             elif r < 260: d.point((x, y), pal[5])
-    shelf(d, 4, 47, 17)
-    rect(d, 4, 21, 47, 31, BLACK); rect(d, 5, 22, 46, 30, PLATE); rect(d, 5, 22, 46, 22, '#3f3e50')
+    rect(d, 1, 18, 50, 18, WHITE); rect(d, 1, 18, 4, 18, WINDOW)          # the shelf the item stands on
+    rect(d, 1, 19, 50, 32, pal[3]); rect(d, 3, 19, 48, 32, PLATE); rect(d, 3, 19, 48, 19, BLACK)
     im.save(TEX + f'card_{n}.png')
 im, d = new(52, 15); tile(im, 0, 0, 51, 14, ('#8b9bb4', '#4a5679', '#525f84', '#2e3654', '#262b44')); im.save(TEX + 'tab_off.png')
 for name, flip in (('prev', False), ('next', True)):
@@ -195,11 +199,11 @@ sprite(im, 142, 48, [r.replace('s', 'o').replace('o', 'z') for r in stack], K | 
 rect(d, 76, 38, 99, 61, BLACK); rect(d, 77, 39, 98, 60, STEEL); rect(d, 77, 39, 98, 39, STEEL_XL); rect(d, 77, 60, 98, 60, STEEL_D); rect(d, 78, 40, 97, 59, BLACK); rect(d, 79, 41, 96, 58, '#8b8b8b')
 clear_pts = ((76, 38), (99, 38), (76, 61), (99, 61))
 for p in clear_pts: d.point(p, bands[1])
-plate(im, 17, 63, 158, 75); plate(im, 50, 78, 125, 90)
-button(im, 25, 95, 78, 112, RED, 'CANCEL'); button(im, 97, 95, 150, 112, GREEN, 'BUY')
-plate(im, 27, 114, 148, 126)
+plate(im, 17, 62, 158, 74); plate(im, 50, 76, 125, 93)
+button(im, 25, 95, 78, 110, RED, 'CANCEL'); button(im, 97, 95, 150, 110, GREEN, 'BUY')
+balance_plates(im)
 awning(im); im.save(TEX + 'confirm.png')
-im, d = new(54, 18); button(im, 0, 0, 53, 17, GREY, 'NOT YET'); im.save(TEX + 'buy_off.png')
+im, d = new(54, 16); button(im, 0, 0, 53, 15, GREY, 'NOT YET'); im.save(TEX + 'buy_off.png')
 
 # -- text sheet: white, tinted by the component's colour, with a see-through shadow that suits any tile
 chars = list(GLYPHS); COLS = 8
@@ -208,8 +212,7 @@ sheet, _ = new(COLS * 6, len(chars) // COLS * 6)
 for i, c in enumerate(chars):
     if c != '\0': text(sheet, i % COLS * 6, i // COLS * 6, c, WHITE, (0, 0, 0, 130))
 sheet.save(TEX + 'text.png')
-for name, rows, pal in (('coin', coin_rows, COIN_PAL), ('star', star_rows, STAR_PAL)):
-    im, d = new(9, 9); sprite(im, 0, 0, rows, pal); im.save(TEX + name + '.png')
+for name in ('coin', 'star'): hud_icon(name).save(TEX + name + '.png')
 text_rows = [''.join(chars[i:i + COLS]) for i in range(0, len(chars), COLS)]
 
 # -- fonts. 19 is the ascent that puts a glyph's top edge on the panel's top edge
@@ -218,9 +221,9 @@ def bitmap(f, y, h, *ch): return {'type': 'bitmap', 'file': f'clubtopia:ui/shop/
 def write(name, providers):
     json.dump({'providers': [{'type': 'space', 'advances': SPACES | {' ': 4}}] + providers}, open(FONT + name + '.json', 'w'), indent=2)
 write('shop', [bitmap('panel', 0, 133, '\uE100'), bitmap('confirm', 0, 133, '\uE101'),
-    *(bitmap(f'card_{n}', y, 35, chr(0xE110 + n + 4 * r)) for n in range(3) for r, y in enumerate((41, 77))),
+    *(bitmap(f'card_{n}', y, 34, chr(0xE110 + n + 4 * r)) for n in range(3) for r, y in enumerate((41, 77))),
     *(bitmap(f'tab_{n}', 25, 15, chr(0xE120 + n)) for n in range(3)), bitmap('tab_off', 25, 15, '\uE123'),
-    bitmap('prev', 114, 15, '\uE102'), bitmap('next', 114, 15, '\uE103'), bitmap('buy_off', 95, 18, '\uE104')])
-for y in (30, 65, 67, 82, 101, 118):
-    write(f'shop_{y}', [bitmap('text', y, 6, *text_rows), bitmap('coin', y - 2, 9, '\uE130'), bitmap('star', y - 2, 9, '\uE131')])
+    bitmap('prev', 114, 15, '\uE102'), bitmap('next', 114, 15, '\uE103'), bitmap('buy_off', 95, 16, '\uE104')])
+for y in (30, 64, 66, 82, 100, 118):
+    write(f'shop_{y}', [bitmap('text', y, 6, *text_rows), bitmap('coin', y - 3, 12, '\uE130'), bitmap('star', y - 3, 12, '\uE131')])
 print('narrow glyphs:', {c: len(g.split()[0]) for c, g in GLYPHS.items() if len(g.split()[0]) != 5})

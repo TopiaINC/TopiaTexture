@@ -27,7 +27,7 @@
     {
       "type": "bitmap",
       "file": "clubtopia:ui/shop/text.png",
-      "ascent": -46,
+      "ascent": -47,
       "height": 6,
       "chars": [
         "ABCDEFGH",
@@ -42,7 +42,7 @@
       "type": "bitmap",
       "file": "clubtopia:ui/shop/coin.png",
       "ascent": -44,
-      "height": 9,
+      "height": 12,
       "chars": [
         "\ue130"
       ]
@@ -51,7 +51,7 @@
       "type": "bitmap",
       "file": "clubtopia:ui/shop/star.png",
       "ascent": -44,
-      "height": 9,
+      "height": 12,
       "chars": [
         "\ue131"
       ]
