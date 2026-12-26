@@ -1,0 +1,86 @@
+#!/usr/bin/env python3
+"""Tall glowing blocks, three high: lava lamp, speaker and arrows. Run from the pack root.
+
+    python3 .github/tools/tall_blocks.py
+
+One face is 32 x 96; every block gets its third, all frames under each other. The whole block is drawn at full
+brightness, so the dark parts stay as dark as they are painted. A frame is drawn from f, 0..1 through the loop.
+"""
+import json
+import math; from PIL import Image
+def hx(s): return tuple(int(s[i:i+2],16) for i in (0,2,4))
+def mix(a,b,t): t=max(0,min(1,t)); return tuple(round(a[i]+(b[i]-a[i])*t) for i in range(3))
+W,H=32,96
+def ramp(cs,t): t=max(0,min(.9999,t))*(len(cs)-1); i=int(t); return cs[i] if t-i<.5 else cs[i+1]
+NEON=[hx(c) for c in ('6a18c8','9a30f0','d050ff','ff8cf4','ffd8ff')]
+def frame(p,g,x,y,box=hx('1b1230')):
+    c=box
+    if x in(0,31): c=hx('3a2866') if x==0 else hx('0d0818')
+    if y in(0,95): c=hx('4c3488') if y==0 else hx('0d0818')
+    p[x,y]=c; g[x,y]=0
+def speaker(f):
+    im,gl=Image.new('RGB',(W,H)),Image.new('L',(W,H)); p,g=im.load(),gl.load(); kick=max(0,1-((f*2)%1)*2.2)
+    for y in range(H):
+        for x in range(W):
+            frame(p,g,x,y); d=hx('1b1230')
+            if y in(31,63): p[x,y]=hx('0d0818')
+            if y in(32,64) and 0<x<31: p[x,y]=hx('3a2866')
+            for cy,r in ((48,13.2),(80,13.2),(20,8.2)):
+                q=math.hypot(x-15.5,y-cy+.5); a=math.atan2(y-cy,x-15.5)
+                if q<=r:
+                    big=r>10; k=q/r
+                    if k>.86: p[x,y]=ramp(NEON,.35+.45*kick+.2*(a<-1.2 and a>-2.6)); g[x,y]=255
+                    elif k>.74: p[x,y]=hx('0d0818')
+                    elif k>(.36+.06*kick if big else .4): p[x,y]=mix(hx('30224e'),hx('5a4590'),(.5-(y-cy)/r*.6)*(.6+.4*(int(q)%3>0)))
+                    else: p[x,y]=mix(hx('7c5cc8'),hx('d8c4ff'),.55-(x-15.5+y-cy)/r*1.1) if big else mix(hx('ff70d8'),hx('ffe0ff'),.4-(y-cy)/r); g[x,y]=0 if big else 255
+            if 4<=y<=8 and 4<=x<=27:                                   # little level lights
+                n=(x-4)//4; on=n<2+round(4*(.35+.65*kick)); 
+                if (x-4)%4<3: p[x,y]=(NEON[min(4,1+n//2)] if on else hx('2c1c50')); g[x,y]=255 if on else 0
+            if (x,y) in((3,34),(28,34),(3,61),(28,61),(3,66),(28,66),(3,92),(28,92)): p[x,y]=hx('8c78c0')
+    return im,gl
+def lava(f):
+    im,gl=Image.new('RGB',(W,H)),Image.new('L',(W,H)); p,g=im.load(),gl.load(); T=2*math.pi
+    B=[(15+6*math.sin(T*(f+i*.37)),48+31*math.cos(T*(f+i*.29)),r) for i,r in enumerate((6,4.8,4,3.4,5.2))]+[(16,90,7),(16,6,5)]
+    for y in range(H):
+        for x in range(W):
+            frame(p,g,x,y)
+            if 10<=y<=85 and 4<=x<=27:
+                v=sum(r*r/((x-a)**2+(y-b)**2+.01) for a,b,r in B); edge=min(x-4,27-x); c=ramp([hx(q) for q in('4a14a0','6420c4','8428dc')],y/95+(.12 if (x+y)%2 else 0))
+                if v>1: c=ramp([hx(q) for q in('e83cc8','ff60d8','ff94e4','ffd0f4')],(v-1)*.4)
+                if edge==0: c=mix(c,hx('200850'),.55)
+                if x in(7,8) and 14<y<70 and v<=1: c=mix(c,(255,255,255),.28)
+                p[x,y]=c; g[x,y]=255
+            elif y in(8,9,86,87) and 2<=x<=29: p[x,y]=hx('b878ff') if y in(8,86) else hx('6a3cc0')
+            elif 3<=x<=28 and (y==4 or y==91): p[x,y]=hx('4c3488')
+    return im,gl
+def arrows(f):
+    im,gl=Image.new('RGB',(W,H)),Image.new('L',(W,H)); p,g=im.load(),gl.load()
+    for y in range(H):
+        for x in range(W):
+            frame(p,g,x,y); 
+            if 2<=x<=29 and 2<=y<=93: p[x,y]=hx('120b22')
+            for n in range(6):
+                y0=6+n*15; d=y-y0-abs(x-15.5)*.62
+                if 4<=x<=27 and 0<=d<6: t=(math.cos(2*math.pi*(f*2+n/6*2))+1)/2; e=d<1 or d>=5; p[x,y]=mix(hx('3c1480'),ramp(NEON,.25+.75*t),.25+.75*t) if not e else mix(hx('28105c'),NEON[1],t); g[x,y]=255
+    return im,gl
+
+#        name: (drawing, frames, ticks per frame, blend, note block instrument and notes of bottom, middle, top)
+BLOCKS = {'lava_lamp': (lava, 48, 5, True, 'bit', (9, 10, 11)),
+          'speaker': (speaker, 16, 2, False, 'bit', (3, 4, 5)),
+          'arrows': (arrows, 16, 3, False, 'bit', (6, 7, 8))}
+def main():
+    A = 'assets/clubtopia/'; bs = 'assets/minecraft/blockstates/note_block.json'; d = json.load(open(bs))
+    for name, (fn, n, ticks, blend, inst, notes) in BLOCKS.items():
+        pics = [fn(i / n)[0] for i in range(n)]
+        for k, (part, note) in enumerate(zip(('bottom', 'middle', 'top'), notes)):
+            q = f'{name}_{part}'; o = Image.new('RGB', (32, 32 * n)); y = 64 - 32 * k
+            for i, p in enumerate(pics): o.paste(p.crop((0, y, 32, y + 32)), (0, 32 * i))
+            o.quantize(255, dither=Image.Dither.NONE).convert('RGB').save(f'{A}textures/block/{q}.png', optimize=True)
+            json.dump({'animation': {'frametime': ticks, 'interpolate': blend}}, open(f'{A}textures/block/{q}.png.mcmeta', 'w'), indent=2)
+            side = {s: {'uv': [0, 0, 16, 16], 'texture': '#side', 'cullface': s} for s in ('north', 'south', 'east', 'west')}; end = {s: {'uv': [0, 0, 16, 16], 'texture': '#end', 'cullface': s} for s in ('up', 'down')}
+            json.dump({'parent': 'minecraft:block/block', 'ambientocclusion': False, 'textures': {'particle': '#end', 'side': f'clubtopia:block/{q}', 'end': 'minecraft:block/black_concrete'},
+                       'elements': [{'from': [0, 0, 0], 'to': [16, 16, 16], 'shade': False, 'light_emission': 15, 'faces': side}, {'from': [0, 0, 0], 'to': [16, 16, 16], 'faces': end}]}, open(f'{A}models/block/{q}.json', 'w'), indent=2)
+            json.dump({'model': {'type': 'minecraft:model', 'model': f'clubtopia:block/{q}'}}, open(f'{A}items/{q}.json', 'w'), indent=2)
+            d['variants'][f'instrument={inst},note={note},powered=true'] = {'model': f'clubtopia:block/{q}'}
+    json.dump(d, open(bs, 'w'), separators=(',', ':'))
+if __name__ == '__main__': main()
