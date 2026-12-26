@@ -727,9 +727,9 @@
     },
     {
       "type": "bitmap",
-      "file": "minecraft:clubtopia/images/esc_logo.png",
-      "ascent": 57,
-      "height": 35,
+      "file": "minecraft:clubtopia/images/esc/logo.png",
+      "ascent": 56,
+      "height": 56,
       "chars": [
         "\ue134\ue135"
       ]

@@ -109,7 +109,8 @@ def main():
         start = (w - width(label)) // 2; at, out = start, ''
         if key == 'menu.returnToGame':                                                      # the logo, two letters of 98; on the title it would slide behind the button on small screens
             half = [Image.open(LOGO).convert('RGBA').crop((224 * k, 0, 224 * k + 224, 80)) for k in (0, 1)]; chars = [chr(0xE120 + 20 + k) for k in (0, 1)]
-            new.append({'type': 'bitmap', 'file': LOGO.replace('assets/minecraft/textures/', 'minecraft:'), 'ascent': TEXT_Y + 7 + 44, 'height': 35, 'chars': [''.join(chars)]})
+            tall = Image.new('RGBA', (448, 128)); tall.paste(Image.open(LOGO).convert('RGBA'), (0, 0)); tall.save(IMG + 'logo.png')     # the game refuses the whole font if a picture sits higher than it is tall, so there is empty space under the logo
+            new.append({'type': 'bitmap', 'file': 'minecraft:clubtopia/images/esc/logo.png', 'ascent': 56, 'height': 56, 'chars': [''.join(chars)]})
             for k in (0, 1): x = 4 + 98 * k; out += space(x - at) + chars[k]; at = x + int(.5 + half[k].getbbox()[2] * 35 / 80) + 1
         for name, im, x, y in things:
             ch = chr(0xE120 + count); count += 1; im.save(IMG + name + '.png'); new.append({'type': 'bitmap', 'file': f'minecraft:clubtopia/images/esc/{name}.png', 'ascent': TEXT_Y + 7 - y, 'height': im.height, 'chars': [ch]})
@@ -118,5 +119,6 @@ def main():
     lang['menu.game'] = ' '
     i = next(k for k, p in enumerate(font['providers']) if p['type'] == 'reference')         # before the game's own letters, like the other pictures
     font['providers'][i:i] = new + [{'type': 'space', 'advances': {ch: n for n, ch in spaces.items()}}]
+    assert all(p['ascent'] <= p.get('height', 8) for p in font['providers'] if p['type'] == 'bitmap'), 'the game would refuse this font'
     json.dump(font, open(F, 'w'), indent=2); json.dump(lang, open(L, 'w'), indent=2); open(L, 'a').write('\n')
 if __name__ == '__main__': main()
