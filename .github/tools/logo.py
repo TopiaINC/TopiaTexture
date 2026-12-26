@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Draws the Clubtopia logo in several looks, 255 x 157 like logo.png. Run from the pack root.
+"""Draws the Clubtopia logo in several looks: 255 x 157 like logo.png, and in one line, 224 x 40, like
+esc_logo.png. Run from the pack root.
 
     python3 .github/tools/logo.py <folder>
 
@@ -39,11 +40,11 @@ class Row:
             f = 1 - k * .0022; h = s.hit(s.cx + (x - s.cx) / f, y - (k if s.depth > 0 else -k))
             if h: return k, h[0]
         return None
-def build(rows, face, wall, outline=4, ink='17101f', skip=()):
-    im = Image.new('RGBA', (255, 157)); px = im.load(); solid = set()
+def build(rows, face, wall, outline=4, ink='17101f', skip=(), size=(255, 157)):
+    im = Image.new('RGBA', size); px = im.load(); solid = set()
     for r in rows:
-        for y in range(157):
-            for x in range(255):
+        for y in range(size[1]):
+            for x in range(size[0]):
                 h = r.hit(x, y)
                 if h and (r.word, h[0]) in skip: h = None
                 if h:
@@ -55,12 +56,12 @@ def build(rows, face, wall, outline=4, ink='17101f', skip=()):
     ring(im, outline, c(ink)); return im
 def ring(im, n, col):
     """An outline of n px around everything, corners cut."""
-    a = im.getchannel('A').load(); on = [(x, y) for x in range(255) for y in range(157) if a[x, y]]
+    a = im.getchannel('A').load(); w, h = im.size; on = [(x, y) for x in range(w) for y in range(h) if a[x, y]]
     px = im.load()
     for x, y in on:
         for i in range(-n, n + 1):
             for j in range(-n, n + 1):
-                if abs(i) + abs(j) <= n + n // 2 and 0 <= x + i < 255 and 0 <= y + j < 157 and not px[x + i, y + j][3]: px[x + i, y + j] = col
+                if abs(i) + abs(j) <= n + n // 2 and 0 <= x + i < w and 0 <= y + j < h and not px[x + i, y + j][3]: px[x + i, y + j] = col
 def paste(im, draw):
     """Draws on the big canvas of the pictures, then puts it on the logo."""
     B = Image.new('RGBA', (max(255, W.W), max(157, W.H))); draw(B); im.alpha_composite(B.crop((0, 0, 255, 157)))
@@ -97,7 +98,7 @@ def orbit():
             plus(im, x, y, n, mix(im.getpixel((x, y)), c('ffffff'), .5))
     planet(im, 87, 124, 22)
     return im
-def planet(im, cx, cy, r, q=None):
+def planet(im, cx, cy, r, q=None, ink=4):
     q = q or cs('8a2a10 d8581c ff9a30 ffd05c fff0a4'); L = Image.new('RGBA', im.size); p = L.load(); t = -.42
     def band(front):
         for f, col in ((1.62, 'f4f7ff'), (1.55, 'c4d4e8'), (1.48, 'c4d4e8'), (1.41, '8c9cc0'), (1.34, '6878a0')):
@@ -112,7 +113,7 @@ def planet(im, cx, cy, r, q=None):
             if (x - cx) ** 2 + (y - cy) ** 2 > r * r + r * .6: continue
             s = math.hypot(x - cx + r * .35, y - cy + r * .4) / r + (.12 if (y + round(wave(x, 1.5, 6, 0))) % 11 < 3 else 0)
             p[x, y] = q[4 if s < .32 else 3 if s < .68 else 2 if s < 1.02 else 1 if s < 1.32 else 0]
-    band(True); ring(L, 4, c('17101f')) if L.size == (255, 157) else None
+    band(True); ring(L, ink, c('17101f'))
     im.alpha_composite(L)
 
 def blocks():
@@ -167,5 +168,64 @@ def island():
     im.alpha_composite(letters)
     planet(im, 228, 24, 12, cs('0c3a98 1a62cc 48a0f4 9ce4ff e0f8ff')); planet(im, 25, 128, 11, cs('0c5058 1c8a5c 48b854 a4e464 e4ffb0')); return im
 
+# In one line. The game draws esc_logo.png as two halves of 112 px, so the size has to stay.
+LINE = lambda y0=2, y1=29, top=203, bottom=212, depth=8: [Row('CLUBTOPIA', y0, y1, top, bottom, depth, .75, 111.5)]
+def two(a, b): return lambda n: a if n < 4 else b
+def line(face, wall, rows=None, **k):
+    return build(rows or LINE(), face, lambda r, x, y, d, n: wall(n)[min(len(wall(n)) - 1, (d - 1) * len(wall(n)) // r.depth)], 2, size=(224, 40), **k)
+def bevel(col, edge): return mix(col, c('ffffff'), .7) if edge == 'top' else mix(col, c('200840'), .3) if edge == 'bottom' else col
+WALL = two(cs('46189c 34107a 260a5a'), cs('86124e 660e3e 4a0a30'))
+
+def line_space():
+    a, b = cs('2f6fd8 4a4fd0 7a45dc b454ea ea74ea ffa8ee'), cs('ff9a4a ff7a6a ff5c8c f8459c e034a4 c42aa8')
+    def face(r, x, y, h, edge):
+        t = (y - r.y0) / (r.y1 - r.y0); n = sum(t > q + wave(x, .05, l, p) for q, l, p in ((.16, 13, .3), (.33, 17, 2.1), (.5, 15, 4.4), (.67, 18, 1.2), (.84, 14, 3.3)))
+        return bevel(two(a, b)(h[0])[n], edge)
+    im = line(face, WALL, skip={('CLUBTOPIA', 5)}); r, row, used = random.Random(4), LINE()[0], []
+    for _ in range(4000):
+        x, y = r.randrange(6, 218), r.randrange(5, 28)
+        if 122 < x < 164 or any(abs(x - i) + abs(y - j) < 13 for i, j in used): continue
+        if all(row.hit(x + i, y + j) for i in (-2, 0, 2) for j in (-2, 0, 2)): used.append((x, y)); plus(im, x, y, 1, mix(im.getpixel((x, y)), c('ffffff'), .5))
+    row = LINE()[0]; mid = 111.5 + ((row.at[5][1] + 4) / row.units - .5) * 208
+    planet(im, round(mid), 19, 12, ink=2); return im
+
+def line_blocks():
+    """Cells of the grid are the blocks, too small for brick lines: tones only."""
+    def face(r, x, y, h, edge):
+        n, u, v = h; a, b = int(u), int(v); g = LET[r.word[n]]; purple = n < 4
+        col = (cs('7a46d2 8450de 8c5ae6 9664ee') if purple else cs('4e6cdc 5878e6 6082ee 6a8cf4'))[int(W.h(a, b, n + 3) * 3.99)]
+        top = b
+        while top > 0 and g[top - 1][a] == '#': top -= 1
+        deep, hang = v - top, 1.5 + 1.5 * W.h(int(u * 1.4), n, top)
+        if deep < hang:
+            q = cs('ffd0f8 ff96ea f667d6 d83cbc') if purple else cs('d6fff4 8cf5e0 48d8cc 20a8b4')
+            return q[0] if deep < .37 else q[3] if deep > hang - .4 else q[1] if W.h(x, y, n) > .6 else q[2]
+        return bevel(col, edge if edge == 'bottom' else '')
+    return line(face, two(cs('32186a 26124e 1a0c3a'), cs('18246a 121b50 0c1236')))
+
+def line_classic():
+    """Today's colours with clear light: a bright band on top, a wave through the middle."""
+    a, b = cs('c86cff a63cf6 8a24e0 7016c4'), cs('ff86cc ff4aae ec2890 c81874')
+    def face(r, x, y, h, edge):
+        t = (y - r.y0) / (r.y1 - r.y0); n = 0 if t < .16 else 1 if t < .5 + wave(x, .06, 11, 0) else 2 if t < .84 else 3
+        return bevel(two(a, b)(h[0])[n], edge)
+    return line(face, WALL)
+
+def line_badge():
+    """White and gold on a strip of night sky."""
+    im = Image.new('RGBA', (224, 40)); p = im.load(); bg = cs('17408a 1c2b5e 40296f 7642ba c062dc')
+    for y in range(40):
+        for x in range(224):
+            cut = max(0, 8 - min(x, 223 - x) - min(y, 39 - y)); e = min(x, 223 - x, y, 39 - y)
+            if cut > 0: continue
+            if min(x, 223 - x) + min(y, 39 - y) < 11: e = min(e, min(x, 223 - x) + min(y, 39 - y) - 8)
+            t = y / 40; n = sum(t > q + wave(x, .06, l, s) for q, l, s in ((.2, 21, .3), (.42, 27, 2.1), (.62, 24, 4.4), (.82, 29, 1.2)))
+            p[x, y] = c('17101f') if e < 1 else (c('ffd0f8') if y < 20 else c('e271e4')) if e < 2 else bg[n]
+    a, b = cs('ffffff f4eaff dcc4ff b894ff'), cs('fff2b0 ffd860 ffb83c f4882c')
+    def face(r, x, y, h, edge): return bevel(ramp(two(a, b)(h[0]), (y - r.y0) / (r.y1 - r.y0) + wave(x, .04, 12, 0)), edge)
+    letters = line(face, two(cs('9034d8 6a22ac'), cs('c03468 8c2454')), [Row('CLUBTOPIA', 7, 29, 172, 178, 5, .8, 111.5)], ink='1c1038')
+    for x, y, n in ((13, 11, 1), (207, 30, 1), (17, 32, 1), (212, 17, 1)): plus(im, x, y, n, c('ffaef0'))
+    im.alpha_composite(letters); return im
+
 os.makedirs(OUT, exist_ok=True)
-for f in (orbit, blocks, crew, island): f().save(f'{OUT}/{f.__name__}.png')
+for f in (orbit, blocks, crew, island, line_space, line_blocks, line_classic, line_badge): f().save(f'{OUT}/{f.__name__}.png')
