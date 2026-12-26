@@ -43,15 +43,15 @@ def lava(f):
     B=[(15+6*math.sin(T*(f+i*.37)),48+31*math.cos(T*(f+i*.29)),r) for i,r in enumerate((6,4.8,4,3.4,5.2))]+[(16,90,7),(16,6,5)]
     for y in range(H):
         for x in range(W):
-            frame(p,g,x,y); p[x,y]=hx('4a2068') if y==0 or x==0 else hx('0d0714') if y==95 or x==31 else hx('1a1024')
+            frame(p,g,x,y); p[x,y]=hx('5c2080') if y==0 or x==0 else hx('0d0714') if y==95 or x==31 else hx('1a1024')
             if 10<=y<=85 and 4<=x<=27:
-                v=sum(r*r/((x-a)**2+(y-b)**2+.01) for a,b,r in B); edge=min(x-4,27-x); c=ramp([hx(q) for q in('44165f','521c76','64268c')],y/95)
-                if v>1: c=ramp([hx(q) for q in('8c3cb8','aa58d8','c884f0','e6bcff')],(v-1)*.4)
-                if edge==0: c=mix(c,hx('220a34'),.55)
+                v=sum(r*r/((x-a)**2+(y-b)**2+.01) for a,b,r in B); edge=min(x-4,27-x); c=ramp([hx(q) for q in('5c1690','7418ac','9020c4')],y/95)
+                if v>1: c=ramp([hx(q) for q in('d83cd0','f064e0','fc98f0','ffdcfa')],(v-1)*.4)
+                if edge==0: c=mix(c,hx('2c0c44'),.55)
                 if x in(7,8) and 14<y<70 and v<=1: c=mix(c,hx('d8a8f4'),.3)
                 p[x,y]=c; g[x,y]=255
-            elif y in(8,9,86,87) and 2<=x<=29: p[x,y]=hx('a45cc8') if y in(8,86) else hx('5e2a7c')
-            elif 3<=x<=28 and (y==4 or y==91): p[x,y]=hx('4a2068')
+            elif y in(8,9,86,87) and 2<=x<=29: p[x,y]=hx('c860e8') if y in(8,86) else hx('7a2ca0')
+            elif 3<=x<=28 and (y==4 or y==91): p[x,y]=hx('5c2080')
     return im,gl
 def arrows(f):
     im,gl=Image.new('RGB',(W,H)),Image.new('L',(W,H)); p,g=im.load(),gl.load()
