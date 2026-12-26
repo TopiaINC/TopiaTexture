@@ -209,6 +209,15 @@
     },
     {
       "type": "bitmap",
+      "file": "minecraft:clubtopia/images/signs/shop_backdrop.png",
+      "ascent": 64,
+      "height": 67,
+      "chars": [
+        "\ue817"
+      ]
+    },
+    {
+      "type": "bitmap",
       "file": "minecraft:clubtopia/images/selector/select.png",
       "ascent": 32,
       "height": 80,
