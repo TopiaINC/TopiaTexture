@@ -3,11 +3,11 @@
 
     python3 shop_backdrop.py [preview folder]
 
-252 x 140, 28 px per block, with a stepped top. It is a font glyph, and those stop at 256 px.
-Light comes from the upper left, where the big planet is. Everything is drawn back to front; each thing is
-its own layer that gets a 1px dark outline.
-In the game the shopkeeper hides x 103-149 from y 66, their yellow name sits at x 83-171, y 52-79 (keep
-that dark and calm), and the planters hide x 0-27 and 224-251 from y 57.
+252 x 180, 36 px per block, with one step at the top. It is a font glyph, and those stop at 256 px.
+Light comes from the upper left. Everything is drawn back to front; each thing is its own layer that
+gets a 1px dark outline.
+In the game the shopkeeper hides x 89-158 from y 125, their yellow name sits at x 89-169, y 105-117:
+keep x 84-174, y 98-122 plain violet.
 """
 import math
 import random
@@ -16,7 +16,7 @@ from pathlib import Path
 
 from PIL import Image, ImageDraw
 
-W, H = 252, 140
+W, H = 252, 180
 OUT_FILE = Path(__file__).resolve().parents[2] / "assets/minecraft/textures/clubtopia/images/signs/shop_backdrop.png"
 
 
@@ -43,6 +43,7 @@ STONE = cs("34488c 5c74b4 90a8dc d8e8ff")
 BLUE = cs("1d2a78 2c4bb5 4a80e6 95c4ff")
 RED = cs("7a1a3c b52a3f e84c4c ff9180")
 MINT = cs("127c84 20b09c 58e0b4 b8ffdc")
+AUTUMN = cs("b04428 ec8028 ffc838 fff48c")
 LIME = cs("0e7068 22b060 7ce850 e0ff80")
 AQUA = cs("1470b8 20a4e4 5cdcff b8f8ff")
 VIOLET = cs("4a1f8c 7434c4 a45cf0 d9a8ff")
@@ -224,12 +225,8 @@ SPR = {
     "party": (["....w....", "...www...", "....p....", "...ppo...", "...pyo...", "..yppoo..", "..ppyoo..", ".ppppooo.",
                ".yywwyyw."],
               {"w": CREAM[3], "p": PINK[2], "o": PINK[1], "y": GOLD[2]}),
-    "cowboy": (["...ll.mm...", "...lmmmd...", "...mmmmd...", "...yyyyo...", "l..mmmdd..m", "lmmmmmmmmdd", "..mmmmddd.."],
-               {"l": WOOD[3], "m": WOOD[2], "d": WOOD[1], "y": GOLD[2], "o": GOLD[1]}),
     "wizard": ([".....bb..", "....bbcc.", "....bbc..", "...bbyc..", "...bbbc..", "..byybcc.", "..bybbcc.", "ooooooooo"],
                {"b": VIOLET[2], "c": VIOLET[1], "y": GOLD[3], "o": VIOLET[1]}),
-    "beanie": (["...ww...", "..tttu..", ".tttttu.", ".ttttuu.", "wvwvwvwv", "wvwvwvwv"],
-               {"w": CREAM[3], "v": CREAM[1], "t": TEAL[2], "u": TEAL[1]}),
     "star": ([".....l.....", "....lyo....", "....lyo....", "llyyyyyyyyo", ".yyKyyyKyo.", "..yprrpyo..", "..yyyyyyo..",
               ".lyyyyyyyo.", ".lyo...yyo.", ".oo.....oo."],
              {"l": GOLD[3], "y": GOLD[2], "o": GOLD[1], "K": K, "p": PINK[3], "r": WOOD[1]}),
@@ -426,12 +423,12 @@ def stripes(L, cx, cy, r, rows, tilt):
 def sky(im):
     """Space in large hard bands: mint on the left, navy and violet in the middle, pink on the right."""
     L = Layer()
-    base = [9, 24, 40, 55, 70, 86, 108, 136, 163, 181, 199, 217, 236]
+    base = [20, 35, 50, 64, 78, 92, 110, 134, 152, 170, 187, 205, 226]
     cuts = []
     for b, x in enumerate(base):
         rnd = random.Random(70 + b)
-        knots = [x + 9 + rnd.randint(-3, 3), x + rnd.randint(-8, 8), x + rnd.randint(-8, 8), x + rnd.randint(-7, 7), x - 5, x - 9]
-        at = [0, 22, 44, 66, 92, H]
+        knots = [x + 11 + rnd.randint(-3, 3)] + [x + rnd.randint(-7, 7) for _ in range(3)] + [x - 6, x - 9]
+        at = [0, 22, 46, 70, 96, H]
         row = []
         for (y0, y1), (k0, k1) in zip(zip(at, at[1:]), zip(knots, knots[1:])):
             row += [k0 + (k1 - k0) * (y - y0) / (y1 - y0) for y in range(y0, y1)]
@@ -441,11 +438,11 @@ def sky(im):
             L.px(x, y, SKY[sum(x > row[y] for row in cuts)])
     rnd = random.Random(12)
     p = L.p
-    for _ in range(90):
-        x, y = rnd.randrange(4, W - 4), rnd.randrange(4, 66)
+    for _ in range(100):
+        x, y = rnd.randrange(4, W - 4), rnd.randrange(4, 84)
         L.px(x, y, mix(p[x, y], c("f4e6ff"), rnd.choice((.3, .5, .85))))
-    for x, y, big in ((90, 8, 0), (128, 33, 1), (161, 10, 1), (64, 21, 0), (190, 20, 1), (48, 33, 0), (172, 46, 1), (196, 38, 0),
-                      (241, 36, 1), (152, 45, 0), (30, 34, 1)):
+    for x, y, big in ((43, 9, 0), (84, 8, 1), (124, 9, 0), (134, 27, 1), (204, 11, 1), (38, 28, 0), (80, 40, 0), (118, 40, 0), (190, 34, 0),
+                      (152, 57, 1), (92, 73, 1), (241, 52, 1), (172, 72, 0), (128, 76, 0)):
         o = p[x, y]
         L.dots(c("ffffff"), (x, y))
         L.dots(mix(o, c("ffffff"), .6), (x + 1, y), (x - 1, y), (x, y + 1), (x, y - 1))
@@ -455,43 +452,43 @@ def sky(im):
     # comet
     L = Layer()
     tail = cs("3c2a9c 5a48d0 8c86f4 d8e4ff")
-    for i in range(24):
-        w = 3 - i // 7
+    for i in range(27):
+        w = 3 - i // 8
         for j in range(-(w // 2), w - w // 2):
-            L.px(136 + i, 48 - i // 3 + j, tail[max(0, 3 - i // 6 - (j != 0))])
-    L.rows(132, 45, [".www.", "wwwwb", "wwwbb", "wwbbb", ".bbb."], {"w": c("ffffff"), "b": c("a4ecff")})
+            L.px(97 + i, 33 - i // 2 + j, tail[max(0, 3 - i // 7 - (j != 0))])
+    L.rows(93, 31, [".www.", "wwwwb", "wwwbb", "wwbbb", ".bbb."], {"w": c("ffffff"), "b": c("a4ecff")})
     put(im, L)
-    # a warm giant with weather bands, and its two moons
+    # a warm giant with weather bands, and the small moons
     L = Layer()
     a, b, d = cs("7a1f58 c4483c ff8a3c ffc470"), cs("8a3050 e07a4c ffc06c fff0b0"), cs("6a1650 a83048 e85a48 ff9870")
-    stripes(L, 105, 21, 13, [b, a, b, d, b, a, d], .32)
-    L.dots(c("fff0b0"), (110, 24), (111, 24), (112, 24), (111, 23))
+    stripes(L, 160, 29, 16, [b, a, b, d, a, b, d, a], .32)
+    L.dots(c("fff0b0"), *[(x, 34) for x in range(163, 168)], *[(x, 33) for x in range(164, 167)])
     put(im, L.ink())
-    L = Layer()
-    L.ball(125, 13, 4, 4, cs("1a6aa8 2fb4d8 84f0ec e8ffff"))
-    put(im, L.ink())
-    L = Layer()
-    L.ball(213, 40, 5.4, 5.4, cs("3a1f9c 5a48e0 86a0ff d0f0ff"))
-    L.dots(c("5a48e0"), (212, 39), (213, 39), (215, 42), (211, 42))
-    put(im, L.ink())
-    cloud(im, 58, 26, 1, ICE)
-    cloud(im, 4, 62, 2, ICE)
-    cloud(im, 88, 33, 0, LILAC)
-    cloud(im, 136, 27, 1, DUSK)
-    cloud(im, 168, 22, 0, LILAC, True)
-    cloud(im, 207, 46, 0, ROSE)
-    cloud(im, 212, 58, 2, ROSE, True)
+    for x, y, r, ramp in ((185, 13, 4, cs("1a6aa8 2fb4d8 84f0ec e8ffff")), (207, 37, 6.4, cs("3a1f9c 5a48e0 86a0ff d0f0ff"))):
+        L = Layer()
+        L.ball(x, y, r, r, ramp)
+        if r > 5:
+            L.dots(ramp[1], (205, 36), (206, 36), (205, 37), (209, 39), (210, 39), (206, 41))
+        put(im, L.ink())
+    cloud(im, 40, 9, 1, ICE)
+    cloud(im, 58, 46, 0, ICE, True)
+    cloud(im, 0, 64, 2, ICE)
+    cloud(im, 92, 13, 1, DUSK)
+    cloud(im, 126, 39, 0, LILAC)
+    cloud(im, 100, 60, 1, DUSK, True)
+    cloud(im, 176, 45, 1, ROSE)
+    cloud(im, 217, 27, 0, ROSE, True)
+    cloud(im, 154, 66, 2, LILAC, True)
 
 
 def far(im):
-    """Cloud banks and ledges. The one behind the name stays deep violet."""
-    bank(im, [(0, 74), (16, 70), (34, 66), (60, 70), (90, 76)], cs("0c55a4 1484cc 2cb4e4 9cf4ff"))
-    bank(im, [(78, 66), (90, 60), (102, 56), (116, 52), (134, 55), (148, 59), (160, 62), (176, 66)], cs("1c0c54 280f66 34147a 50229c"), 4)
-    bank(im, [(90, 74), (100, 70), (116, 67), (128, 70), (144, 73), (156, 76), (168, 80)], cs("261066 34157c 42208e 5c30ac"), 4)
-    bank(im, [(150, 82), (160, 79), (172, 70), (190, 62), (214, 66), (228, 62), (244, 58)], cs("7414a4 a41cb8 d43acc ff86e4"))
-    bank(im, [(96, 86), (108, 83), (124, 81), (140, 84), (156, 88)], cs("4c1490 6c1ca8 8c2cc0 c050e0"), 3)
-    bank(im, [(96, 91), (112, 94), (122, 90), (138, 93), (150, 97)], cs("a41cb0 cc34bc f05ccc ff9ce4"), 3)
-    bank(im, [(96, 101), (106, 99), (120, 102), (134, 99), (146, 103)], cs("e04cbc ff78c8 ffa4d4 ffdcec"), 3)
+    """Cloud banks. Behind the name lies one plain violet hill."""
+    bank(im, [(0, 88), (12, 84), (60, 86), (74, 82), (88, 86), (100, 92)], cs("0c55a4 1484cc 2cb4e4 9cf4ff"))
+    bank(im, [(92, 86), (104, 81), (118, 77), (138, 80), (152, 84), (164, 87)], cs("4c1490 6c1ca8 8c2cc0 c050e0"), 4)
+    bank(im, [(158, 90), (166, 84), (176, 79), (190, 74), (210, 78), (224, 72), (240, 68)], cs("7414a4 a41cb8 d43acc ff86e4"))
+    bank(im, [(66, 100), (74, 96), (86, 92), (104, 89), (126, 91), (144, 88), (160, 92), (174, 95), (184, 99)], cs("2a0f6a 2a0f6a 38188a 6a3cc8"), 4)
+    bank(im, [(70, 131), (84, 127), (100, 124), (126, 126), (150, 124), (170, 128)], cs("8c1cac b428bc e44cc8 ff9ce4"), 3)
+    bank(im, [(70, 136), (90, 132), (112, 130), (134, 132), (152, 130), (172, 134)], cs("e04cbc ff78c8 ffa4d4 ffdcec"), 3)
 
 
 SEA = cs("1636a0 1f56d0 3c8cf4 a4e0ff")
@@ -499,54 +496,104 @@ CYAN = cs("0f7cc0 18acd8 4cdcec d4ffff")
 DEEP = cs("142880 1c3cac 2c60d8 74b8ff")
 
 
+def pane(im, x, y, w=3, hh=4):
+    """A small lit window."""
+    L = Layer()
+    L.rect(x, y, x + w - 1, y + hh - 1, GLOW[2])
+    L.rect(x, y, x + w - 2, y + hh // 2, GLOW[3])
+    put(im, L.ink())
+
+
+def lighthouse(im, cx, y0, y1):
+    """A striped tower that leans a little and wears a violet cap."""
+    L = Layer()
+    for y in range(y0, y1 + 1):
+        t = (y - y0) / (y1 - y0)
+        half = 5 + 3 * t
+        for x in range(math.ceil(cx - half), int(cx + half) + 1):
+            u = (x - cx) / half
+            ramp = (CREAM, PINK)[int((y - y0 + 2 - 2 * u * u) // 8) % 2]
+            L.px(x, y, ramp[3 if u < -.55 else 2 if u < .15 else 1 if u < .7 else 0])
+    put(im, L.ink())
+    pane(im, cx - 2, y0 + 12)
+    pane(im, cx, y0 + 30)
+    L = Layer()
+    L.rect(cx - 7, y0 - 2, cx + 7, y0, WOOD[2])
+    L.rect(cx - 7, y0 - 2, cx + 7, y0 - 2, WOOD[3])
+    L.rect(cx - 4, y0 - 9, cx + 4, y0 - 3, GLOW[2])
+    L.rect(cx - 3, y0 - 9, cx - 1, y0 - 3, GLOW[3])
+    L.rect(cx + 3, y0 - 9, cx + 4, y0 - 3, GLOW[1])
+    L.rect(cx + 1, y0 - 9, cx + 1, y0 - 3, WOOD[1])
+    put(im, L.ink())
+    L = Layer()
+    for i, w in enumerate((0, 1, 2, 4, 5, 6)):
+        y = y0 - 15 + i
+        L.rect(cx - w, y, cx + w, y, VIOLET[2])
+        L.rect(cx - w, y, cx - w // 2, y, VIOLET[3])
+        L.line([(cx + (w + 1) // 2, y), (cx + w, y)], VIOLET[1])
+    L.rect(cx, y0 - 18, cx, y0 - 16, GOLD[2])
+    put(im, L.ink())
+
+
 def ledges(im):
-    """Blue terraces with colourful houses."""
-    bank(im, [(98, 113), (128, 110), (154, 113)], SEA, 3)
-    house(im, 104, 104, 9, 9, 7, ORANGE, BLUE, 2)
-    house(im, 139, 101, 9, 9, 7, RED, VIOLET, 6)
-    house(im, 122, 104, 8, 6, 5, ORANGE, PINK, 4)
-    for x, y in ((107, 104), (142, 101), (125, 104)):
-        L = Layer()
-        L.rect(x, y, x + 2, y + 3, GLOW[3])
-        L.rect(x + 2, y + 2, x + 2, y + 3, GLOW[2])
-        put(im, L.ink())
-    bank(im, [(166, 84), (171, 78), (176, 74), (212, 78), (222, 84), (252, 84)], SEA)
-    leaves(im, [(214, 68, 7), (217, 61, 6), (212, 60, 6), (215, 55, 5)], LIME, 3)
-    house(im, 177, 54, 18, 20, 13, ORANGE, MINT, 1)
-    lit_window(im, 183, 55, 6, 8, arch=True)
-    chimney(im, 198, 37)
-    bank(im, [(210, 108), (222, 104), (236, 107)], CYAN)
-    house(im, 226, 84, 16, 20, 12, ORANGE, AQUA, 3)
-    lit_window(im, 231, 87, 6, 8)
+    """Terraces with colourful houses, from far to near."""
+    bank(im, [(176, 100), (179, 92), (184, 87), (222, 90), (230, 94)], SEA)
+    leaves(im, [(181, 80, 6), (179, 73, 5), (184, 74, 5)], LIME, 3)
+    house(im, 189, 66, 17, 20, 13, ORANGE, MINT, 1)
+    lit_window(im, 195, 67, 5, 8, arch=True)
+    chimney(im, 210, 50)
+    bank(im, [(216, 113), (224, 109), (246, 111)], DEEP)
+    lighthouse(im, 236, 67, 110)
+    # a hamlet across the plain, beside the shopkeeper
+    bank(im, [(66, 139), (92, 136), (110, 134), (128, 137), (152, 133), (184, 137)], SEA, 3)
+    leaves(im, [(95, 132, 4), (99, 134, 3)], LIME, 7)
+    house(im, 114, 132, 7, 5, 5, ORANGE, MINT, 5)
+    house(im, 101, 129, 9, 8, 6, ORANGE, BLUE, 1)
+    leaves(im, [(136, 133, 4), (140, 129, 5), (143, 133, 4)], AUTUMN, 8)
+    house(im, 160, 130, 9, 8, 7, RED, VIOLET, 3)
+    house(im, 149, 133, 7, 7, 5, ORANGE, PINK, 4)
+    for x, y in ((104, 130), (163, 131), (151, 134)):
+        pane(im, x, y)
+    bank(im, [(222, 143), (232, 139)], CYAN)
+    house(im, 233, 121, 13, 17, 12, ORANGE, AQUA, 3)
+    pane(im, 237, 123, 5, 6)
 
 
 def island(im):
     """A small house on a floating rock."""
     L = Layer()
-    for y in range(53, 66):
-        d = y - 53
-        l, r = 5 + d * 2 // 3 + (d > 6) * 2, 27 - d - (d > 4) * 2
+    for y in range(47, 60):
+        d = y - 47
+        l, r = 6 + d * 2 // 3 + (d > 6) * 2, 31 - d - (d > 4) * 2
         for x in range(l, r + 1):
-            L.px(x, y, SEA[3 if d == 0 else 2 if d < 3 else 1 if x < 14 - d // 3 else 0])
+            L.px(x, y, SEA[3 if d == 0 else 2 if d < 3 else 1 if x < 17 - d // 3 else 0])
     put(im, L.ink())
-    house(im, 9, 43, 11, 9, 7, ORANGE, PINK, 2)
+    house(im, 10, 37, 11, 9, 7, ORANGE, PINK, 2)
+    pane(im, 14, 38, 4, 5)
+
+
+def flow(im, spans):
+    """Short ripples: a light line with a darker one under it."""
     L = Layer()
-    L.rect(13, 44, 16, 48, GLOW[3])
-    L.rect(15, 46, 16, 48, GLOW[2])
-    L.line([(12, 49), (17, 49)], CREAM[3])
-    put(im, L.ink())
+    for x, y, n in spans:
+        L.rect(x, y, x + n, y, c("d4f6ff"))
+        L.rect(x + 3, y + 1, x + n + 4, y + 1, c("5cb4ff"))
+    put(im, L)
+
+
+def ground_back(im):
+    bank(im, [(0, 142), (20, 139), (70, 141), (92, 143), (116, 141), (146, 143), (170, 141), (186, 138), (232, 142)], SEA, 3)
 
 
 def ground(im):
     """Blue ground that flows to the front in light and dark steps."""
-    bank(im, [(0, 116), (30, 119), (100, 117), (132, 119), (160, 116), (206, 118)], SEA, 3)
-    bank(im, [(0, 124), (22, 126), (96, 124), (112, 122), (130, 124), (146, 127), (160, 129), (204, 126), (226, 123)], CYAN, 3)
-    bank(im, [(0, 133), (26, 131), (70, 133), (98, 130), (114, 128), (124, 130), (138, 133), (156, 135), (200, 132), (220, 130)], DEEP, 2)
-    L = Layer()
-    for x, y, n in ((102, 126, 8), (134, 128, 7), (116, 121, 9), (145, 122, 8), (104, 134, 11), (128, 136, 9), (24, 129, 9), (208, 129, 9), (148, 131, 6)):
-        L.rect(x, y, x + n, y, c("a4e0ff"))
-        L.rect(x + 3, y + 1, x + n + 3, y + 1, c("3c8cf4"))
-    put(im, L)
+    bank(im, [(0, 152), (14, 150), (72, 149), (80, 147), (94, 149), (118, 147), (136, 149), (156, 151), (172, 149), (182, 147), (230, 149), (240, 151)],
+         CYAN, 3)
+    bank(im, [(0, 164), (22, 162), (40, 160), (58, 158), (78, 156), (100, 154), (122, 152), (142, 154), (154, 157), (168, 159), (196, 161), (222, 163),
+              (238, 161)], SEA, 4)
+    bank(im, [(0, 168), (30, 170), (62, 172), (96, 170), (112, 167), (128, 165), (150, 163), (172, 165), (188, 168), (206, 170), (234, 168)], CYAN, 4)
+    bank(im, [(0, 173), (24, 171), (48, 174), (92, 176), (126, 174), (146, 171), (164, 173), (190, 175), (216, 173), (236, 171)], DEEP, 2)
+    flow(im, ((46, 165, 7), (84, 151, 8), (104, 160, 9), (156, 168, 9), (92, 165, 6), (160, 154, 7), (202, 154, 6), (198, 165, 7), (6, 158, 5)))
 
 
 def house(im, x, y, w, hh, ridge, roof, wall, seed=0):
@@ -605,186 +652,169 @@ def hot_air(im, cx, cy, r=13):
 def hat_shop(im):
     """Our shop: a purple house that wears the shopkeeper's felt hat as its roof."""
     L = Layer()
-    L.box(30, 62, 102, 131, bricks(PLUM, 8, 4, 2))
-    L.box(30, 123, 102, 131, bricks(STONE, 10, 5, 4))
-    for x in (30, 99):
-        L.rect(x, 62, x + 3, 131, WOOD[2])
-        L.rect(x, 62, x, 131, WOOD[3])
-        L.rect(x + 3, 62, x + 3, 131, WOOD[1])
-        L.dots(WOOD[0], (x + 1, 82), (x + 2, 83), (x + 1, 111), (x + 2, 100), (x + 1, 124))
+    L.box(18, 90, 73, 149, bricks(PLUM, 8, 4, 2))
+    L.box(18, 142, 73, 149, bricks(STONE, 9, 4, 4))
+    for x in (18, 71):
+        L.rect(x, 90, x + 2, 149, WOOD[2])
+        L.rect(x, 90, x, 149, WOOD[3])
+        L.rect(x + 2, 90, x + 2, 149, WOOD[1])
+        L.dots(WOOD[0], (x + 1, 112), (x + 1, 129), (x + 1, 144))
     put(im, L.ink())
     shop_window(im)
     shop_door(im)
-    awning(im, 27, 84, 73, 81, 4, 9, ORANGE, CREAM)
+    awning(im, 16, 57, 98, 104, 3, 7, ORANGE, CREAM)
     # brim, seen a little from below
     L = Layer()
-    L.poly([(20, 58), (110, 58), (111, 65), (100, 69), (80, 71), (50, 71), (32, 69), (21, 65)], FELT[0])
-    L.poly([(15, 54), (21, 55), (36, 60), (65, 63), (94, 60), (110, 55), (116, 53), (113, 60), (98, 65), (66, 67), (34, 65), (18, 61)], FELT[1])
-    L.line([(16, 56), (35, 62), (65, 65), (92, 62)], FELT[2])
-    L.line([(15, 54), (21, 55), (36, 60), (65, 63), (94, 60), (110, 55), (116, 53)], FELT[3])
+    L.poly([(16, 87), (76, 87), (75, 92), (67, 95), (57, 97), (35, 97), (25, 95), (17, 92)], FELT[0])
+    L.poly([(12, 83), (16, 84), (26, 88), (46, 91), (66, 88), (76, 84), (80, 82), (78, 88), (68, 92), (46, 94), (24, 92), (14, 88)], FELT[1])
+    L.line([(13, 85), (26, 90), (46, 93), (64, 90)], FELT[2])
+    L.line([(12, 83), (16, 84), (26, 88), (46, 91), (66, 88), (76, 84), (80, 82)], FELT[3])
     put(im, L.ink())
     # crown, tipped to one side: the right half stands higher than the left
     L = Layer()
-    top = [(40, 41), (45, 36), (54, 34), (61, 35), (66, 34), (72, 28), (80, 25), (87, 27)]
-    crown = [(35, 59), (37, 48)] + top + [(91, 39), (95, 59), (80, 62), (65, 63), (50, 62)]
+    top = [(27, 70), (31, 66), (37, 64), (43, 65), (46, 64), (51, 60), (57, 58), (62, 60)]
+    crown = [(24, 88), (25, 78)] + top + [(65, 70), (68, 88), (57, 90), (46, 91), (35, 90)]
 
     def felt(x, y):
-        s = (x - 37) / 56 + (y - 40) * .004
+        s = (x - 26) / 41 + (y - 68) * .004
         k = 3 if s < .1 else 2 if s < .5 else 1 if s < .84 else 0
-        if h(x // 2, y, 7) > .93:
+        if h(x // 2, y, 7) > .94:
             k = max(0, k - 1)
         return FELT[k]
     L.tex(crown, felt)
     L.line(top, FELT[3])
-    L.poly([(62, 36), (67, 35), (74, 29), (73, 35), (69, 42), (66, 46), (64, 41)], FELT[0])
-    L.line([(75, 30), (74, 36), (70, 42), (67, 46)], FELT[3])
-    L.tex([(36, 50), (50, 53), (65, 54), (80, 53), (93, 50), (95, 58), (80, 61), (65, 62), (50, 61), (35, 58)],
-          lambda x, y: ORANGE[2 if x < 68 and h(x // 3, y // 3, 3) < .9 else 1])
-    L.line([(36, 50), (50, 53), (65, 54), (80, 53), (93, 50)], ORANGE[3])
-    L.line([(35, 58), (50, 61), (65, 62), (80, 61), (95, 58)], ORANGE[0])
-    L.line([(36, 49), (50, 52), (65, 53), (80, 52), (93, 49)], INK)
+    L.poly([(44, 66), (48, 64), (52, 62), (51, 67), (48, 73), (46, 75), (44, 71)], FELT[0])
+    L.line([(53, 62), (52, 67), (49, 72), (47, 75)], FELT[3])
+    L.tex([(24, 80), (35, 82), (46, 83), (57, 82), (67, 80), (68, 86), (57, 89), (46, 90), (35, 89), (24, 86)],
+          lambda x, y: ORANGE[2 if x < 48 else 1])
+    L.line([(24, 80), (35, 82), (46, 83), (57, 82), (67, 80)], ORANGE[3])
+    L.line([(24, 86), (35, 89), (46, 90), (57, 89), (68, 86)], ORANGE[0])
+    L.line([(25, 79), (35, 81), (46, 82), (57, 81), (66, 79)], INK)
     put(im, L.ink())
-    # buckle
     L = Layer()
-    L.rect(70, 52, 78, 61, GOLD[2])
-    L.rect(70, 52, 78, 52, GOLD[3])
-    L.rect(70, 52, 70, 61, GOLD[3])
-    L.rect(78, 53, 78, 61, GOLD[1])
-    L.rect(72, 54, 76, 59, ORANGE[0])
-    L.rect(74, 55, 74, 58, GOLD[1])
+    L.rect(50, 81, 57, 89, GOLD[2])
+    L.rect(50, 81, 57, 81, GOLD[3])
+    L.rect(50, 81, 50, 89, GOLD[3])
+    L.rect(57, 82, 57, 89, GOLD[1])
+    L.rect(52, 83, 55, 87, ORANGE[0])
     put(im, L.ink())
-    lit_window(im, 49, 39, 8, 8, arch=True)
+    lit_window(im, 34, 69, 6, 7, arch=True)
     # the yellow feather
     L = Layer()
-    for i in range(21):
-        cx = 41 - round(9 * (i / 20) ** 1.6)
-        w = round(3 * math.sin(math.pi * (.12 + .86 * i / 21)))
+    for i in range(19):
+        cx = 28 - round(9 * (i / 18) ** 1.6)
+        w = round(2.6 * math.sin(math.pi * (.12 + .86 * i / 19)))
         for x in range(cx - w, cx + w + 1):
-            L.px(x, 56 - i, GOLD[3 if x < cx else 2 if x > cx else 1])
-        if i % 5 == 3:
-            L.px(cx + w, 56 - i, GOLD[1])
+            L.px(x, 85 - i, GOLD[3 if x < cx else 2 if x > cx else 1])
     put(im, L.ink())
 
 
 def shop_window(im):
-    x0, x1, y0, y1 = 37, 80, 88, 118
+    x0, x1, y0, y1 = 23, 54, 108, 137
     L = Layer()
-    L.rect(x0 - 2, y0 - 2, x1 + 2, y1 + 2, WOOD[2])
-    L.rect(x0 - 2, y0 - 2, x0 - 2, y1 + 2, WOOD[3])
-    L.rect(x1 + 2, y0 - 2, x1 + 2, y1 + 2, WOOD[1])
+    L.rect(x0 - 1, y0 - 1, x1 + 1, y1 + 1, WOOD[2])
+    L.rect(x1 + 1, y0 - 1, x1 + 1, y1 + 1, WOOD[1])
 
     def warm(x, y):
-        d = math.hypot((x - 58) * .8, y - 93)
-        return GLOW[3 if d < 9 else 2 if d < 17 else 1 if d < 25 else 0]
+        d = math.hypot((x - 38) * .9, y - 112)
+        return GLOW[3 if d < 8 else 2 if d < 15 else 1 if d < 22 else 0]
     L.box(x0, y0, x1, y1, warm)
-    for y in (104, 118):
-        L.rect(x0, y, x1, y, WOOD[2])
-        L.rect(x0, y + 1, x1, y + 1, WOOD[0])
+    L.rect(x0, 122, x1, 122, WOOD[2])
+    L.rect(x0, 123, x1, 123, WOOD[0])
     put(im, L.ink())
-    for n, x, y in (("tophat", 38, 98), ("crown", 48, 99), ("wizard", 59, 96), ("cowboy", 70, 97)):
+    for n, x, y in (("tophat", 24, 116), ("crown", 34, 117), ("wizard", 45, 114)):
         spr(im, n, x, y)
-    for n, x, y in (("star", 37, 108), ("bunny", 50, 106), ("octo", 60, 110), ("bear", 71, 106)):
+    for n, x, y in (("star", 23, 128), ("bunny", 35, 126), ("bear", 45, 126)):
         spr(im, n, x, y)
     L = Layer()
-    L.rect(33, 120, 84, 122, WOOD[3])
-    L.rect(33, 122, 84, 122, WOOD[1])
+    L.rect(20, 139, 57, 141, WOOD[3])
+    L.rect(20, 141, 57, 141, WOOD[1])
     put(im, L.ink())
 
 
 def shop_door(im):
     L = Layer()
-    L.poly([(86, 130), (86, 88), (88, 85), (95, 85), (97, 88), (97, 130)], WOOD[3])
-    L.tex([(88, 130), (88, 89), (89, 87), (94, 87), (95, 89), (95, 130)], planks(TEAL, 4, 3))
-    L.rect(88, 90, 94, 101, WOOD[1])
-    L.rect(89, 91, 93, 100, GLOW[2])
-    L.rect(89, 91, 90, 95, GLOW[3])
-    L.rect(91, 91, 91, 100, WOOD[1])
-    L.rect(88, 105, 94, 105, TEAL[0])
-    L.rect(88, 118, 94, 118, TEAL[0])
-    L.dots(GOLD[3], (94, 110))
-    L.dots(GOLD[1], (94, 111))
+    L.poly([(59, 148), (59, 108), (61, 105), (67, 105), (69, 108), (69, 148)], WOOD[3])
+    L.tex([(61, 148), (61, 109), (62, 107), (66, 107), (67, 109), (67, 148)], planks(TEAL, 3, 3))
+    L.rect(61, 111, 67, 121, WOOD[1])
+    L.rect(62, 112, 66, 120, GLOW[2])
+    L.rect(62, 112, 63, 116, GLOW[3])
+    L.rect(64, 112, 64, 120, WOOD[1])
+    L.rect(61, 125, 67, 125, TEAL[0])
+    L.rect(61, 138, 67, 138, TEAL[0])
+    L.dots(GOLD[3], (66, 130))
     put(im, L.ink())
     L = Layer()
-    L.rect(84, 129, 99, 132, STONE[2])
-    L.rect(84, 129, 99, 129, STONE[3])
+    L.rect(57, 148, 72, 151, STONE[2])
+    L.rect(57, 148, 72, 148, STONE[3])
     put(im, L.ink())
 
 
 def stall(im):
     """The plushie stall with its keeper, a frog in a felt hat."""
-    x0, x1 = 157, 205
+    x0, x1 = 184, 226
     L = Layer()
-    L.box(x0 + 2, 80, x1 - 2, 113, planks(cs("2c1a68 40268c 5434a8 6c48c8"), 5, 8))
+    L.box(x0 + 2, 100, x1 - 2, 126, planks(cs("2c1a68 40268c 5434a8 6c48c8"), 5, 8))
     put(im, L.ink())
-    glow(im, 181, 95, [(24, .14), (16, .22), (9, .3)], c("ff9a4a"), only=lambda x, y: x0 + 2 < x < x1 - 2 and 80 < y < 113)
+    glow(im, 205, 112, [(22, .14), (15, .22), (9, .3)], c("ff9a4a"), only=lambda x, y: x0 + 2 < x < x1 - 2 and 100 < y < 126)
+    spr(im, "frog", 198, 106)
     L = Layer()
-    for a, b in ((x0 + 3, 172), (191, x1 - 3)):
-        L.rect(a, 101, b, 102, WOOD[2])
-        L.rect(a, 101, b, 101, WOOD[3])
-    put(im, L.ink())
-    spr(im, "octo", 162, 93)
-    spr(im, "beanie", 193, 95)
-    spr(im, "frog", 174, 91)
-    L = Layer()
-    for x in (x0, x1 - 3):
-        L.rect(x, 80, x + 3, 133, WOOD[2])
-        L.rect(x, 80, x, 133, WOOD[3])
-        L.rect(x + 3, 80, x + 3, 133, WOOD[1])
-    L.box(x0 - 1, 116, x1 + 1, 134, planks(WOOD, 6, 5))
-    L.rect(x0 - 3, 112, x1 + 3, 115, WOOD[3])
-    L.rect(x0 - 3, 115, x1 + 3, 115, WOOD[1])
+    for x in (x0, x1 - 2):
+        L.rect(x, 100, x + 2, 146, WOOD[2])
+        L.rect(x, 100, x, 146, WOOD[3])
+        L.rect(x + 2, 100, x + 2, 146, WOOD[1])
+    L.box(x0 - 1, 128, x1 + 1, 146, planks(WOOD, 6, 5))
+    L.rect(x0 - 2, 125, x1 + 2, 128, WOOD[3])
+    L.rect(x0 - 2, 128, x1 + 2, 128, WOOD[1])
     put(im, L.ink())
     L = Layer()
-    edge = [(163, 123), (169, 128), (175, 123), (181, 130), (187, 123), (193, 128), (199, 123)]
-    L.poly([(163, 114)] + edge + [(199, 114)], BLUE[1])
+    edge = [(190, 135), (195, 140), (200, 135), (205, 142), (210, 135), (215, 140), (220, 135)]
+    L.poly([(190, 127)] + edge + [(220, 127)], BLUE[1])
     L.line(edge, GOLD[2])
-    L.line([(163, 114), (199, 114)], BLUE[3])
-    L.rows(178, 117, ["...g...", "ggggggg", ".ggggg.", ".gg.gg."], {"g": GOLD[2]})
-    for x in (168, 194):
-        L.dots(GOLD[2], (x, 119), (x + 1, 120), (x, 121), (x - 1, 120))
+    L.line([(190, 127), (220, 127)], BLUE[3])
+    L.rows(202, 130, ["...g...", "ggggggg", ".ggggg.", ".gg.gg."], {"g": GOLD[2]})
+    for x in (195, 215):
+        L.dots(GOLD[2], (x, 131), (x + 1, 132), (x, 133), (x - 1, 132))
     put(im, L.ink())
-    spr(im, "jar", 190, 101)
-    spr(im, "star", 160, 102)
-    awning(im, x0 - 5, x1 + 5, 73, 81, 5, 9, PINK, CREAM)
-    spr(im, "bird", 194, 65)
+    spr(im, "octo", 188, 117)
+    spr(im, "jar", 213, 114)
+    awning(im, x0 - 4, x1 + 4, 93, 100, 4, 7, PINK, CREAM)
+    spr(im, "lantern", 179, 106)
+    spr(im, "bird", 212, 85)
 
 
-def balloon_stand(im):
-    """Balloons tied to a barrel."""
-    bunch = ((228, 91, 6, BLUE), (216, 90, 6, RED), (227, 79, 5, GOLD), (218, 78, 5, VIOLET))
-    for back in (bunch[2:], bunch[:2]):
-        for x, y, r, ramp in back:
-            balloon(im, x, y, r, ramp, to=(222, 114))
-    L = Layer()
-    for y in range(112, 132):
-        b = round(1.6 * math.sin((y - 112) / 19 * math.pi))
-        for x in range(215 - b, 230 + b):
-            s = (x - 215 + b) / (15 + 2 * b)
-            if y in (115, 116, 126, 127):
-                L.px(x, y, STONE[3 if s < .2 else 2 if s < .6 else 1])
-            else:
-                L.px(x, y, WOOD[0 if (x - 215) % 4 == 3 else 3 if s < .12 else 2 if s < .5 else 1])
-    L.rect(216, 112, 228, 113, WOOD[0])
-    put(im, L.ink())
+def shade(im, x0, x1, y):
+    """The shadow of something that stands on the ground, longer on the right."""
+    p = im.load()
+    for j, (a, b) in enumerate(((0, 2), (-1, 5), (0, 6), (3, 5))):
+        for x in range(x0 + a, x1 + b + 1):
+            if 0 <= x < W:
+                p[x, y - 1 + j] = mix(p[x, y - 1 + j], c("0c1450"), .55)
 
 
 def front(im):
-    leaves(im, [(5, 126, 9), (15, 125, 9), (24, 129, 7)], LEAF, 5)
-    leaves(im, [(247, 110, 10), (238, 116, 8), (244, 126, 11), (233, 129, 7)], LEAF, 6)
-    crate(im, 27, 120, 14, 13, 1)
-    crate(im, 42, 123, 12, 10, 2)
-    spr(im, "party", 27, 111)
-    spr(im, "pot", 87, 122)
-    spr(im, "gift", 43, 115)
-    spr(im, "hog", 64, 117)
-    spr(im, "coon", 207, 115)
-    crate(im, 205, 125, 15, 9, 3)
+    leaves(im, [(12, 150, 6), (5, 146, 7), (5, 154, 5)], LEAF, 5)
+    leaves(im, [(238, 151, 5), (246, 146, 7), (246, 153, 6)], LEAF, 11)
+    for a, b, y in ((13, 25, 163), (28, 39, 166), (45, 51, 153), (66, 77, 170), (178, 192, 170), (214, 226, 167), (233, 240, 170)):
+        shade(im, a, b, y)
+    crate(im, 13, 151, 13, 12, 1)
+    crate(im, 28, 155, 12, 11, 2)
+    spr(im, "party", 15, 141)
+    spr(im, "gift", 29, 146)
+    spr(im, "pot", 44, 145)
+    balloon(im, 81, 131, 5, RED, to=(65, 164))
+    spr(im, "hog", 63, 152)
+    spr(im, "coon", 180, 150)
+    crate(im, 178, 160, 15, 11, 3)
+    crate(im, 214, 157, 13, 11, 4)
+    spr(im, "star", 215, 147)
+    spr(im, "bunny", 233, 158)
 
 
 def frame(im):
     """Cuts the stepped shape and lays the 3px frame on its edge."""
     def inside(x, y):
-        return 0 <= x < W and 0 <= y < H and (y >= 28 or (y >= 14 and 56 <= x <= 195) or 84 <= x <= 167)
+        return 0 <= x < W and 0 <= y < H and (y >= 18 or 36 <= x <= 215)
     p = im.load()
     a, b = c("6a7a9e"), c("3e4968")
     for y in range(H):
@@ -802,21 +832,23 @@ def scene():
     im = Image.new("RGBA", (W, H), INK)
     sky(im)
     far(im)
-    hot_air(im, 234, 45, 11)
+    hot_air(im, 62, 28, 11)
     ledges(im)
-    ground(im)
+    ground_back(im)
     island(im)
-    leaves(im, [(6, 92, 9), (20, 94, 9), (13, 82, 10), (8, 108, 9), (21, 110, 9)], LEAF, 4)
+    L = Layer()
+    L.poly([(7, 146), (8, 124), (11, 124), (12, 146)], WOOD[1])
+    L.line([(8, 146), (9, 124)], WOOD[3])
+    put(im, L.ink())
+    leaves(im, [(6, 122, 6), (14, 122, 5), (10, 113, 7), (8, 106, 5)], AUTUMN, 4)
     hat_shop(im)
-    spr(im, "cat", 59, 20)
-    balloon_stand(im)
+    spr(im, "cat", 36, 51)
     stall(im)
-    spr(im, "lantern", 153, 88)
-    spr(im, "lantern", 203, 88)
+    ground(im)
     front(im)
-    for x, y, r, ramp in ((147, 14, 6, RED), (136, 12, 5, GOLD), (158, 27, 5, TEAL), (180, 24, 5, VIOLET)):
+    for x, y, r, ramp in ((112, 47, 6, RED), (122, 60, 5, GOLD), (99, 60, 5, TEAL), (143, 66, 5, VIOLET)):
         balloon(im, x, y, r, ramp, 10, 1 if x % 2 else -1)
-    spr(im, "mouse", 175, 38)  # it holds on to the violet balloon
+    spr(im, "mouse", 138, 80)  # it holds on to the violet balloon
     frame(im)
     return im
 
