@@ -284,16 +284,37 @@ def player(im, x, y, who, near, far, legs, flip=False, held=None):
     im.alpha_composite(F, (max(0, x), y - 39), (max(0, -x), 0))
 STAND = (((19, 33), (19, 36)), ((25, 33), (25, 36)))
 STRIDE = (((19, 33), (16, 36)), ((25, 33), (28, 36)))
+KNEE = (((19, 33), (18, 36)), ((25, 32), (30, 31), (30, 34)))
 def crown(im, x, y): L = W.Layer(); L.rows(x, y, *GOODS['king']); W.put(im, L.ink(INKY))
 
+def cargo(im, x, y, w, h, ramp):
+    """A cargo crate: light top edge, dark right side, a band with a lock."""
+    L = W.Layer(); r, b = x + w - 1, y + h - 1
+    L.rect(x, y, r, b, ramp[2]); L.rect(r - 3, y, r, b, ramp[1]); L.rect(x, y, r, y, ramp[3]); L.rect(x, b, r, b, ramp[1]); L.rect(x, y + 3, r, y + 3, ramp[1])
+    for a in (x + 3, r - 8) if w > 18 else (): L.rect(a, y + 4, a + 1, b - 1, ramp[3]); L.rect(a + 2, y + 4, a + 2, b - 1, ramp[1])
+    m = x + (w - 4) // 2; L.rect(m - 1, y + 2, m + 1, y + 5, W.GOLD[2]); L.rect(m - 1, y + 2, m + 1, y + 2, W.GOLD[3]); L.px(m, y + 4, W.GOLD[0])
+    W.put(im, L.ink(INKY))
+def open_slots(im, x, y, n):
+    """n open item slots in one white frame. x, y is the first item place, the next ones are 18 px apart."""
+    d = ImageDraw.Draw(im); r = x + 18 * n - 4
+    rect(d, x - 3, y - 4, r + 3, y + 20, BLACK); rect(d, x - 4, y - 3, r + 4, y + 19, BLACK)
+    rect(d, x - 3, y - 3, r + 3, y + 18, WHITE); rect(d, x - 3, y + 18, r + 3, y + 18, STEEL_XL); rect(d, x - 2, y + 19, r + 2, y + 19, STEEL_XL); rect(d, x - 3, y + 20, r + 3, y + 20, BLACK)
+    for a in range(x, x + 18 * n, 18): rect(d, a - 1, y - 1, a + 15, y + 15, '#5b5b66'); rect(d, a, y, a + 15, y + 15, '#8b8b8b'); rect(d, a, y + 16, a + 15, y + 16, '#b4b4bc')
+
 def sell_scene():
-    """A deal in space: an astronaut offers a crown, our shopkeeper pays in gold. 87 x 84."""
+    """Two sellers below the three slots: one lifts a crown up to them, one waves from the cargo. 87 x 84."""
     im = sky(87, 84, 0)
-    ringed(im, 72, 24, 7, MINTY); ringed(im, 9, 24, 4, FIRE, False)
-    platform(im, 3, 83, 73, OCEAN, 5, (12, 74), 90)
-    player(im, -4, 66, 'keeper', ((17, 27), (13, 30), (16, 33)), ((27, 27), (33, 25), (37, 23)), STAND, False, lambda F: F.alpha_composite(hud_icon('coin'), (34, 11)))
-    player(im, 39, 72, 'astro', ((17, 27), (12, 28), (10, 25)), ((27, 27), (33, 23), (34, 14)), STRIDE, True, lambda F: crown(F, 30, 4))
-    platform(im, 4, 42, 57, FIRE, 11)
+    ringed(im, 78, 33, 6, MINTY, False); ringed(im, 6, 27, 3.6, FIRE, False)
+    platform(im, 3, 83, 76, OCEAN, 5)
+    cargo(im, 34, 62, 22, 13, BERRY)
+    L = W.Layer()                                             # the heap of coins in the open upper crate
+    for x, y, n in ((44, 47, 3), (41, 49, 9), (40, 51, 12)):
+        L.rect(x, y, x + n, y + 1, W.GOLD[2]); L.rect(x, y, x + n, y, W.GOLD[3])
+        for a in range(x + 2, x + n, 3): L.rect(a, y, a, y + 1, W.GOLD[1])
+    W.put(im, L.ink(INKY))
+    cargo(im, 39, 53, 15, 8, MINTY)
+    player(im, -6, 75, 'phones', ((17, 27), (12, 27), (10, 24)), ((27, 27), (34, 23), (36, 14)), KNEE, False, lambda F: crown(F, 32, 4))
+    player(im, 43, 75, 'astro', ((17, 27), (11, 25), (8, 17)), ((27, 27), (31, 29), (34, 29)), STRIDE, True)
     return im.crop((0, 0, 87, 84))
 
 def list_scene():
@@ -379,7 +400,7 @@ def goods_tile(im, y0, y1, pal, label):
     return y1 - 7
 
 im, d = window('MARKETPLACE')
-tile(im, 8, 24, 96, 112, ORBIT); im.paste(sell_scene(), (9, 26))
+tile(im, 8, 24, 96, 112, ORBIT); im.paste(sell_scene(), (9, 26)); open_slots(im, 26, 42, 3)
 text(im, 53 - width('SELL ITEMS') // 2, 29, 'SELL ITEMS', WHITE, '#0c1a48')
 button(im, 8, 114, 96, 129, RED, 'MY LISTINGS')
 y = goods_tile(im, 24, 58, LIME, 'HATS')
