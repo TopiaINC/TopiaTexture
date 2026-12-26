@@ -473,6 +473,60 @@
     },
     {
       "type": "bitmap",
+      "file": "clubtopia:ui/shop/trade.png",
+      "ascent": 19,
+      "height": 133,
+      "chars": [
+        "\ueb10"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "clubtopia:ui/shop/trade_left.png",
+      "ascent": 19,
+      "height": 133,
+      "chars": [
+        "\ueb11"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "clubtopia:ui/shop/trade_right.png",
+      "ascent": 19,
+      "height": 133,
+      "chars": [
+        "\ueb12"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "clubtopia:ui/shop/trade_in_1.png",
+      "ascent": 19,
+      "height": 133,
+      "chars": [
+        "\ueb13"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "clubtopia:ui/shop/trade_in_2.png",
+      "ascent": 19,
+      "height": 133,
+      "chars": [
+        "\ueb14"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "clubtopia:ui/shop/trade_in_3.png",
+      "ascent": 19,
+      "height": 133,
+      "chars": [
+        "\ueb15"
+      ]
+    },
+    {
+      "type": "bitmap",
       "file": "minecraft:clubtopia/ui/trade/headers.png",
       "ascent": 19,
       "height": 54,

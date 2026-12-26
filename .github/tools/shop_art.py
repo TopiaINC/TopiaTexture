@@ -526,10 +526,14 @@ def big_button(im, y0, y1, colours, points):
     W.put(im, L)
 big_button(im, 60, 93, GREEN, ((0, 4), (1, 5), (2, 6), (3, 7), (4, 6), (5, 5), (6, 4), (7, 3), (8, 2)))
 big_button(im, 95, 129, RED, [(i, i) for i in range(9)] + [(8 - i, i) for i in range(9)])
-im.save(TEX + 'trade.png')
-im, d = new(24, 24); face_frame(d, 4, 4, (GREEN[0], GREEN[1], GREEN[3], '#1c4a34')); im.save(TEX + 'trade_ready.png')
-for n in (1, 2, 3):
-    im, d = window(f'TRADING IN {n}'); im.crop((21, 0, 155, 16)).save(TEX + f'trade_in_{n}.png')
+# One whole picture per state: the plugin can then swap the title of an open window, which takes a single glyph.
+def trade_state(name, ready, title=None):
+    out = im.copy()
+    if title: out.paste(window(title)[0].crop((21, 0, 155, 16)), (21, 0))
+    for x in ready: face_frame(ImageDraw.Draw(out), x, FACE_Y, (GREEN[0], GREEN[1], GREEN[3], '#1c4a34'))
+    out.save(TEX + name + '.png')
+trade_state('trade', ()); trade_state('trade_left', FACE_X[:1]); trade_state('trade_right', FACE_X[1:])
+for n in (1, 2, 3): trade_state(f'trade_in_{n}', FACE_X, f'TRADING IN {n}')
 
 # -- text sheet: white, tinted by the component's colour, with a see-through shadow that suits any tile
 chars = list(GLYPHS); COLS = 8
