@@ -726,6 +726,96 @@
       ]
     },
     {
+      "type": "bitmap",
+      "file": "minecraft:clubtopia/images/esc_logo.png",
+      "ascent": 57,
+      "height": 35,
+      "chars": [
+        "\ue134\ue135"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:clubtopia/images/esc/dj.png",
+      "ascent": 20,
+      "height": 28,
+      "chars": [
+        "\ue120"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:clubtopia/images/esc/party.png",
+      "ascent": 22,
+      "height": 30,
+      "chars": [
+        "\ue121"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:clubtopia/images/esc/climber.png",
+      "ascent": 22,
+      "height": 31,
+      "chars": [
+        "\ue122"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:clubtopia/images/esc/astro.png",
+      "ascent": 28,
+      "height": 37,
+      "chars": [
+        "\ue123"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:clubtopia/images/esc/froggy.png",
+      "ascent": 25,
+      "height": 33,
+      "chars": [
+        "\ue124"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:clubtopia/images/esc/star.png",
+      "ascent": 28,
+      "height": 36,
+      "chars": [
+        "\ue125"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:clubtopia/images/esc/box.png",
+      "ascent": -11,
+      "height": 48,
+      "chars": [
+        "\ue126"
+      ]
+    },
+    {
+      "type": "space",
+      "advances": {
+        "\ue140": -55,
+        "\ue141": -1,
+        "\ue142": -207,
+        "\ue143": 174,
+        "\ue144": -160,
+        "\ue145": -36,
+        "\ue146": 7,
+        "\ue147": 75,
+        "\ue148": -104,
+        "\ue149": -70,
+        "\ue14a": 168,
+        "\ue14b": -220,
+        "\ue14c": -144
+      }
+    },
+    {
       "type": "reference",
       "id": "minecraft:include/space"
     },

@@ -1,0 +1,81 @@
+"""The guests on the ESC menu: small players with a cube head, all drawn here. Everyone is drawn looking to the right in a 48 x 48 field:
+head at 16-29 / 12-23, body at 18-26 / 24-30, feet down to row 36. people() gives name: (picture, left, top) of the cut out figure in that field."""
+import os, sys
+from PIL import Image
+sys.dont_write_bytecode = True
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import shop_backdrop as W
+c, cs, mix = W.c, W.cs, W.mix
+INKY = c('150a2c')
+SKIN = {'light': cs('a05a54 d48a74 fcc4a0'), 'tan': cs('8a4a44 bc7458 e8a27c'), 'brown': cs('4c242c 7c4034 a8644a'), 'gold': cs('b8641a f0a024 ffd444')}
+FRINGE = ['SSSShHHHHHhhhh', 'SSSShhHHHHhhhh', 'SSSShhhhhhhhhh', 'SSSShhhhhhhhhh', 'sSSShhhfhhhhfh', 'sSSshhffhhffff', 'ssddhfffffffff', '.dddfKffffffKf', '.dddfKffffffKf', '..ddffffffffff', '..ddfpffffffpf', '...ggggggggggg']
+SIDE   = ['SSSShhhHHHHhhh', 'SSSShhHHHHhhhh', 'SSSShhhhhhhhhh', 'SSSShhhhhhhhhf', 'sSSShhhhhhffff', 'sSSShhhhffffff', 'sSSshhffffffff', 'sSddhKffffffKf', 'sSddfKffffffKf', 'ssddffffffffff', 'ss.dfpffffffpf', 's..ggggggggggg']
+SPIKES = ['..S.HH..H..h..', '.SSSHHhHHhhhh.', 'SSSShHHhhhhhhh', 'SSSShhhhhhhhhh', 'sSSShhfhhfhhfh', 'sSSsfhffhffhff', 'ssddffffffffff', '.dddfKffffffKf', '.dddfKffffffKf', '..ddffffffffff', '..ddfpffffffpf', '...ggggggggggg']
+def limb(L, pts, w, ramp, end, at):
+    path, cells = [], {}
+    for (ax, ay), (bx, by) in zip(pts, pts[1:]):
+        n = max(abs(bx - ax), abs(by - ay)); path += [(round(ax + (bx - ax) * i / n), round(ay + (by - ay) * i / n)) for i in range(n)]
+    path.append(pts[-1])
+    for i, (x, y) in enumerate(path):
+        for a in range(w):
+            for b in range(w): cells[x + a, y + b] = end if i >= len(path) * at else ramp
+    for (x, y), q in cells.items(): L.px(x, y, q[2 if (x, y - 1) not in cells else 0 if (x, y + 1) not in cells else 1])
+def person(head, hair, skin, body, sleeve, leg, shoe, near, far, legs, back=None, front=None, cuff=.6, hand=None, hood=False):
+    F = Image.new('RGBA', (W.W, W.H)); s = SKIN[skin]; h = cs(hair); hand = cs(hand) if hand else s
+    def layer(fn):
+        if fn: L = W.Layer(); fn(L); W.put(F, L.ink(INKY))
+    layer(back); layer(lambda L: limb(L, far, 2, cs(sleeve), hand, cuff))
+    def mid(L):
+        for g in legs: limb(L, g, 3, cs(leg), cs(shoe), .62)
+        rows, pal = body; L.rows(18, 24, rows, {k: c(v) for k, v in pal.items()})
+    layer(mid)
+    face = lambda L: L.rows(16, 12, head, dict(s=h[0], S=h[1], h=h[2], H=h[3], d=s[1], f=s[2], g=s[1], p=mix(s[2], c('ff5a8c'), .45), K=INKY))
+    if hood: layer(lambda L: (face(L), front(L)))                                             # a hood is one piece with the face, so no dark edge covers the eyes
+    else: layer(face); layer(front)
+    layer(lambda L: limb(L, near, 3, cs(sleeve), hand, cuff)); return F.crop((0, 0, 48, 48))
+STAND = (((18, 31), (18, 34)), ((23, 31), (23, 34))); SWING = (((18, 31), (16, 35)), ((23, 30), (28, 33))); STEP = (((18, 31), (16, 34)), ((23, 31), (25, 34)))
+JACKET = ['nnnmmwwmm', 'nnnmMwwMm', 'nnnmMwwMm', 'nnnmmwwmm', 'nnnmmwwmm', 'kkktttttt', 'kkktttttt']
+SHIRT = ['nnnmMMMMm', 'nnnmmMMmm', 'nnnmyyymm', 'nnnmmymmm', 'nnnmmmmmm', 'kkktttttt', 'kkktttttt']
+SUIT = ['nnnmwrwmm', 'nnnmMwMmm', 'nnnmmwmmm', 'nnnmmymmm', 'nnnmmmmmm', 'kkktttttt', 'kkktttttt']
+SPACE = ['nnnmmmmmm', 'nnnwwwwww', 'nnnwwbrww', 'nnnwwwwww', 'oooOOyOOO', 'nnnwwwwww', 'nnnmmmmmm']
+def headphones(L): L.rect(18, 11, 28, 11, c('e8ecff')); L.rect(18, 12, 28, 12, c('9ca4d0')); L.rect(18, 12, 18, 16, c('9ca4d0')); L.rows(16, 16, ['pPPp', 'PwPp', 'PPPq', 'pPPq', '.qq.'], dict(p=c('e83c90'), P=c('ff70b8'), w=c('ffe0f4'), q=c('981c64')))
+def bow(L): L.rows(12, 9, ['yy...yy', 'Yyy.yyo', 'YyyRyyo', 'yyy.yyo', 'oo...oo'], dict(y=c('ffc838'), Y=c('fff09a'), o=c('dd8f1e'), R=c('ff5a8c')))
+def ponytail(L): limb(L, ((14, 15), (11, 18), (10, 24), (7, 28)), 4, cs('6a2098 9c3cd8 c878ff'), cs('8430c0 b45cf0 e0a8ff'), .6)
+def cap(L): L.rows(14, 9, ['..ggGGGGGGGGgg..', '.gggGGGGGGGGGggg', '.gggGGGwwGGGGggg', 'dgggGGGGGGGGGggg', 'dddddddddddddddd'], dict(g=c('1c9c8c'), G=c('34d0b4'), w=c('ffffff'), d=c('106a6c')))
+def frog_hood(L):
+    L.rows(14, 6, ['..aaa.....aaa...', '.aWWWa...aWWWa..', '.aWKWa...aWKWa..', '.aaaaaggaaaaaag.', 'dgggaaGGGGGGGGgg', 'dgggGGGGGGGGGGgg', 'dgggGGGGGGGGGGgg', 'dgggGGGGGGGGGGgg', 'dgggGG........gg', 'dggG...........g', 'dggG...........g', 'dggG...........g', 'dggG...........g', '.dgG...........g', '.dgG...........g', '.ddG..........gg', '..dgggggggggggg.'],
+           dict(a=c('58cc60'), g=c('2c9450'), G=c('48b85c'), d=c('1c6848'), W=c('ffffff'), K=INKY))
+def helmet(L):
+    L.rows(14, 9, ['....wwwwwwwwwww...', '..mmWWWWWWWWWWww..', '.mmmwwwwwwwwwwwww.', 'nmmmw...........w.', 'nmmmw...........w.', 'nmmmw...........w.', 'nmmmw...........w.', 'nmmmw...........w.', 'nmmmw...........w.', 'nmmmw...........w.', 'nmmmw...........w.', 'nmmmw...........w.', 'nnmmw...........w.', '.nnmwwwwwwwwwwwww.', '..nnmmmmmmmmmmmm..'],
+           dict(w=c('d8dcf0'), W=c('ffffff'), m=c('a4a8cc'), n=c('6c70a0')))
+    L.line(((17, 9), (17, 5)), c('a4a8cc')); L.rect(16, 3, 18, 5, c('ff5a8c')); L.px(16, 3, c('ffc0d8'))
+def tank(L): L.rect(13, 24, 17, 31, c('f08428')); L.rect(13, 24, 17, 25, c('ffc05c')); L.rect(13, 28, 17, 28, c('a84818'))
+STARHEAD = ['......l.......', '.....lyy......', '.....lyyo.....', '....lyyyo.....', 'lllllyyyyyoooo', '.lyyyyyyyyyyo.', '..lyKyyyyKyo..', '..lyKyyyyKyo..', '..lyypKKpyyo..', '.llyyyyyyyyo..', '.lyyyo..oyyoo.', '.lyo......oyo.']
+def balloon(L):
+    L.ball(36.5, 9, 5.5, 6.5, cs('8c1c78 d83cb0 ff70d0 ffc0f0')); L.rect(36, 16, 37, 16, c('8c1c78')); L.line(((36, 17), (35, 20), (35, 26)), c('e8dcff'))
+WHO = {
+ 'dj':     dict(head=SPIKES, hair='0c4c7c 1674b0 28b0e4 80e8ff', skin='tan', body=(JACKET, dict(n='7a1460', m='c42c90', M='f060bc', w='fff0fa', k='1c1c48', t='34347c')), sleeve='8c1c70 c42c90 f060bc', leg='1c1c48 34347c 4c4ca4', shoe='b0b4d0 e4e8f8 ffffff',
+                near=((16, 25), (13, 27), (13, 29)), far=((27, 25), (31, 23), (32, 19)), legs=STAND, front=headphones),
+ 'party':  dict(head=SIDE, hair='5a1a88 8430c0 b45cf0 e0a8ff', skin='light', body=(SHIRT, dict(n='b06014', m='f0a024', M='ffd860', y='ffffff', k='b06014', t='ffc838')), sleeve='d88018 ffc838 ffe88c', leg='c87460 f4b090 fcc4a0', shoe='981c64 e83c90 ff70b8',
+                near=((16, 25), (12, 24), (11, 20)), far=((27, 25), (30, 27), (31, 29)), legs=STEP, back=ponytail, front=bow, cuff=.4),
+ 'climber':dict(head=FRINGE, hair='6c2410 a8441c e87830 ffb468', skin='light', body=(SHIRT, dict(n='14645c', m='22a07c', M='48cc94', y='e8fff0', k='1c2c60', t='2c4894')), sleeve='14645c 22a07c 48cc94', leg='1c2c60 2c4894 4468bc', shoe='b83040 f05060 ff9890',
+                near=((16, 25), (12, 27), (9, 24)), far=((27, 25), (30, 22), (33, 20)), legs=SWING, front=cap),
+ 'astro':  dict(head=SIDE, hair='1c1430 34284c 54446c 7c6c98', skin='brown', body=(SPACE, dict(n='7478a4', m='a8acd0', w='e4e8f8', b='38b4f0', r='ff5a8c', o='a84818', O='f08428', y='ffe070')), sleeve='8488b0 d0d4ec ffffff', leg='8488b0 d0d4ec ffffff', shoe='a84818 f08428 ffc05c', hand='a84818 f08428 ffc05c',
+                near=((16, 25), (12, 28), (9, 29)), far=((27, 25), (30, 21), (33, 19)), legs=SWING, back=tank, front=helmet, hood=True),
+ 'froggy': dict(head=FRINGE, hair='3c1c14 5c3020 84482c b06c44', skin='brown', body=(SHIRT, dict(n='1c6848', m='48b85c', M='7ce078', y='bfe88c', k='3c2470', t='6440b0')), sleeve='1c7848 48b85c 7ce078', leg='3c2470 6440b0 8c64dc', shoe='b06014 f0a024 ffd860',
+                near=((16, 25), (12, 26), (12, 29)), far=((27, 26), (32, 24), (34, 19)), legs=STAND, front=frog_hood, hood=True),
+ 'star':   dict(hair='000000 000000 000000 000000', skin='gold', body=(SUIT, dict(n='34186c', m='5c30a8', M='8450dc', w='ffffff', r='ff5a8c', y='ffc838', k='24124c', t='3c2080')), sleeve='34186c 5c30a8 8450dc', leg='24124c 3c2080 5c30a8', shoe='14102c 2c2850 50488c', hand='c0c0e0 e8e8ff ffffff',
+                near=((16, 25), (12, 25), (11, 21)), far=((27, 25), (31, 27), (34, 26)), legs=STAND, back=balloon),
+}
+def people():
+    out = {}
+    for n, q in WHO.items():
+        if n == 'star':
+            blank = dict(q, head=['.'] * 12); im = person(**blank); L = W.Layer(); L.rows(15, 11, STARHEAD, dict(l=c('fff09a'), y=c('ffcc3c'), o=c('e08c1c'), p=c('ff8c70'), K=INKY)); im.alpha_composite(L.ink(INKY).im.crop((0, 0, 48, 48)))
+        else: im = person(**q)
+        out[n] = im
+    return out
+if __name__ == '__main__':
+    o = Image.new('RGBA', (48 * 6, 48), (70, 60, 120, 255))
+    for k, im in enumerate(people().values()): o.alpha_composite(im, (48 * k, 0))
+    o.resize((o.width * 6, o.height * 6), 0).save(sys.argv[1])
