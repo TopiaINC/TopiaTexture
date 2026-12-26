@@ -6,7 +6,7 @@
 One face is 32 x 96; every block gets its third, all frames under each other. The whole block is drawn at full
 brightness, so the dark parts stay as dark as they are painted. A frame is drawn from f, 0..1 through the loop.
 """
-import json
+import json, os
 import math; from PIL import Image
 def hx(s): return tuple(int(s[i:i+2],16) for i in (0,2,4))
 def mix(a,b,t): t=max(0,min(1,t)); return tuple(round(a[i]+(b[i]-a[i])*t) for i in range(3))
@@ -84,6 +84,22 @@ def write(q, tiles, ticks, blend, inst, note, d, top=None):
                'elements': [{'from': [0, 0, 0], 'to': [16, 16, 16], 'shade': False, 'light_emission': 15, 'faces': side}, {'from': [0, 0, 0], 'to': [16, 16, 16], **lit, 'faces': end}]}, open(f'{A}models/block/{q}.json', 'w'), indent=2)
     json.dump({'model': {'type': 'minecraft:model', 'model': f'clubtopia:block/{q}'}}, open(f'{A}items/{q}.json', 'w'), indent=2)
     d['variants'][f'instrument={inst},note={note},powered=true'] = {'model': f'clubtopia:block/{q}'}
+def party(P, d, n=64, ticks=3):
+    """Party lights: one picture over 4 x 4 blocks, cut in 16. There is a block for every place (x, y, z counted to 4), 64 in all; the plugin
+    sets the right one (pattern: 4 in blocks.yml, CustomBlock.patternIndex must count the same way). On the walls the picture runs along x - z:
+    that goes on around a corner. North and west look at it from behind, so those are mirrored."""
+    pics = [P.party(i / n) for i in range(n)]; T = 'clubtopia:block/party_lights/'
+    for q in ('textures', 'models'): os.makedirs(f'{A}{q}/block/party_lights', exist_ok=True)
+    for u in range(4):
+        for v in range(4): picture(f'party_lights/t{u}{v}', [q.crop((u * 32, v * 32, u * 32 + 32, v * 32 + 32)) for q in pics], ticks, False)
+    for i in range(64):
+        x, z, y = i % 4, i // 4 % 4, i // 16; wall = 3 - y; t = lambda u, v: T + f't{u % 4}{v % 4}'
+        faces = {s: {'uv': [16, 0, 0, 16] if s in ('north', 'west') else [0, 0, 16, 16], 'texture': '#' + s, 'cullface': s} for s in ('north', 'south', 'east', 'west', 'up', 'down')}
+        json.dump({'parent': 'minecraft:block/block', 'ambientocclusion': False,
+                   'textures': {'particle': t(0, 0), 'north': t(x - z, wall), 'east': t(x - z, wall), 'south': t(x - z - 1, wall), 'west': t(x - z - 1, wall), 'up': t(x, z), 'down': t(x, 3 - z)},
+                   'elements': [{'from': [0, 0, 0], 'to': [16, 16, 16], 'shade': False, 'light_emission': 15, 'faces': faces}]}, open(f'{A}models/block/party_lights/{i}.json', 'w'), indent=2)
+        d['variants'][f"instrument={('pling', 'cow_bell', 'didgeridoo')[i // 25]},note={i % 25},powered=true"] = {'model': T + str(i)}
+    json.dump({'model': {'type': 'minecraft:model', 'model': T + '0'}}, open(f'{A}items/party_lights.json', 'w'), indent=2)
 def main():
     import seamless_blocks as P
     bs = 'assets/minecraft/blockstates/note_block.json'; d = json.load(open(bs))
@@ -94,5 +110,6 @@ def main():
         if up != fn: picture(name + '_top', [getattr(P, up)(i / n) for i in range(n)], ticks, False)
         write(name, [getattr(P, fn)(i / n) for i in range(n)], ticks, False, inst, note, d, f'clubtopia:block/{name}' + ('_top' if up != fn else ''))
     d['variants']['instrument=bit,note=13,powered=true'] = [{'model': f'clubtopia:block/{q}'} for q in ('lava', 'lava2', 'lava3', 'lava4')]   # the game picks one by place
+    party(P, d)
     json.dump(d, open(bs, 'w'), separators=(',', ':'))
 if __name__ == '__main__': main()
