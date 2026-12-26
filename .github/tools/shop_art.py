@@ -121,24 +121,12 @@ def window(title):
     rect(d, 7, 20, 168, 131, BLACK); rect(d, 6, 21, 169, 130, BLACK); rect(d, 5, 22, 170, 129, BLACK)
     rect(d, 7, 21, 168, 130, NAVY); rect(d, 6, 22, 169, 129, NAVY); rect(d, 169, 24, 169, 129, NAVY_D); rect(d, 8, 130, 168, 130, NAVY_D)
     return im, d
-def awning(im):
-    """Hangs from just under the title plate, in front of the frame."""
-    d = ImageDraw.Draw(im)
-    for i in range(12):
-        x = 4 + i * 14; pink = i % 2 == 0
-        a, hi, lo = ('#e0509f', '#ff86c4', '#a82a78') if pink else ('#ffffff', '#ffffff', '#b9c6dc')
-        rect(d, x, 16, x + 13, 22, BLACK); rect(d, x + 1, 23, x + 12, 23, BLACK); rect(d, x + 3, 24, x + 10, 24, BLACK)
-        rect(d, x, 17, x + 13, 21, a); rect(d, x, 17, x + 13, 17, hi); rect(d, x, 20, x + 13, 21, lo)
-        rect(d, x + 1, 22, x + 12, 22, lo); rect(d, x + 3, 23, x + 10, 23, lo)
-        rect(d, x + 13, 17, x + 13, 21, BLACK) if i < 11 else None
-    rect(d, 3, 17, 3, 21, BLACK); rect(d, 172, 17, 172, 21, BLACK)
-
 # -- browse
 im, d = window('MARKETPLACE')
 for g in range(3):
     for y in (41, 77): slot(d, 8 + 54 * g, y, 59 + 54 * g, y + 32)
 balance_plates(im)
-awning(im); im.save(TEX + 'panel.png')
+im.save(TEX + 'panel.png')
 
 # -- one tab and one card per tab colour
 for n, pal in enumerate((PINK, BLUE, GOLD)):
@@ -204,7 +192,7 @@ for p in clear_pts: d.point(p, bands[1])
 plate(im, 17, 62, 158, 74); plate(im, 50, 76, 125, 93)
 button(im, 25, 95, 78, 110, RED, 'CANCEL'); button(im, 97, 95, 150, 110, GREEN, 'BUY')
 balance_plates(im)
-awning(im); im.save(TEX + 'confirm.png')
+im.save(TEX + 'confirm.png')
 im, d = new(54, 16); button(im, 0, 0, 53, 15, GREY, 'NOT YET'); im.save(TEX + 'buy_off.png')
 
 # -- marketplace: main menu, listing an item, own listings
@@ -235,8 +223,6 @@ GOODS = {
 }
 W.SPR.update(GOODS)
 def on(im, name, x, y, flip=False): W.spr(im, name, x, y, flip)
-TINY = {'V': '#.# #.# #.# #.# .#.', 'I': '# # # # #', 'P': '##. #.# ##. #.. #..', 'R': '##. #.# ##. #.# #.#', 'O': '### #.# #.# #.# ###',
-        'G': '### #.. #.# #.# ###'}
 def saber(im, x, y, n=13):
     """Leans against the wall: a steel grip and a beam in three tones."""
     L = W.Layer()
@@ -247,23 +233,23 @@ def saber(im, x, y, n=13):
     L.dots(W.RED[2], (x + 3, y - 2))
     L.rect(x + 3, y - 5, x + 4, y - 5, W.GOLD[2]); L.rect(x + 6, y - 4, x + 7, y - 4, W.GOLD[1])
     W.put(im, L.ink())
-def banner(im, x, y, word, ramp):
-    """A title on a cloth banner with folded tails."""
-    n = sum(len(TINY[c].split()[0]) + 1 for c in word) + 3
-    L = W.Layer()
+ICONS = {   # what a title shows: an icon, like the real ones
+    'heart': (['.oo.oo.', 'owrorro', 'orrrrro', '.orrro.', '..oro..', '...o...'], {'r': '#ff5a6e', 'w': '#ffd0d6'}),
+    'bolt': (['...ooo.', '..oyyo.', '.oyyoo.', 'oywyyo.', '.ooyo..', '..oo...'], {'y': '#ffc832', 'w': '#fff4b8'}),
+    'clover': (['.oo.oo.', 'oggoggo', 'oglgggo', '.oggoo.', '..ogo..', '...oo..'], {'g': '#4fc84a', 'l': '#b4f08a'}),
+}
+
+def banner(im, x, y, icon, ramp):
+    """A title on a cloth banner with folded tails. 11 px wide without the tails."""
+    n, L = 11, W.Layer()
     for a, s in ((x - 3, 1), (x + n + 2, -1)):
         L.rect(min(a, a + 3 * s), y + 3, max(a, a + 3 * s), y + 9, ramp[1]); L.rect(a + 3 * s, y + 3, a + 3 * s, y + 9, ramp[0])
         L.dots((0, 0, 0, 0), (a, y + 5), (a, y + 6), (a, y + 7), (a + s, y + 6))
     W.put(im, L.ink()); L = W.Layer()
-    L.rect(x, y, x + n - 1, y + 7, ramp[1]); L.rect(x, y, x + n - 1, y, ramp[3]); L.rect(x, y + 1, x + n - 1, y + 1, ramp[2])
-    i = x + 2
-    for c in word:
-        rows = TINY[c].split()
-        for j, r in enumerate(rows):
-            for k, v in enumerate(r):
-                if v == '#': L.px(i + k, y + 2 + j, W.c('ffffff'))
-        i += len(rows[0]) + 1
+    L.rect(x, y - 1, x + n - 1, y + 8, ramp[1]); L.rect(x, y - 1, x + n - 1, y - 1, ramp[3]); L.rect(x, y + 8, x + n - 1, y + 8, ramp[0])
     W.put(im, L.ink())
+    rows, pal = ICONS[icon]; sprite(im, x + 2, y + 1, rows, {'o': BLACK, **pal})
+
 def goods_tile(im, y0, y1, pal, label):
     """Label, stepped glow and the white shelf. Returns the y the goods stand on."""
     d = ImageDraw.Draw(im); x0, x1 = 98, 167
@@ -340,7 +326,7 @@ on(im, 'felt', 102, y - 11); on(im, 'king', 126, y - 10); on(im, 'cone', 148, y 
 y = goods_tile(im, 60, 94, LILAC, 'ITEMS')
 on(im, 'plush', 104, y - 13); saber(im, 123, y - 1); on(im, 'mug', 149, y - 12)
 y = goods_tile(im, 96, 129, AMBER, 'TITLES')
-banner(im, 104, y - 11, 'VIP', W.RED); banner(im, 126, y - 11, 'PRO', W.VIOLET); banner(im, 150, y - 11, 'GG', W.TEAL)
+banner(im, 106, y - 11, 'heart', W.BLUE); banner(im, 128, y - 11, 'bolt', W.VIOLET); banner(im, 149, y - 11, 'clover', W.RED)
 im.save(TEX + 'market.png')
 
 def coin_strip(im, x, pal, plus):
@@ -397,7 +383,7 @@ im, d = window('MY LISTINGS')
 for g in range(3):
     for y in (41, 77): slot(d, 8 + 54 * g, y, 59 + 54 * g, y + 32)
 plate(im, 8, 25, 167, 39); balance_plates(im)
-awning(im); im.save(TEX + 'listings.png')
+im.save(TEX + 'listings.png')
 
 # -- text sheet: white, tinted by the component's colour, with a see-through shadow that suits any tile
 chars = list(GLYPHS); COLS = 8
