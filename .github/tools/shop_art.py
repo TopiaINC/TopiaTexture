@@ -448,7 +448,7 @@ im.save(TEX + 'sell.png')
 im, d = new(72, 17); button(im, 0, 0, 71, 16, GREY, 'CONFIRM'); im.save(TEX + 'sell_off.png')
 
 
-# -- the phone: laid out like the marketplace menu, a scene on the left, three tiles on the right, two buttons
+# -- the phone: laid out like the marketplace menu, a scene on the left, three tiles on the right, a button
 SKYBLUE = ('#b4f0ff', '#2c86dc', '#3c9cec', '#164c9c', '#0c3070', '#64b8f4', '#a4e0ff')
 W.SPR.update({
  'gift': (['..pp...pp..', '.pPqp.pPqp.', '..qqpPpqq..', 'llllpPpllll', 'bbbbpPpbbbc', 'cccccqccccc', 'bbbbpPpbbbc', 'bbbbpPpbbbc', 'bbbbpPpbbbc', 'bbbbpPpbbbc', 'ccccqpqcccc'],
@@ -473,17 +473,17 @@ def bare_head(im, x, y, who):
     q = LOOKS[who]; h, skin = q['hair'], SKINS[q['skin']]; L = W.Layer()
     L.rows(x, y, HEADS[who], dict(s=h[0], S=h[1], h=h[2], H=h[3], L=W.mix(h[3], W.c('ffffff'), .4), d=skin[1], f=skin[2], g=skin[1], K=INKY)); W.put(im, L.ink(INKY))
 def friends_scene():
-    """Two friends jump towards each other and wave. 87 x 67."""
-    im = sky(87, 67, 130)
-    ringed(im, 9, 20, 5, FIRE); ringed(im, 77, 21, 6, OCEAN); ringed(im, 44, 21, 2.6, MINTY, False)
-    platform(im, 4, 82, 59, BERRY, 5)
-    player(im, 1, 58, 'phones', ((17, 27), (12, 28), (10, 31)), ((27, 27), (32, 23), (35, 16)), STRIDE)
-    player(im, 38, 58, 'astro', ((17, 27), (12, 29), (11, 32)), ((27, 27), (32, 23), (35, 16)), STRIDE, True)
-    return im.crop((0, 0, 87, 67))
+    """Two friends jump towards each other and wave. 87 x 84."""
+    im = sky(87, 84, 130)
+    ringed(im, 14, 23, 6, FIRE); ringed(im, 72, 25, 7, OCEAN); ringed(im, 43, 30, 3, MINTY, False)
+    platform(im, 4, 82, 71, BERRY, 5, (18, 68), 84)
+    player(im, 1, 70, 'phones', ((17, 27), (12, 28), (10, 31)), ((27, 27), (32, 23), (35, 16)), STRIDE)
+    player(im, 38, 70, 'astro', ((17, 27), (12, 29), (11, 32)), ((27, 27), (32, 23), (35, 16)), STRIDE, True)
+    return im.crop((0, 0, 87, 84))
 im, d = window('PHONE')
-tile(im, 8, 24, 96, 94, ORBIT); im.paste(friends_scene(), (9, 26))
+tile(im, 8, 24, 96, 112, ORBIT); im.paste(friends_scene(), (9, 26))
 text(im, 53 - width('FRIENDS') // 2, 29, 'FRIENDS', WHITE, '#0c1a48')
-button(im, 8, 96, 96, 111, AMBER, 'MARKETPLACE'); button(im, 8, 114, 96, 129, GREY, 'SETTINGS')
+button(im, 8, 114, 96, 129, GREY, 'SETTINGS')
 y = goods_tile(im, 24, 58, PINK, 'PARTY')
 on(im, 'gift', 103, y - 11); on(im, 'cone', 125, y - 13); on(im, 'cake', 144, y - 11)
 y = goods_tile(im, 60, 94, SKYBLUE, 'GAMES')
@@ -513,7 +513,7 @@ write('shop', [bitmap('list_hats', 0, 133, '\uE100'), bitmap('list_items', 0, 13
     *(bitmap(f'card_{name}', 23 + 18 * r, 19, chr(0xE110 + 4 * r + n)) for n, name in enumerate(('hats', 'items', 'titles', 'own')) for r in range(ROWS)),
     *(bitmap('handle', 35 + round(i * 57 / 14), 9, chr(0xE170 + i)) for i in range(15)),
     bitmap('back', 114, 15, '\uE102'), bitmap('buy_off', 95, 16, '\uE104'),
-    bitmap('market', 0, 133, '\uE140'), bitmap('sell', 0, 133, '\uE141'), bitmap('sell_off', 113, 17, '\uE145')])
+    bitmap('market', 0, 133, '\uE140'), bitmap('phone', 0, 133, '\uE143'), bitmap('sell', 0, 133, '\uE141'), bitmap('sell_off', 113, 17, '\uE145')])
 for y in (30, 48, 66, 82, 84, 102, 118):
     write(f'shop_{y}', [bitmap('text', y, 6, *text_rows), bitmap('coin', y - 3, 12, '\uE130'), bitmap('star', y - 3, 12, '\uE131')])
 print('narrow glyphs:', {c: len(g.split()[0]) for c, g in GLYPHS.items() if len(g.split()[0]) != 5})
