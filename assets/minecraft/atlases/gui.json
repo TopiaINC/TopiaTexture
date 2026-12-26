@@ -1,0 +1,5 @@
+{
+  "sources": [
+    { "type": "minecraft:single", "resource": "minecraft:gui/sprites/server_list/incompatible", "sprite": "minecraft:icon/ping_unknown" }
+  ]
+}

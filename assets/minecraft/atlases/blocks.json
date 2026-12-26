@@ -1,0 +1,8 @@
+{
+  "sources": [
+    { "type": "minecraft:single", "resource": "minecraft:block/black_concrete", "sprite": "minecraft:block/acacia_trapdoor" },
+    { "type": "minecraft:single", "resource": "minecraft:block/black_concrete", "sprite": "minecraft:block/end_stone_bricks" },
+    { "type": "minecraft:single", "resource": "minecraft:block/black_wool", "sprite": "minecraft:block/andesite" },
+    { "type": "minecraft:single", "resource": "minecraft:block/smithing_table_top", "sprite": "minecraft:block/tuff" }
+  ]
+}
