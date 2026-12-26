@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Tall glowing blocks, three high: lava lamp, speaker and arrows. Run from the pack root.
+"""Tall glowing blocks, three high: lava lamp, speaker and arrows; and the blue lines, two high and still. Run from the pack root.
 
     python3 .github/tools/tall_blocks.py
 
@@ -64,10 +64,20 @@ def arrows(f):
                 if 4<=x<=27 and 0<=d<6: t=(math.cos(2*math.pi*(f*2+n/6*2))+1)/2; e=d<1 or d>=5; p[x,y]=mix(hx('3c1480'),ramp(NEON,.25+.75*t),.25+.75*t) if not e else mix(hx('28105c'),NEON[1],t); g[x,y]=255
     return im,gl
 
+def lines(f):
+    """Two high and still: four glowing lines, light blue at the top to dark blue at the bottom. They run on to the next block."""
+    im,gl=Image.new('RGB',(W,64)),Image.new('L',(W,64)); p,g=im.load(),gl.load(); C=[('9ce8ff','3cc4f4','1c94d8'),('74c4ff','2494f0','1468c4'),('5c9cff','1c64e0','0c40a4'),('4474e4','1a40b4','0c2478')]
+    for y in range(64):
+        n,k=divmod(y,16); q=[hx(v) for v in C[n]]; d=mix(hx('17112a'),hx('0c0a1c'),(k-9)/6) if k>9 else mix(hx('0a0818'),hx('110d22'),k/5)
+        c=q[0] if k==6 else q[1] if k in(7,8) else q[2] if k==9 else mix(d,q[1],.30) if k in(5,10) else mix(d,q[1],.12) if k in(4,11) else d
+        for x in range(W): p[x,y]=c
+    return im,gl
+
 #        name: (drawing, frames, ticks per frame, blend, note block instrument and notes of bottom, middle, top)
 BLOCKS = {'lava_lamp': (lava, 48, 5, True, 'bit', (9, 10, 11)),
           'speaker': (speaker, 16, 2, False, 'bit', (3, 4, 5)),
-          'arrows': (arrows, 16, 3, False, 'bit', (6, 7, 8))}
+          'arrows': (arrows, 16, 3, False, 'bit', (6, 7, 8)),
+          'blue_lines': (lines, 1, 1, False, 'bit', (14, 15))}                              # two high: bottom and top
 # One block that joins on every side (seamless_blocks.py): side, top, frames, ticks, note block instrument and note.
 SEAMLESS = {'music_bars': ('bars', 'lights', 32, 2, 'bit', 12), 'lava': ('lava', 'lava', 64, 4, 'bit', 13),
             'lava2': ('lava2', 'lava2', 64, 4, 'bit', 13), 'lava3': ('lava3', 'lava3', 64, 4, 'bit', 13), 'lava4': ('lava4', 'lava4', 64, 4, 'bit', 13)}
@@ -76,7 +86,7 @@ def picture(q, tiles, ticks, blend):
     o = Image.new('RGB', (32, 32 * len(tiles)))
     for i, t in enumerate(tiles): o.paste(t, (0, 32 * i))
     o.quantize(255, dither=Image.Dither.NONE).convert('RGB').save(f'{A}textures/block/{q}.png', optimize=True)
-    json.dump({'animation': {'frametime': ticks, 'interpolate': blend}}, open(f'{A}textures/block/{q}.png.mcmeta', 'w'), indent=2)
+    if len(tiles) > 1: json.dump({'animation': {'frametime': ticks, 'interpolate': blend}}, open(f'{A}textures/block/{q}.png.mcmeta', 'w'), indent=2)
 def write(q, tiles, ticks, blend, inst, note, d, top=None):
     picture(q, tiles, ticks, blend); lit = {'shade': False, 'light_emission': 15} if top else {}
     side = {s: {'uv': [0, 0, 16, 16], 'texture': '#side', 'cullface': s} for s in ('north', 'south', 'east', 'west')}; end = {s: {'uv': [0, 0, 16, 16], 'texture': '#end', 'cullface': s} for s in ('up', 'down')}
@@ -105,7 +115,8 @@ def main():
     bs = 'assets/minecraft/blockstates/note_block.json'; d = json.load(open(bs))
     for name, (fn, n, ticks, blend, inst, notes) in BLOCKS.items():
         pics = [fn(i / n)[0] for i in range(n)]
-        for k, (part, note) in enumerate(zip(('bottom', 'middle', 'top'), notes)): write(f'{name}_{part}', [p.crop((0, 64 - 32 * k, 32, 96 - 32 * k)) for p in pics], ticks, blend, inst, note, d)
+        h = len(notes)
+        for k, (part, note) in enumerate(zip(('bottom', 'middle', 'top') if h == 3 else ('bottom', 'top'), notes)): write(f'{name}_{part}', [p.crop((0, 32 * (h - 1 - k), 32, 32 * (h - k))) for p in pics], ticks, blend, inst, note, d)
     for name, (fn, up, n, ticks, inst, note) in SEAMLESS.items():
         if up != fn: picture(name + '_top', [getattr(P, up)(i / n) for i in range(n)], ticks, False)
         write(name, [getattr(P, fn)(i / n) for i in range(n)], ticks, False, inst, note, d, f'clubtopia:block/{name}' + ('_top' if up != fn else ''))
