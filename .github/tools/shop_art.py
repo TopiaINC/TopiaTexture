@@ -493,6 +493,44 @@ bare_head(im, 104, y - 10, 'keeper'); plate(im, 125, y - 14, 162, y - 1); d = Im
 rect(d, 129, y - 10, 147, y - 9, WHITE); rect(d, 129, y - 7, 141, y - 6, STEEL); sprite(im, 151, y - 11, ICONS['heart'][0], {'o': BLACK, **ICONS['heart'][1]})
 im.save(TEX + 'phone.png')
 
+# -- trade: both faces and the scene in the first two rows, 4 x 4 slots each, accept and cancel between them
+def trade_scene():
+    """Two players hold out what they trade. 162 x 36; the two faces lie on top at the sides."""
+    im = sky(162, 36, 60)
+    ringed(im, 9, 13, 4.4, FIRE); ringed(im, 152, 12, 4.4, MINTY)
+    platform(im, 41, 120, 30, OCEAN, 3)
+    player(im, 28, 29, 'phones', ((17, 27), (12, 28), (10, 31)), ((27, 27), (32, 29), (35, 29)), STAND, False, lambda F: crown(F, 32, 18))
+    F = Image.new('RGBA', (W.W, W.H)); W.spr(F, 'gift', 91, 8); im.alpha_composite(F)
+    player(im, 86, 29, 'astro', ((17, 27), (12, 28), (10, 31)), ((27, 27), (32, 29), (35, 29)), STAND, True)
+    return im.crop((0, 0, 162, 36))
+def face_frame(d, x, y, colours):
+    """The frame around a head in the item place x, y."""
+    hi, mid, low, inside = colours
+    rect(d, x - 4, y - 3, x + 19, y + 18, BLACK); rect(d, x - 3, y - 4, x + 18, y + 19, BLACK)
+    rect(d, x - 3, y - 3, x + 18, y + 18, mid); rect(d, x - 3, y - 3, x + 18, y - 3, hi); rect(d, x - 3, y + 18, x + 18, y + 18, low)
+    rect(d, x - 1, y - 1, x + 16, y + 16, BLACK); rect(d, x, y, x + 15, y + 15, inside)
+FACE_X, FACE_Y = (26, 134), 24
+im, d = window('TRADE OFFER')
+rect(d, 7, 21, 168, 57, BLACK); im.paste(trade_scene(), (7, 21)); d = ImageDraw.Draw(im)
+rect(d, 7, 57, 168, 57, BLACK); rect(d, 7, 58, 168, 58, STEEL_XL)
+for x in FACE_X:
+    face_frame(d, x, FACE_Y, (WHITE, STEEL_L, STEEL_D, NAVY_D))
+    for i in range(6): rect(d, x + 1 + i, 43 + i, x + 14 - i, 43 + i, BLACK)          # points down at this player's slots
+    for i in range(5): rect(d, x + 2 + i, 42 + i, x + 13 - i, 42 + i, STEEL_L if i < 2 else STEEL)
+for r in range(2, 6):
+    for c in (0, 1, 2, 3, 5, 6, 7, 8): slot(d, 8 + 18 * c, 24 + 18 * r, 23 + 18 * c, 39 + 18 * r)
+def big_button(im, y0, y1, colours, points):
+    tile(im, 79, y0, 96, y1, colours, 3); L = W.Layer(); m = (y0 + y1) // 2 - 5
+    for dy, col in ((1, W.c(colours[3][1:])), (0, W.c('ffffff'))):
+        for a, b in points: L.rect(83 + a, m + b + dy, 84 + a, m + b + 1 + dy, col)
+    W.put(im, L)
+big_button(im, 60, 93, GREEN, ((0, 4), (1, 5), (2, 6), (3, 7), (4, 6), (5, 5), (6, 4), (7, 3), (8, 2)))
+big_button(im, 95, 129, RED, [(i, i) for i in range(9)] + [(8 - i, i) for i in range(9)])
+im.save(TEX + 'trade.png')
+im, d = new(24, 24); face_frame(d, 4, 4, (GREEN[0], GREEN[1], GREEN[3], '#1c4a34')); im.save(TEX + 'trade_ready.png')
+for n in (1, 2, 3):
+    im, d = window(f'TRADING IN {n}'); im.crop((21, 0, 155, 16)).save(TEX + f'trade_in_{n}.png')
+
 # -- text sheet: white, tinted by the component's colour, with a see-through shadow that suits any tile
 chars = list(GLYPHS); COLS = 8
 while len(chars) % COLS: chars.append('\0')
