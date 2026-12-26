@@ -23,9 +23,10 @@ def limb(L, pts, w, ramp, end, at):
     for (x, y), q in cells.items(): L.px(x, y, q[2 if (x, y - 1) not in cells else 0 if (x, y + 1) not in cells else 1])
 # Arms: straight pieces, 3 thick, with a hand of 3 x 3 at the end. The left arm on the picture, then the right one. One free
 # column stays between arm and body for the dark line, so nothing covers an arm and both are equally thick.
-DOWN, UP, OUT = ((0, 24), (0, 29)), ((0, 25), (3, 25), (3, 21)), ((0, 24), (5, 24))
+DOWN, UP, OUT = ((0, 24), (0, 29)), ((0, 25), (4, 25), (4, 19)), ((0, 24), (5, 24))
+HOLD = ((0, 25), (2, 25), (2, 21))                                                     # holds a balloon
 def sides(a, b): return tuple((14 - x, y) for x, y in a), tuple((28 + x, y) for x, y in b)
-POSES = {'down': sides(DOWN, DOWN), 'wave': sides(DOWN, UP), 'cheer': sides(UP, UP), 'open': sides(OUT, OUT)}
+POSES = {'down': sides(DOWN, DOWN), 'wave': sides(DOWN, UP), 'cheer': sides(UP, UP), 'open': sides(OUT, OUT), 'point': sides(DOWN, OUT), 'hold': sides(DOWN, HOLD)}
 def arm(L, pts, ramp, hand, bare=None):
     """bare: from here on the arm has the colour of the skin, for short sleeves."""
     path, cells = [pts[0]], {}
@@ -36,7 +37,22 @@ def arm(L, pts, ramp, hand, bare=None):
             for b in range(3): cells[x + a, y + b] = hand if i == len(path) - 1 or (bare and i >= bare) else ramp
     for (x, y), q in cells.items():
         up, low = cells.get((x, y - 1)), cells.get((x, y + 1)); L.px(x, y, q[2 if up is not q else 0 if low is not q else 1])
-def person(head, hair, skin, body, sleeve, leg, shoe, near, far, legs, back=None, front=None, cuff=.6, hand=None, hood=False, pose=None):
+# Expressions: drawn over the face. x of the two eyes, y of the eyes, y of the mouth; the mouth is 4 wide and starts at m.
+MOUTH, TONGUE, TEETH = c('5c1028'), c('ff6c84'), c('ffffff')
+def expression(L, name, skin, eyes=(21, 28), y=19, m=23, my=21):
+    dot = lambda *q: [L.px(a, b, INKY) for a, b in q]
+    for e in eyes: L.rect(e, y, e, y + 1, skin)
+    def open_eye(e, tall=0): L.rect(e, y - tall, e, y + 1, INKY)
+    def happy_eye(e): dot((e, y - 1), (e - 1, y), (e + 1, y))
+    def laugh(): L.rect(m, my, m + 3, my, TEETH); L.rect(m, my + 1, m + 3, my + 1, MOUTH); L.rect(m + 1, my + 1, m + 2, my + 1, TONGUE)
+    def smile(): dot((m, my), (m + 1, my + 1), (m + 2, my + 1), (m + 3, my))
+    a, b = eyes
+    if name == 'laugh': happy_eye(a); happy_eye(b); laugh()
+    elif name == 'grin': open_eye(a); open_eye(b); laugh()
+    elif name == 'smile': happy_eye(a); happy_eye(b); smile()
+    elif name == 'wink': open_eye(a); L.rect(b - 1, y + 1, b + (b < 28), y + 1, INKY); laugh()
+    elif name == 'wow': open_eye(a, 1); open_eye(b, 1); L.rect(m + 1, my, m + 2, my + 1, TONGUE)
+def person(head, hair, skin, body, sleeve, leg, shoe, near, far, legs, back=None, front=None, cuff=.6, hand=None, hood=False, pose=None, mood=None, face_at={}):
     F = Image.new('RGBA', (W.W, W.H)); s = SKIN[skin]; h = cs(hair); hand = cs(hand) if hand else s
     def layer(fn):
         if fn: L = W.Layer(); fn(L); W.put(F, L.ink(INKY))
@@ -48,7 +64,9 @@ def person(head, hair, skin, body, sleeve, leg, shoe, near, far, legs, back=None
     if pose:
         for q in POSES[pose]: layer(lambda L: arm(L, q, cs(sleeve), hand, 2 if cuff < .5 else None))
     layer(mid)
-    face = lambda L: L.rows(16, 12, head, dict(s=h[0], S=h[1], h=h[2], H=h[3], d=s[1], f=s[2], g=s[1], p=mix(s[2], c('ff5a8c'), .45), K=INKY))
+    def face(L):
+        L.rows(16, 12, head, dict(s=h[0], S=h[1], h=h[2], H=h[3], d=s[1], f=s[2], g=s[1], p=mix(s[2], c('ff5a8c'), .45), K=INKY))
+        if mood: expression(L, mood, s[2], **face_at)
     if hood: layer(lambda L: (face(L), front(L)))                                             # a hood is one piece with the face, so no dark edge covers the eyes
     else: layer(face); layer(front)
     if not pose: layer(lambda L: limb(L, near, 3, cs(sleeve), hand, cuff))
@@ -71,9 +89,9 @@ def helmet(L):
            dict(w=c('d8dcf0'), W=c('ffffff'), m=c('a4a8cc'), n=c('6c70a0')))
     L.line(((17, 9), (17, 5)), c('a4a8cc')); L.rect(16, 3, 18, 5, c('ff5a8c')); L.px(16, 3, c('ffc0d8'))
 def tank(L): L.rect(13, 24, 17, 31, c('f08428')); L.rect(13, 24, 17, 25, c('ffc05c')); L.rect(13, 28, 17, 28, c('a84818'))
-STARHEAD = ['......l.......', '.....lyy......', '.....lyyo.....', '....lyyyo.....', 'lllllyyyyyoooo', '.lyyyyyyyyyyo.', '..lyKyyyyKyo..', '..lyKyyyyKyo..', '..lyypKKpyyo..', '.llyyyyyyyyo..', '.lyyyo..oyyoo.', '.lyo......oyo.']
+STARHEAD = ['......l.......', '.....lyy......', '.....lyyo.....', '....lyyyo.....', 'lllllyyyyyoooo', '.lyyyyyyyyyyo.', '..lyKyyyyKyo..', '..lyKyyyyKyo..', '..lypWWWWpyo..', '.llyyMTTMyyo..', '.lyyyo..oyyoo.', '.lyo......oyo.']
 def balloon(L):
-    L.ball(36.5, 9, 5.5, 6.5, cs('8c1c78 d83cb0 ff70d0 ffc0f0')); L.rect(36, 16, 37, 16, c('8c1c78')); L.line(((36, 17), (35, 20), (35, 26)), c('e8dcff'))
+    L.ball(35.5, 9, 5.5, 6.5, cs('8c1c78 d83cb0 ff70d0 ffc0f0')); L.rect(35, 16, 36, 16, c('8c1c78')); L.line(((35, 17), (32, 20), (31, 23)), c('e8dcff'))
 WHO = {
  'dj':     dict(head=SPIKES, hair='0c4c7c 1674b0 28b0e4 80e8ff', skin='tan', body=(JACKET, dict(n='7a1460', m='c42c90', M='f060bc', w='fff0fa', k='1c1c48', t='34347c')), sleeve='8c1c70 c42c90 f060bc', leg='1c1c48 34347c 4c4ca4', shoe='b0b4d0 e4e8f8 ffffff',
                 near=((16, 25), (13, 27), (13, 29)), far=((27, 25), (31, 23), (32, 19)), legs=STAND, front=headphones),
@@ -84,16 +102,18 @@ WHO = {
  'astro':  dict(head=SIDE, hair='1c1430 34284c 54446c 7c6c98', skin='brown', body=(SPACE, dict(n='7478a4', m='a8acd0', w='e4e8f8', b='38b4f0', r='ff5a8c', o='a84818', O='f08428', y='ffe070')), sleeve='8488b0 d0d4ec ffffff', leg='8488b0 d0d4ec ffffff', shoe='a84818 f08428 ffc05c', hand='a84818 f08428 ffc05c',
                 near=((16, 25), (12, 28), (9, 29)), far=((27, 25), (30, 21), (33, 19)), legs=SWING, back=tank, front=helmet, hood=True),
  'froggy': dict(head=HOODED, hair='180c14 2c1820 3c2028 5c3438', skin='brown', body=(SHIRT, dict(n='1c6848', m='48b85c', M='7ce078', y='bfe88c', k='3c2470', t='6440b0')), sleeve='1c7848 48b85c 7ce078', leg='3c2470 6440b0 8c64dc', shoe='b06014 f0a024 ffd860',
-                near=((16, 25), (14, 26), (13, 28)), far=((27, 26), (31, 24), (32, 21)), legs=STAND, front=frog_hood, cuff=.78, hood=True),
+                near=((16, 25), (14, 26), (13, 28)), far=((27, 26), (31, 24), (32, 21)), legs=STAND, front=frog_hood, cuff=.78, hood=True, face_at=dict(eyes=(21, 26), y=18, m=22, my=20)),
  'star':   dict(hair='000000 000000 000000 000000', skin='gold', body=(SUIT, dict(n='34186c', m='5c30a8', M='8450dc', w='ffffff', r='ff5a8c', y='ffc838', k='24124c', t='3c2080')), sleeve='34186c 5c30a8 8450dc', leg='24124c 3c2080 5c30a8', shoe='14102c 2c2850 50488c', hand='c0c0e0 e8e8ff ffffff',
-                near=((16, 25), (12, 25), (11, 21)), far=((27, 25), (31, 27), (34, 26)), legs=STAND, back=balloon),
+                near=((16, 25), (12, 25), (11, 21)), far=((27, 25), (31, 27), (34, 26)), legs=SWING, back=balloon),
 }
+# Everyone has an own gesture and an own expression.
+LIFE = {'dj': ('wave', 'laugh'), 'party': ('cheer', 'smile'), 'climber': ('point', 'wink'), 'astro': ('wave', 'wow'), 'froggy': ('cheer', 'grin'), 'star': ('hold', None)}
 def people(poses=None):
     out = {}
     for n, q in WHO.items():
-        q = dict(q, pose=(poses or {}).get(n, 'open' if n == 'star' else 'down'))                 # the star holds a balloon
+        q = dict(q, pose=(poses or {}).get(n, LIFE[n][0]), mood=LIFE[n][1])                 # the star holds a balloon
         if n == 'star':
-            blank = dict(q, head=['.'] * 12); im = person(**blank); L = W.Layer(); L.rows(15, 11, STARHEAD, dict(l=c('fff09a'), y=c('ffcc3c'), o=c('e08c1c'), p=c('ff8c70'), K=INKY)); im.alpha_composite(L.ink(INKY).im.crop((0, 0, 48, 48)))
+            blank = dict(q, head=['.'] * 12); im = person(**blank); L = W.Layer(); L.rows(15, 11, STARHEAD, dict(l=c('fff09a'), y=c('ffcc3c'), o=c('e08c1c'), p=c('ff8c70'), W=TEETH, M=MOUTH, T=TONGUE, K=INKY)); im.alpha_composite(L.ink(INKY).im.crop((0, 0, 48, 48)))
         else: im = person(**q)
         out[n] = im
     return out
