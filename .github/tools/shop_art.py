@@ -448,77 +448,49 @@ im.save(TEX + 'sell.png')
 im, d = new(72, 17); button(im, 0, 0, 71, 16, GREY, 'CONFIRM'); im.save(TEX + 'sell_off.png')
 
 
-# -- the phone: a home screen with six apps, 3 slots wide and 3 high each
-BLUE = ('#b4f0ff', '#2c86dc', '#3c9cec', '#164c9c', '#0c3070')
-SLATE_APP = ('#e4ecf8', '#7a88a8', '#8c9aba', '#44506e', '#2c3450')
-def clipped(im, x0, y0, x1, y1, draw):
-    """Runs draw on an empty canvas and pastes only what falls inside the box."""
-    F = Image.new('RGBA', (W.W, W.H)); draw(F)
-    im.alpha_composite(F.crop((x0, y0, x1 + 1, y1 + 1)), (x0, y0))
-def app(im, x, y, pal, label, draw):
-    """A 30 x 30 app icon with its name below. draw gets a canvas and the corner of the 26 x 24 picture area."""
-    tile(im, x, y, x + 29, y + 29, pal, 3); d = ImageDraw.Draw(im)
-    for j in range(y + 2, y + 26):
-        for i in range(x + 2, x + 28):
-            r = ((i - x) // 2 * 2 - 14) ** 2 + ((j - y) // 2 * 2 - 13) ** 2
-            if r < 60: d.point((i, j), W.mix(W.c(pal[2][1:]), W.c('ffffff'), .38))
-            elif r < 150: d.point((i, j), W.mix(W.c(pal[2][1:]), W.c('ffffff'), .18))
-    clipped(im, x + 1, y + 1, x + 28, y + 26, lambda F: draw(F, x + 2, y + 2))
-    a, b = x + 15 - width(label) // 2, y + 33
-    for i in (-1, 0, 1):
-        for j in (-1, 0, 1, 2): text(im, a + i, b + j, label, '#1a1c3e')
-    text(im, a, b, label, WHITE)
-def bare_head(F, x, y, who):
+# -- the phone: laid out like the marketplace menu, a scene on the left, three tiles on the right, two buttons
+SKYBLUE = ('#b4f0ff', '#2c86dc', '#3c9cec', '#164c9c', '#0c3070', '#64b8f4', '#a4e0ff')
+W.SPR.update({
+ 'gift': (['..pp...pp..', '.pPqp.pPqp.', '..qqpPpqq..', 'llllpPpllll', 'bbbbpPpbbbc', 'cccccqccccc', 'bbbbpPpbbbc', 'bbbbpPpbbbc', 'bbbbpPpbbbc', 'bbbbpPpbbbc', 'ccccqpqcccc'],
+          {'p': W.GOLD[2], 'P': W.GOLD[3], 'q': W.GOLD[1], 'l': W.AQUA[3], 'b': W.AQUA[2], 'c': W.AQUA[1]}),
+ 'cake': (['...y....y....y..', '...w....w....w..', '...w....w....w..', '.WWWWWWWWWWWWWW.', 'WWWWWWWWWWWWWWWv', 'pWWpWWWpWWpWWWpq', 'pppppppppppppppq', 'WWWWWWWWWWWWWWWv', 'pppppppppppppppq', 'pppppppppppppppq', 'qqqqqqqqqqqqqqqq'],
+          {'y': W.GOLD[3], 'w': W.AQUA[2], 'W': W.CREAM[3], 'v': W.CREAM[1], 'p': W.PINK[2], 'q': W.PINK[1]}),
+ 'pad': (['...wwwww......wwwww...', '..wmmmmmmmmmmmmmmmmw..', '.wmmmkkmmmmmmmmyymmmw.', 'wmmmmkkmmmmmmmmyymmmmw', 'mmmkkkkkkmppmrrmmggmmm', 'mmmkkkkkkmppmrrmmggmmm', 'mmmmmkkmmmmmmmmbbmmmmm',
+          'mmmmmkkmmmmmmmmbbmmmmm', 'mmmmmmmmmmmmmmmmmmmmmm', 'mmmmmmnnnnnnnnnnmmmmmm', '.nnnnn..........nnnnn.'],
+         {a: W.c(b) for a, b in dict(w='ffffff', m='d4dcec', n='8c98b8', k='2c3450', p='e271e4', y='ffc83c', r='f0504f', g='4fc84a', b='3c9cec').items()}),
+})
+def mark(im, x, y, kind):
+    """A game stone, 13 x 13: a red cross or a yellow ring on a dark tile."""
+    L = W.Layer(); L.rect(x, y, x + 12, y + 12, W.c('3a4466')); L.rect(x, y, x + 12, y, W.c('778fb5')); L.rect(x, y + 11, x + 12, y + 12, W.c('262b44')); W.put(im, L.ink(INKY))
+    d = ImageDraw.Draw(im)
+    if kind == 'x':
+        for i in range(7):
+            for a in (i, 6 - i): rect(d, x + 2 + a, y + 2 + i, x + 4 + a, y + 2 + i, '#ff5a5e' if i < 5 else '#c22f42')
+    else:
+        rect(d, x + 3, y + 2, x + 9, y + 8, '#ffc83c'); rect(d, x + 2, y + 3, x + 10, y + 7, '#ffc83c'); rect(d, x + 3, y + 8, x + 9, y + 8, '#e0852c'); rect(d, x + 3, y + 2, x + 9, y + 2, '#ffe07c'); rect(d, x + 5, y + 4, x + 7, y + 6, '#3a4466')
+def bare_head(im, x, y, who):
+    """Only the head, 17 x 14."""
     q = LOOKS[who]; h, skin = q['hair'], SKINS[q['skin']]; L = W.Layer()
-    L.rows(x, y, HEADS[who], dict(s=h[0], S=h[1], h=h[2], H=h[3], L=W.mix(h[3], W.c('ffffff'), .4), d=skin[1], f=skin[2], g=skin[1], K=INKY)); W.put(F, L.ink(INKY))
-def app_friends(F, x, y):
-    player(F, x - 16, y + 31, 'phones', ((17, 27), (12, 28), (11, 31)), ((27, 27), (32, 25), (34, 21)), STAND, True)
-    player(F, x - 6, y + 38, 'astro', ((17, 27), (12, 28), (11, 31)), ((27, 27), (30, 29), (30, 31)), STAND)
-def app_party(F, x, y):
-    L = W.Layer()
-    for c, *pts in (('ffe07c', (1, 4), (2, 4), (22, 9), (22, 10)), ('9ce4ff', (4, 9), (4, 10), (20, 3), (21, 3)), ('a4e464', (1, 14), (2, 14), (24, 15), (24, 16)), ('ffffff', (7, 3), (18, 7), (23, 21), (1, 20))):
-        L.dots(W.c(c), *[(x + a, y + b) for a, b in pts])
-    W.put(F, L); bare_head(F, x + 4, y + 12, 'phones')
-    L = W.Layer(); L.rows(x + 8, y + 1, *GOODS['cone']); W.put(F, L.ink(INKY))
-def app_games(F, x, y):
-    L = W.Layer()
-    L.rows(x + 1, y + 5, ['...wwwww......wwwww...', '..wmmmmmmmmmmmmmmmmw..', '.wmmmmmmmmmmmmmmmmmmw.', 'wmmmkkmmmmmmmmmmyymmmw', 'wmmmkkmmmmmmmmmmyymmmw', 'mmkkkkkkmmppmmrrmmggmm',
-        'mmkkkkkkmmppmmrrmmggmm', 'mmmmkkmmmmmmmmmmbbmmmm', 'mmmmkkmmmmmmmmmmbbmmmm', 'mmmmmmmmmmmmmmmmmmmmmm', 'mmmmmmmnnnnnnnnmmmmmmm', 'nmmmmmn........nmmmmmn', '.nnnnn..........nnnnn.'],
-        {'w': W.c('ffffff'), 'm': W.c('d4dcec'), 'n': W.c('8c98b8'), 'k': W.c('2c3450'), 'p': W.c('e271e4'), 'y': W.c('ffc83c'), 'r': W.c('f0504f'), 'g': W.c('4fc84a'), 'b': W.c('3c9cec')})
-    W.put(F, L.ink(INKY))
-def app_profile(F, x, y):
-    L = W.Layer(); L.rect(x + 1, y + 1, x + 24, y + 21, W.c('e4e8f4')); L.rect(x + 1, y + 1, x + 24, y + 1, W.c('ffffff')); L.rect(x + 1, y + 21, x + 24, y + 21, W.c('9094b4')); W.put(F, L.ink(INKY))
-    d = ImageDraw.Draw(F); rect(d, x + 3, y + 3, x + 22, y + 15, '#40296f')
-    rect(d, x + 3, y + 11, x + 22, y + 15, '#7642ba')
-    box = Image.new('RGBA', F.size); bare_head(box, x + 4, y + 4, 'keeper'); F.alpha_composite(box.crop((x + 3, y + 3, x + 23, y + 16)), (x + 3, y + 3))
-    rect(d, x + 3, y + 18, x + 13, y + 19, '#5a6988'); rect(d, x + 16, y + 18, x + 17, y + 19, '#ffc83c'); rect(d, x + 19, y + 18, x + 20, y + 19, '#e271e4')
-def app_market(F, x, y):
-    L = W.Layer()
-    for a, b, n in ((9, 4, 7), (6, 6, 13), (4, 8, 17)):
-        L.rect(x + a, y + b, x + a + n, y + b + 2, W.GOLD[2]); L.rect(x + a, y + b, x + a + n, y + b, W.GOLD[3])
-        for i in range(a + 2, a + n, 4): L.rect(x + i, y + b + 1, x + i, y + b + 2, W.GOLD[1])
-    W.put(F, L.ink(INKY)); cargo(F, x + 2, y + 11, 22, 11, BERRY)
-def app_settings(F, x, y):
-    L, cx, cy = W.Layer(), x + 12.5, y + 11.5
-    for i in range(26):
-        for j in range(24):
-            u, v = x + i - cx, y + j - cy; r = math.hypot(u, v); t = (math.degrees(math.atan2(v, u)) + 382.5) % 45
-            if 3.4 < r < (11.2 if 11 < t < 34 else 8.2): L.px(x + i, y + j, W.c('ffffff' if u + v < -8 else 'd4dcec' if u + v < 6 else 'a0acc8') if r > 5 else W.c('8c98b8'))
-    W.put(F, L.ink(INKY))
+    L.rows(x, y, HEADS[who], dict(s=h[0], S=h[1], h=h[2], H=h[3], L=W.mix(h[3], W.c('ffffff'), .4), d=skin[1], f=skin[2], g=skin[1], K=INKY)); W.put(im, L.ink(INKY))
+def friends_scene():
+    """Two friends jump towards each other and wave. 87 x 67."""
+    im = sky(87, 67, 130)
+    ringed(im, 9, 20, 5, FIRE); ringed(im, 77, 21, 6, OCEAN); ringed(im, 44, 21, 2.6, MINTY, False)
+    platform(im, 4, 82, 59, BERRY, 5)
+    player(im, 1, 58, 'phones', ((17, 27), (12, 28), (10, 31)), ((27, 27), (32, 23), (35, 16)), STRIDE)
+    player(im, 38, 58, 'astro', ((17, 27), (12, 29), (11, 32)), ((27, 27), (32, 23), (35, 16)), STRIDE, True)
+    return im.crop((0, 0, 87, 67))
 im, d = window('PHONE')
-# the phone lies on its side: a light case around the screen
-rect(d, 8, 23, 167, 128, BLACK); rect(d, 7, 24, 168, 127, BLACK)
-rect(d, 9, 24, 166, 127, STEEL_XL); rect(d, 8, 25, 167, 126, STEEL_XL); rect(d, 9, 24, 166, 24, WHITE); rect(d, 8, 25, 8, 126, WHITE); rect(d, 9, 127, 166, 127, STEEL); rect(d, 167, 25, 167, 126, STEEL)
-rect(d, 10, 26, 165, 125, BLACK)
-im.paste(sky(154, 98, 20).crop((0, 0, 154, 98)), (11, 27)); d = ImageDraw.Draw(im)
-for p in ((11, 27), (164, 27), (11, 124), (164, 124)): d.point(p, BLACK)
-for i in range(4): rect(d, 15 + 2 * i, 32 - i, 15 + 2 * i, 32, WHITE)                # signal, camera, battery
-rect(d, 84, 28, 91, 30, BLACK); d.point((89, 29), '#4bb4ec')
-rect(d, 149, 29, 159, 33, WHITE); rect(d, 150, 30, 158, 32, '#1c2b5e'); rect(d, 150, 30, 156, 32, '#6fcb4d'); rect(d, 160, 30, 160, 32, WHITE)
-for i, (colours, label, draw) in enumerate(((LIME, 'FRIENDS', app_friends), (PINK, 'PARTY', app_party), (BLUE, 'GAMES', app_games),
-                                        (LILAC, 'PROFILE', app_profile), (AMBER, 'MARKET', app_market), (SLATE_APP, 'SETTINGS', app_settings))):
-    app(im, 22 + 51 * (i % 3), 35 + 43 * (i // 3), colours, label, draw)
-rect(d, 72, 121, 103, 122, WHITE); rect(d, 72, 123, 103, 123, '#1a1c3e')
+tile(im, 8, 24, 96, 94, ORBIT); im.paste(friends_scene(), (9, 26))
+text(im, 53 - width('FRIENDS') // 2, 29, 'FRIENDS', WHITE, '#0c1a48')
+button(im, 8, 96, 96, 111, AMBER, 'MARKETPLACE'); button(im, 8, 114, 96, 129, GREY, 'SETTINGS')
+y = goods_tile(im, 24, 58, PINK, 'PARTY')
+on(im, 'gift', 103, y - 11); on(im, 'cone', 125, y - 13); on(im, 'cake', 144, y - 11)
+y = goods_tile(im, 60, 94, SKYBLUE, 'GAMES')
+mark(im, 103, y - 13, 'x'); on(im, 'pad', 121, y - 11); mark(im, 149, y - 13, 'o')
+y = goods_tile(im, 96, 129, LIME, 'PROFILE')
+bare_head(im, 104, y - 10, 'keeper'); plate(im, 125, y - 14, 162, y - 1); d = ImageDraw.Draw(im)
+rect(d, 129, y - 10, 147, y - 9, WHITE); rect(d, 129, y - 7, 141, y - 6, STEEL); sprite(im, 151, y - 11, ICONS['heart'][0], {'o': BLACK, **ICONS['heart'][1]})
 im.save(TEX + 'phone.png')
 
 # -- text sheet: white, tinted by the component's colour, with a see-through shadow that suits any tile
