@@ -8,8 +8,10 @@ white shelf, dark text plates), but every pixel is drawn here. Needs Pillow. Liv
 .github so it is left out of the published pack. Positions are shared with
 ShopScreen.java in TopiaCore.
 """
-import json, os
+import json, os, sys
 from PIL import Image, ImageDraw
+sys.dont_write_bytecode = True
+import shop_backdrop as world       # our own characters, houses and clouds, from the wall behind the shopkeeper
 
 TEX = 'assets/clubtopia/textures/ui/shop/'
 FONT = 'assets/clubtopia/font/'
@@ -132,7 +134,7 @@ def awning(im):
     rect(d, 3, 17, 3, 21, BLACK); rect(d, 172, 17, 172, 21, BLACK)
 
 # -- browse
-im, d = window('SHOP')
+im, d = window('MARKETPLACE')
 for g in range(3):
     for y in (41, 77): slot(d, 8 + 54 * g, y, 59 + 54 * g, y + 32)
 balance_plates(im)
@@ -205,6 +207,198 @@ balance_plates(im)
 awning(im); im.save(TEX + 'confirm.png')
 im, d = new(54, 16); button(im, 0, 0, 53, 15, GREY, 'NOT YET'); im.save(TEX + 'buy_off.png')
 
+# -- marketplace: main menu, listing an item, own listings
+W = world
+LILAC = ('#cdb0ff', '#7f4fe0', '#9366ee', '#43249c', '#2d1670', '#a783f6', '#c9b0ff')
+LIME = ('#c8f58a', '#46ad3c', '#5cc148', '#1c6b3f', '#0d4430', '#7fd65a', '#b4f07a')
+AMBER = ('#ffe89a', '#f29a1c', '#ffae30', '#a8481a', '#742a12', '#ffc648', '#ffe48a')
+GOODS = {
+ 'felt': (['......3222.......', '.w...322221......', '.yw..3222211.....', '..ww.3222211.....', '..yw322222111....', '...ywOOOYYYo.....',
+           '...oyOOOYbYoo....', '3...oOOOYYYoo..22', '332.oooooooo.2221', '.332222222222211.', '...22221111111...'],
+          {'3': W.FELT[3], '2': W.FELT[2], '1': W.FELT[1], 'O': W.ORANGE[2], 'o': W.ORANGE[1], 'Y': W.GOLD[2], 'b': W.ORANGE[0], 'w': W.GOLD[3], 'y': W.GOLD[2]}),
+ 'king': (['......l......', '.....lgh.....', 'l....lgh....g', 'lg..lgggh..gh', 'lgg.lgggh.ggh', 'lggglgggggggh', 'lgRRggBBggRRh',
+           'lgRrggBeggRrh', 'lgggggggggghh', 'ohhhhhhhhhhho'],
+          {'l': W.GOLD[3], 'g': W.GOLD[2], 'h': W.GOLD[1], 'o': W.GOLD[0], 'R': W.RED[2], 'r': W.RED[1], 'B': W.AQUA[2], 'e': W.AQUA[1]}),
+ 'cone': (['....wv.....', '...wwwv....', '....wv.....', '....pq.....', '...lpqq....', '...yypq....', '..lppyyq...', '..lpppqq...', '.lyyppqqq..',
+           '.lppyyyqq..', 'lpppppqyyq.', 'wwvwwvwwvwv', '.wv.wv.wv..'],
+          {'w': W.CREAM[3], 'v': W.CREAM[1], 'l': W.PINK[3], 'p': W.PINK[2], 'q': W.PINK[1], 'y': W.GOLD[2]}),
+ 'plush': (['.ll.......bb.', 'lbbb.....bbd.', 'lbbbbbbbbbbd.', '.lbbbbbbbbd..', 'lbbbbbbbbbbd.', 'lbKbbbbbKbbd.', 'lbKbbKbbKbbd.', 'ppbbKbKbbppd.',
+            '.lbcccccbbd..', 'bbccccccccbdd', 'bbccccccccbdd', '.bbccccccbdd.', '.bbbd..bbbd..'],
+           {'l': W.BLUE[3], 'b': W.c('6f8df2'), 'd': W.c('4a55c4'), 'c': W.STONE[3], 'p': W.PINK[3], 'K': W.INK}),
+ 'mug': (['..s...s....', '..ss..ss...', '...s...s...', '...........', 'wwwwwwwwv..', 'wkkkkkkkv..', 'wwwwwwwwvvv', 'wrrwrrwwv.v', 'wrrrrrwwv.v', 'wwrrrwwwvvv',
+          'wwwrwwwwv..', '.wwwwwvv...'],
+         {'w': W.CREAM[3], 'v': W.CREAM[1], 'k': W.WOOD[1], 'r': W.RED[2], 's': W.c('e2d0ff')}),
+ # the raccoon of the backdrop, here on its feet with both paws up
+ 'porter': (['aa.........bb', 'aaa.......bbb', 'tuAa.....aAtu', 'tuaaaaaaaaatu', 'tuwwwaaawwwtu', 'twKKKwawKKKvu', 'tKKWKKwKKWKKu', 'taKKKwwwKKKbu',
+             'ttwwwwKwwwvuu', '.ttwwwwwvvuu.', '..ttttttuuu..', '..ttttttuuu..', '..tttttuuuu..', '..tttttuuuu..', '..aaa..bbb...', '..aaa..bbb...'],
+            W.SPR['coon'][1] | {'t': W.PINK[2], 'u': W.PINK[1]}),
+}
+W.SPR.update(GOODS)
+def on(im, name, x, y, flip=False): W.spr(im, name, x, y, flip)
+TINY = {'V': '#.# #.# #.# #.# .#.', 'I': '# # # # #', 'P': '##. #.# ##. #.. #..', 'R': '##. #.# ##. #.# #.#', 'O': '### #.# #.# #.# ###',
+        'G': '### #.. #.# #.# ###'}
+def saber(im, x, y, n=13):
+    """Leans against the wall: a steel grip and a beam in three tones."""
+    L = W.Layer()
+    for i in range(n):
+        beam = i > 4
+        for k, col in enumerate((W.AQUA[2], W.c('ffffff'), W.AQUA[1]) if beam else (W.STONE[3], W.STONE[1], W.STONE[0])):
+            L.px(x + i + k, y - i, col)
+    L.dots(W.RED[2], (x + 3, y - 2))
+    L.rect(x + 3, y - 5, x + 4, y - 5, W.GOLD[2]); L.rect(x + 6, y - 4, x + 7, y - 4, W.GOLD[1])
+    W.put(im, L.ink())
+def banner(im, x, y, word, ramp):
+    """A title on a cloth banner with folded tails."""
+    n = sum(len(TINY[c].split()[0]) + 1 for c in word) + 3
+    L = W.Layer()
+    for a, s in ((x - 3, 1), (x + n + 2, -1)):
+        L.rect(min(a, a + 3 * s), y + 3, max(a, a + 3 * s), y + 9, ramp[1]); L.rect(a + 3 * s, y + 3, a + 3 * s, y + 9, ramp[0])
+        L.dots((0, 0, 0, 0), (a, y + 5), (a, y + 6), (a, y + 7), (a + s, y + 6))
+    W.put(im, L.ink()); L = W.Layer()
+    L.rect(x, y, x + n - 1, y + 7, ramp[1]); L.rect(x, y, x + n - 1, y, ramp[3]); L.rect(x, y + 1, x + n - 1, y + 1, ramp[2])
+    i = x + 2
+    for c in word:
+        rows = TINY[c].split()
+        for j, r in enumerate(rows):
+            for k, v in enumerate(r):
+                if v == '#': L.px(i + k, y + 2 + j, W.c('ffffff'))
+        i += len(rows[0]) + 1
+    W.put(im, L.ink())
+def goods_tile(im, y0, y1, pal, label):
+    """Label, stepped glow and the white shelf. Returns the y the goods stand on."""
+    d = ImageDraw.Draw(im); x0, x1 = 98, 167
+    tile(im, x0, y0, x1, y1, pal)
+    for y in range(y0 + 9, y1 - 2):
+        for x in range(x0 + 3, x1 - 2):
+            r = abs(x // 2 * 2 - 132) ** 2 * .32 + ((y - y0) // 2 * 2 - 22) ** 2
+            if r < 70: d.point((x, y), pal[6])
+            elif r < 190: d.point((x, y), pal[5])
+    shelf(d, x0 + 3, x1 - 3, y1 - 7)
+    text(im, (x0 + x1 + 1 - width(label)) // 2, y0 + 4, label, WHITE, pal[3])
+    return y1 - 7
+
+def sell_scene():
+    """Our hat stall: the frog buys, the others bring their things. 87 x 84."""
+    im = Image.new('RGBA', (W.W, W.H), W.INK); L = W.Layer()
+    sky = W.cs('1c74cc 1f86da 2a9ce6 44b6f0 6cd0f8 a4e8fc')
+    for y in range(84):
+        for x in range(87): L.px(x, y, sky[max(0, min(5, (y + abs(x // 6 * 6 - 42) // -5 + 2) // 11))])
+    for x, y in ((8, 15), (81, 14), (20, 20), (4, 9), (78, 21)): L.dots(W.c('d4f6ff'), (x, y))
+    W.put(im, L)
+    W.cloud(im, -14, 20, 0, W.ICE); W.cloud(im, 62, 26, 0, W.ICE, True)
+    W.bank(im, [(0, 60), (12, 57), (30, 55), (60, 57), (76, 54)], W.CYAN, 3)
+    W.leaves(im, [(3, 55, 5), (9, 57, 4)], W.LIME, 3)
+    # inside of the stall
+    L = W.Layer(); L.box(24, 32, 62, 58, W.planks(W.cs('2c1a68 40268c 5434a8 6c48c8'), 5, 8)); W.put(im, L.ink())
+    W.glow(im, 43, 45, [(20, .2), (14, .32), (8, .42)], W.c('ffa050'), only=lambda x, y: 24 <= x <= 62 and 32 <= y <= 58)
+    L = W.Layer()
+    for x in (22, 62):
+        L.rect(x, 32, x + 2, 74, W.WOOD[2]); L.rect(x, 32, x, 74, W.WOOD[3]); L.rect(x + 2, 32, x + 2, 74, W.WOOD[1])
+    W.put(im, L.ink())
+    on(im, 'frog', 36, 36)
+    # counter with the blue cloth
+    L = W.Layer(); L.box(20, 57, 66, 75, W.planks(W.WOOD, 6, 5)); L.rect(18, 55, 68, 57, W.WOOD[3]); L.rect(18, 57, 68, 57, W.WOOD[1]); W.put(im, L.ink())
+    L = W.Layer(); edge = [(28, 64), (33, 69), (38, 64), (43, 71), (48, 64), (53, 69), (58, 64)]
+    L.poly([(28, 57)] + edge + [(58, 57)], W.BLUE[1]); L.line(edge, W.GOLD[2]); L.rect(28, 57, 58, 57, W.BLUE[3])
+    L.rows(40, 60, ['...g...', 'ggggggg', '.ggggg.', '.gg.gg.'], {'g': W.GOLD[2]}); W.put(im, L.ink())
+    on(im, 'jar', 52, 44); on(im, 'bunny', 25, 43)
+    # the hat that is its roof
+    L = W.Layer()
+    L.poly([(14, 25), (24, 28), (43, 30), (62, 28), (72, 25), (69, 32), (60, 35), (43, 36), (26, 35), (17, 32)], W.FELT[1])
+    L.line([(16, 28), (26, 31), (43, 33), (58, 31)], W.FELT[2]); L.line([(14, 25), (24, 28), (43, 30), (62, 28), (72, 25)], W.FELT[3])
+    W.put(im, L.ink())
+    L = W.Layer()
+    L.tex([(26, 29), (27, 18), (31, 14), (39, 13), (47, 12), (54, 14), (57, 20), (59, 29), (43, 31)],
+          lambda x, y: W.FELT[3 if x < 30 else 2 if x < 42 else 1 if x < 53 else 0])
+    L.poly([(26, 23), (43, 25), (58, 23), (59, 28), (43, 30), (26, 28)], W.ORANGE[2]); L.line([(26, 23), (43, 25), (58, 23)], W.ORANGE[3])
+    L.line([(44, 14), (46, 17), (45, 21)], W.FELT[0]); L.line([(45, 14), (47, 17), (46, 21)], W.FELT[3])
+    L.line([(26, 28), (43, 30), (59, 28)], W.ORANGE[0]); L.rect(45, 23, 51, 29, W.GOLD[2]); L.rect(45, 23, 51, 23, W.GOLD[3]); L.rect(47, 25, 49, 27, W.ORANGE[0])
+    W.put(im, L.ink())
+    L = W.Layer()                                             # the yellow feather
+    for i in range(15):
+        cx, w = 29 - round(8 * (i / 14) ** 1.6), (0, 1, 1, 1, 2, 2, 2, 2, 1, 1, 1, 1, 1, 0, 0)[i]
+        for x in range(cx - w, cx + w + 1): L.px(x, 27 - i, W.GOLD[3 if x < cx else 2 if x > cx else 1])
+    W.put(im, L.ink())
+    on(im, 'cat', 56, 11)
+    # ground and the ones who sell
+    W.bank(im, [(0, 74), (16, 72), (34, 75), (58, 74), (72, 71)], W.SEA, 3)
+    W.bank(im, [(0, 82), (20, 80), (46, 81), (70, 79)], W.CYAN, 3)
+    L = W.Layer()
+    for a, b, y in ((5, 26, 80), (71, 86, 80), (47, 60, 81)): L.rect(a, y, b, y, W.SEA[0]); L.rect(a + 2, y + 1, b + 2, y + 1, W.CYAN[0])
+    W.put(im, L)
+    on(im, 'hog', 2, 61, True); on(im, 'gift', 18, 68)
+    on(im, 'porter', 71, 64); on(im, 'king', 71, 55)
+    on(im, 'star', 46, 71)
+    return im.crop((0, 0, 87, 84))
+
+im, d = window('MARKETPLACE')
+tile(im, 8, 24, 96, 112, BLUE); im.paste(sell_scene(), (9, 26))
+text(im, 53 - width('SELL ITEMS') // 2, 29, 'SELL ITEMS', WHITE, BLUE[3])
+button(im, 8, 114, 96, 129, RED, 'MY LISTINGS')
+y = goods_tile(im, 24, 58, LIME, 'HATS')
+on(im, 'felt', 102, y - 11); on(im, 'king', 126, y - 10); on(im, 'cone', 148, y - 13)
+y = goods_tile(im, 60, 94, LILAC, 'ITEMS')
+on(im, 'plush', 104, y - 13); saber(im, 123, y - 1); on(im, 'mug', 149, y - 12)
+y = goods_tile(im, 96, 129, AMBER, 'TITLES')
+banner(im, 104, y - 11, 'VIP', W.RED); banner(im, 126, y - 11, 'PRO', W.VIOLET); banner(im, 150, y - 11, 'GG', W.TEAL)
+im.save(TEX + 'market.png')
+
+def coin_strip(im, x, pal, plus):
+    """The badge in row 0 and the five coins below it. x is the left edge of the column's item place."""
+    d = ImageDraw.Draw(im)
+    rect(d, x - 1, 35, x + 16, 129, BLACK); rect(d, x, 36, x + 15, 128, NAVY); rect(d, x, 36, x + 15, 36, STEEL_L); rect(d, x, 36, x, 128, STEEL_D); rect(d, x, 128, x + 15, 128, NAVY_D)
+    clear_pts = ((x - 1, 35), (x + 16, 35), (x - 1, 129), (x + 16, 129))
+    for p in clear_pts: d.point(p, STEEL)
+    for k, name in enumerate(('coin', 'coin100', 'coin1k', 'coin100k', 'coin1m')):
+        y = 42 + 18 * k
+        if k: rect(d, x, y - 2, x + 15, y - 2, NAVY_D); rect(d, x, y - 1, x + 15, y - 1, STEEL_D)
+        coin = Image.open(f'assets/clubtopia/textures/item/{name}.png').convert('RGBA'); im.alpha_composite(coin, (x, y))
+    L = W.Layer(); L.ball(x + 7.5, 31.5, 7.5, 7.5, W.cs(pal)); W.put(im, L.ink())
+    d = ImageDraw.Draw(im)
+    for col, o in ((W.cs(pal)[0], 1), (WHITE, 0)):
+        rect(d, x + 4, 31 + o, x + 11, 32 + o, col)
+        if plus: rect(d, x + 7, 28 + o, x + 8, 35 + o, col)
+
+def night_scene():
+    """Our village at night. A cloud carries the item. 120 x 67."""
+    im = Image.new('RGBA', (W.W, W.H), W.INK); L = W.Layer()
+    sky = W.cs('10164a 1f0c4c 3a0f70 5e129a 8a16b8 bc28c8 ea4cdc')
+    for y in range(68):
+        for x in range(122): L.px(x, y, sky[max(0, min(6, (y + (x // 8 * 8 - 60) // 7) // 9))])
+    for x, y in ((42, 5), (40, 20), (114, 8), (74, 6), (6, 38), (113, 33), (80, 27), (58, 9)):
+        o = L.p[x, y]; L.dots(W.c('ffffff'), (x, y)); L.dots(W.mix(o, W.c('ffffff'), .45), (x - 1, y), (x + 1, y), (x, y - 1), (x, y + 1))
+    W.put(im, L)
+    L = W.Layer(); W.stripes(L, 98, 17, 10, [W.cs(r) for r in ('7a1f58 c4483c ff8a3c ffc470', '8a3050 e07a4c ffc06c fff0b0', '6a1650 a83048 e85a48 ff9870', '8a3050 e07a4c ffc06c fff0b0')], .32); W.put(im, L.ink())
+    W.cloud(im, 30, 9, 1, W.DUSK); W.cloud(im, 84, 22, 1, W.ROSE); W.cloud(im, 0, 27, 0, W.LILAC)
+    W.hot_air(im, 17, 13, 9); W.cloud(im, 37, 33, 2, W.LILAC)
+    W.bank(im, [(0, 52), (20, 49), (44, 52), (76, 50), (100, 47)], W.cs('8c1cac b428bc e44cc8 ff9ce4'), 3)
+    W.bank(im, [(0, 60), (26, 58), (56, 60), (88, 58)], W.SEA, 3)
+    W.leaves(im, [(3, 54, 4), (33, 56, 4)], W.LIME, 7); W.leaves(im, [(86, 54, 5), (80, 57, 3)], W.AUTUMN, 8)
+    W.house(im, 10, 50, 11, 9, 8, W.ORANGE, W.MINT, 1); W.pane(im, 14, 51, 4, 4)
+    W.house(im, 45, 54, 9, 6, 7, W.RED, W.VIOLET, 3); W.pane(im, 48, 55)
+    on(im, 'bunny', 70, 51)
+    W.house(im, 96, 49, 11, 10, 8, W.ORANGE, W.BLUE, 5); W.pane(im, 100, 50, 4, 4)
+    return im.crop((0, 0, 120, 67))
+
+im, d = window('LIST MY ITEM')
+rect(d, 7, 22, 168, 129, STEEL); rect(d, 7, 22, 168, 22, STEEL_XL); rect(d, 7, 129, 168, 129, STEEL_D)
+plate(im, 27, 23, 148, 42)
+rect(d, 27, 44, 148, 111, BLACK); im.paste(night_scene().crop((0, 0, 120, 66)), (28, 45))
+d = ImageDraw.Draw(im)
+rect(d, 77, 57, 98, 78, BLACK); rect(d, 76, 58, 99, 77, BLACK); rect(d, 77, 58, 98, 77, WHITE); rect(d, 78, 78, 97, 78, STEEL_XL); rect(d, 77, 77, 98, 77, STEEL_XL)
+rect(d, 77, 79, 98, 79, BLACK)
+rect(d, 79, 59, 96, 76, '#5b5b66'); rect(d, 80, 60, 96, 76, '#b4b4bc'); rect(d, 80, 60, 95, 75, '#8b8b8b')
+coin_strip(im, 8, '0d5c34 2f9c3c 58c84a b4f07a', True); coin_strip(im, 152, '7a1238 c22f42 ee5450 ff9a98', False)
+button(im, 42, 113, 59, 129, RED, 'X'); button(im, 62, 113, 133, 129, GREEN, 'CONFIRM')
+im.save(TEX + 'sell.png')
+im, d = new(72, 17); button(im, 0, 0, 71, 16, GREY, 'CONFIRM'); im.save(TEX + 'sell_off.png')
+
+im, d = window('MY LISTINGS')
+for g in range(3):
+    for y in (41, 77): slot(d, 8 + 54 * g, y, 59 + 54 * g, y + 32)
+plate(im, 8, 25, 167, 39); balance_plates(im)
+awning(im); im.save(TEX + 'listings.png')
+
 # -- text sheet: white, tinted by the component's colour, with a see-through shadow that suits any tile
 chars = list(GLYPHS); COLS = 8
 while len(chars) % COLS: chars.append('\0')
@@ -223,7 +417,8 @@ def write(name, providers):
 write('shop', [bitmap('panel', 0, 133, '\uE100'), bitmap('confirm', 0, 133, '\uE101'),
     *(bitmap(f'card_{n}', y, 34, chr(0xE110 + n + 4 * r)) for n in range(3) for r, y in enumerate((41, 77))),
     *(bitmap(f'tab_{n}', 25, 15, chr(0xE120 + n)) for n in range(3)), bitmap('tab_off', 25, 15, '\uE123'),
-    bitmap('prev', 114, 15, '\uE102'), bitmap('next', 114, 15, '\uE103'), bitmap('buy_off', 95, 16, '\uE104')])
-for y in (30, 64, 66, 82, 100, 118):
+    bitmap('prev', 114, 15, '\uE102'), bitmap('next', 114, 15, '\uE103'), bitmap('buy_off', 95, 16, '\uE104'),
+    bitmap('market', 0, 133, '\uE140'), bitmap('sell', 0, 133, '\uE141'), bitmap('listings', 0, 133, '\uE142'), bitmap('sell_off', 113, 17, '\uE145')])
+for y in (30, 64, 66, 74, 82, 100, 118):
     write(f'shop_{y}', [bitmap('text', y, 6, *text_rows), bitmap('coin', y - 3, 12, '\uE130'), bitmap('star', y - 3, 12, '\uE131')])
 print('narrow glyphs:', {c: len(g.split()[0]) for c, g in GLYPHS.items() if len(g.split()[0]) != 5})

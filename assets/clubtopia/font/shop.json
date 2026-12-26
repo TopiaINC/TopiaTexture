@@ -158,6 +158,42 @@
       "chars": [
         "\ue104"
       ]
+    },
+    {
+      "type": "bitmap",
+      "file": "clubtopia:ui/shop/market.png",
+      "ascent": 19,
+      "height": 133,
+      "chars": [
+        "\ue140"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "clubtopia:ui/shop/sell.png",
+      "ascent": 19,
+      "height": 133,
+      "chars": [
+        "\ue141"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "clubtopia:ui/shop/listings.png",
+      "ascent": 19,
+      "height": 133,
+      "chars": [
+        "\ue142"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "clubtopia:ui/shop/sell_off.png",
+      "ascent": -94,
+      "height": 17,
+      "chars": [
+        "\ue145"
+      ]
     }
   ]
 }
