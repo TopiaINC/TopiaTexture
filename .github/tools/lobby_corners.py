@@ -233,7 +233,9 @@ def moment(i):
     global F
     F = i / FRAMES; return party(), outside()
 def moving():
-    """The moving pictures: a flat item model for each half, 2 x 1 blocks, shown by an item display at twice the size, seen from either side."""
+    """The moving pictures: a flat item model for each half, 2 x 1 blocks, shown by an item display at twice the size.
+    The game shades items by the way a face looks: upright ones get 50 to 75 % and no light setting helps. It only knows six ways, so this picture
+    lies on its back, tilted by 40 degrees: that still counts as 'up'. The display turns it the last 50 and it gets full light."""
     with Pool() as pool: frames = pool.map(moment, range(FRAMES), 2)
     for k, name in enumerate(('party', 'outside')):
         for h, half in enumerate(('left', 'right')):
@@ -241,8 +243,8 @@ def moving():
             for i, q in enumerate(frames): o.paste(q[k].crop((128 * h, 0, 128 * h + 128, 64)).convert('RGB'), (0, 64 * i))
             o.save(f'{A}textures/item/{n}.png', optimize=True)
             json.dump({'animation': {'width': 128, 'height': 64, 'frametime': TICKS}}, open(f'{A}textures/item/{n}.png.mcmeta', 'w'), indent=2)
-            json.dump({'textures': {'0': f'clubtopia:item/{n}', 'particle': f'clubtopia:item/{n}'}, 'elements': [{'from': [-8, 0, 8], 'to': [24, 16, 8], 'shade': False, 'light_emission': 15,
-                       'faces': {q: {'uv': [0, 0, 16, 16], 'texture': '#0'} for q in ('north', 'south')}}]}, open(f'{A}models/item/{n}.json', 'w'), indent=2)
+            json.dump({'textures': {'0': f'clubtopia:item/{n}', 'particle': f'clubtopia:item/{n}'}, 'elements': [{'from': [-8, 8, 0], 'to': [24, 8, 16], 'rotation': {'origin': [8, 8, 8], 'axis': 'x', 'angle': 40}, 'shade': False, 'light_emission': 15,
+                       'faces': {'up': {'uv': [0, 0, 16, 16], 'texture': '#0'}}}]}, open(f'{A}models/item/{n}.json', 'w'), indent=2)
             json.dump({'model': {'type': 'minecraft:model', 'model': f'clubtopia:item/{n}'}}, open(f'{A}items/{n}.json', 'w'), indent=2)
 def main():
     o = Image.new('RGBA', (BW, 2 * BH)); o.paste(party(), (0, 0)); o.paste(outside(), (0, BH))

@@ -7,27 +7,27 @@
     {
       "from": [
         -8,
-        0,
-        8
+        8,
+        0
       ],
       "to": [
         24,
-        16,
-        8
+        8,
+        16
       ],
+      "rotation": {
+        "origin": [
+          8,
+          8,
+          8
+        ],
+        "axis": "x",
+        "angle": 40
+      },
       "shade": false,
       "light_emission": 15,
       "faces": {
-        "north": {
-          "uv": [
-            0,
-            0,
-            16,
-            16
-          ],
-          "texture": "#0"
-        },
-        "south": {
+        "up": {
           "uv": [
             0,
             0,
