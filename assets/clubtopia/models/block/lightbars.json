@@ -1,1 +1,12 @@
-{"parent":"minecraft:block/cube","textures":{"particle":"clubtopia:block/lightbars","north":"clubtopia:block/lightbars","south":"clubtopia:block/lightbars","east":"clubtopia:block/lightbars","west":"clubtopia:block/lightbars","up":"block/granite","down":"block/granite"}}
+{
+  "parent": "minecraft:block/cube",
+  "textures": {
+    "particle": "clubtopia:block/lightbars",
+    "north": "clubtopia:block/lightbars",
+    "south": "clubtopia:block/lightbars",
+    "east": "clubtopia:block/lightbars",
+    "west": "clubtopia:block/lightbars",
+    "up": "minecraft:block/granite",
+    "down": "minecraft:block/granite"
+  }
+}

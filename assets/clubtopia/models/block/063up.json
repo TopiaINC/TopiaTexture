@@ -1,1 +1,126 @@
-{"parent":"minecraft:block/cube","textures":{"particle":"clubtopia:block/063up","north":"clubtopia:block/063up","south":"clubtopia:block/063up","east":"clubtopia:block/063up","west":"clubtopia:block/063up","up":"minecraft:block/end_stone_bricks","down":"minecraft:block/end_stone_bricks"}}
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "#wall",
+    "wall": "minecraft:block/black_concrete",
+    "line": "clubtopia:block/line_blue"
+  },
+  "elements": [
+    {
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        16,
+        5,
+        16
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            16,
+            5
+          ],
+          "texture": "#line",
+          "cullface": "north"
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            16,
+            5
+          ],
+          "texture": "#line",
+          "cullface": "south"
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            16,
+            5
+          ],
+          "texture": "#line",
+          "cullface": "east"
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            16,
+            5
+          ],
+          "texture": "#line",
+          "cullface": "west"
+        },
+        "down": {
+          "texture": "#wall",
+          "cullface": "down"
+        }
+      }
+    },
+    {
+      "from": [
+        0,
+        5,
+        0
+      ],
+      "to": [
+        16,
+        16,
+        16
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            16,
+            11
+          ],
+          "texture": "#wall",
+          "cullface": "north"
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            16,
+            11
+          ],
+          "texture": "#wall",
+          "cullface": "south"
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            16,
+            11
+          ],
+          "texture": "#wall",
+          "cullface": "east"
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            16,
+            11
+          ],
+          "texture": "#wall",
+          "cullface": "west"
+        },
+        "up": {
+          "texture": "#wall",
+          "cullface": "up"
+        }
+      }
+    }
+  ]
+}

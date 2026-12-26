@@ -1,1 +1,12 @@
-{"parent":"minecraft:block/cube","textures":{"particle":"clubtopia:block/tmp_mc_ttt_tile_tr","north":"clubtopia:block/tmp_mc_ttt_tile_tr","south":"clubtopia:block/tmp_mc_ttt_tile_tr","east":"clubtopia:block/tmp_mc_ttt_tile_tr","west":"clubtopia:block/tmp_mc_ttt_tile_tr","up":"clubtopia:block/tmp_mc_ttt_tile_tr","down":"clubtopia:block/tmp_mc_ttt_tile_tr"}}
+{
+  "parent": "minecraft:block/cube",
+  "textures": {
+    "particle": "clubtopia:block/ttt_tile_tr",
+    "north": "clubtopia:block/ttt_tile_tr",
+    "south": "clubtopia:block/ttt_tile_tr",
+    "east": "clubtopia:block/ttt_tile_tr",
+    "west": "clubtopia:block/ttt_tile_tr",
+    "up": "clubtopia:block/ttt_tile_tr",
+    "down": "clubtopia:block/ttt_tile_tr"
+  }
+}

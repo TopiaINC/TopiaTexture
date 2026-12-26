@@ -1,1 +1,12 @@
-{"parent":"minecraft:block/cube","textures":{"particle":"clubtopia:block/equalizer","north":"clubtopia:block/equalizer","south":"clubtopia:block/equalizer","east":"clubtopia:block/equalizer","west":"clubtopia:block/equalizer","up":"block/granite","down":"block/granite"}}
+{
+  "parent": "minecraft:block/cube",
+  "textures": {
+    "particle": "clubtopia:block/equalizer",
+    "north": "clubtopia:block/equalizer",
+    "south": "clubtopia:block/equalizer",
+    "east": "clubtopia:block/equalizer",
+    "west": "clubtopia:block/equalizer",
+    "up": "minecraft:block/granite",
+    "down": "minecraft:block/granite"
+  }
+}
