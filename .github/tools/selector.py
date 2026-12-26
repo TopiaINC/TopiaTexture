@@ -105,7 +105,7 @@ def bucket(im, x, y, col):
     L = W.Layer(); L.rows(x, y, ['pppppppp', 'pppppppp', 'gpgggggd', 'gpggggdd', 'gggggggd', '.gggggd.', '.gggggd.'], dict(p=c(col), g=c('c0c4dc'), d=c('7c80a8'))); W.put(im, L.ink(INK))
 def place(im):
     sky(im, '3c0454 5c0878 840ca0 ac18c4 d838dc', 12); hills(im, 77, 2, 19, '8c0ca4 b014c4 dc30e4 ff90fc', 2); canvas(im, 14, 20); title(im, 'PLACE', 3, 'ffffff c8f8ff 6ce4ff 2cb4f0', '14407c 1c6cb0')
-    bucket(im, 46, 77, 'ff4c78'); bucket(im, 60, 79, 'ffd23c'); bucket(im, 88, 78, '4cc85c'); who(im, 'dj', 13, 86); brush(im, 23, 61, '34d8e0'); who(im, 'party', 134, 87, True); brush(im, 119, 72, 'ffd23c', True)
+    bucket(im, 46, 77, 'ff4c78'); bucket(im, 60, 79, 'ffd23c'); bucket(im, 88, 78, '4cc85c'); who(im, 'dj', 13, 86); brush(im, 20, 72, '34d8e0'); who(im, 'party', 134, 87, True); brush(im, 122, 73, 'ffd23c', True)
 def soon(im, ramp, wall): title(im, 'COMING', 2, ramp, wall, 3, -11); title(im, 'SOON', 2, ramp, wall, 3, 11)
 def soon1(im):                                                       # red: a stage with presents
     sky(im, '40041c 640828 900c3c b8144c e02c60', 21); p = im.load()

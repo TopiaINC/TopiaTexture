@@ -10,6 +10,7 @@ INKY = c('150a2c')
 SKIN = {'light': cs('a05a54 d48a74 fcc4a0'), 'tan': cs('8a4a44 bc7458 e8a27c'), 'brown': cs('4c242c 7c4034 a8644a'), 'gold': cs('b8641a f0a024 ffd444')}
 FRINGE = ['SSSShHHHHHhhhh', 'SSSShhHHHHhhhh', 'SSSShhhhhhhhhh', 'SSSShhhhhhhhhh', 'sSSShhhfhhhhfh', 'sSSshhffhhffff', 'ssddhfffffffff', '.dddfKffffffKf', '.dddfKffffffKf', '..ddffffffffff', '..ddfpffffffpf', '...ggggggggggg']
 SIDE   = ['SSSShhhHHHHhhh', 'SSSShhHHHHhhhh', 'SSSShhhhhhhhhh', 'SSSShhhhhhhhhf', 'sSSShhhhhhffff', 'sSSShhhhffffff', 'sSSshhffffffff', 'sSddhKffffffKf', 'sSddfKffffffKf', 'ssddffffffffff', 'ss.dfpffffffpf', 's..ggggggggggg']
+HOODED = ['.' * 14] * 2 + ['...' + r + '..' for r in ('hhhhhhhhh', 'hHHhhhhhh', 'hhhfhhhfh', 'hffffffff', 'ffKffffKf', 'ffKffffKf', 'fpffffffp', 'fffffffff')] + ['.' * 14] * 2
 SPIKES = ['..S.HH..H..h..', '.SSSHHhHHhhhh.', 'SSSShHHhhhhhhh', 'SSSShhhhhhhhhh', 'sSSShhfhhfhhfh', 'sSSsfhffhffhff', 'ssddffffffffff', '.dddfKffffffKf', '.dddfKffffffKf', '..ddffffffffff', '..ddfpffffffpf', '...ggggggggggg']
 def limb(L, pts, w, ramp, end, at):
     path, cells = [], {}
@@ -20,19 +21,38 @@ def limb(L, pts, w, ramp, end, at):
         for a in range(w):
             for b in range(w): cells[x + a, y + b] = end if i >= len(path) * at else ramp
     for (x, y), q in cells.items(): L.px(x, y, q[2 if (x, y - 1) not in cells else 0 if (x, y + 1) not in cells else 1])
-def person(head, hair, skin, body, sleeve, leg, shoe, near, far, legs, back=None, front=None, cuff=.6, hand=None, hood=False):
+# Arms: straight pieces, 3 thick, with a hand of 3 x 3 at the end. The left arm on the picture, then the right one. One free
+# column stays between arm and body for the dark line, so nothing covers an arm and both are equally thick.
+DOWN, UP, OUT = ((0, 24), (0, 29)), ((0, 25), (3, 25), (3, 21)), ((0, 24), (5, 24))
+def sides(a, b): return tuple((14 - x, y) for x, y in a), tuple((28 + x, y) for x, y in b)
+POSES = {'down': sides(DOWN, DOWN), 'wave': sides(DOWN, UP), 'cheer': sides(UP, UP), 'open': sides(OUT, OUT)}
+def arm(L, pts, ramp, hand, bare=None):
+    """bare: from here on the arm has the colour of the skin, for short sleeves."""
+    path, cells = [pts[0]], {}
+    for (ax, ay), (bx, by) in zip(pts, pts[1:]):
+        n = max(abs(bx - ax), abs(by - ay)); path += [(ax + (bx - ax) * i // n, ay + (by - ay) * i // n) for i in range(1, n + 1)]
+    for i, (x, y) in enumerate(path):
+        for a in range(3):
+            for b in range(3): cells[x + a, y + b] = hand if i == len(path) - 1 or (bare and i >= bare) else ramp
+    for (x, y), q in cells.items():
+        up, low = cells.get((x, y - 1)), cells.get((x, y + 1)); L.px(x, y, q[2 if up is not q else 0 if low is not q else 1])
+def person(head, hair, skin, body, sleeve, leg, shoe, near, far, legs, back=None, front=None, cuff=.6, hand=None, hood=False, pose=None):
     F = Image.new('RGBA', (W.W, W.H)); s = SKIN[skin]; h = cs(hair); hand = cs(hand) if hand else s
     def layer(fn):
         if fn: L = W.Layer(); fn(L); W.put(F, L.ink(INKY))
-    layer(back); layer(lambda L: limb(L, far, 2, cs(sleeve), hand, cuff))
+    if not (pose and back is tank): layer(back)                                               # the arm would hide all of the tank but a stripe
+    if not pose: layer(lambda L: limb(L, far, 2, cs(sleeve), hand, cuff))
     def mid(L):
         for g in legs: limb(L, g, 3, cs(leg), cs(shoe), .62)
         rows, pal = body; L.rows(18, 24, rows, {k: c(v) for k, v in pal.items()})
+    if pose:
+        for q in POSES[pose]: layer(lambda L: arm(L, q, cs(sleeve), hand, 2 if cuff < .5 else None))
     layer(mid)
     face = lambda L: L.rows(16, 12, head, dict(s=h[0], S=h[1], h=h[2], H=h[3], d=s[1], f=s[2], g=s[1], p=mix(s[2], c('ff5a8c'), .45), K=INKY))
     if hood: layer(lambda L: (face(L), front(L)))                                             # a hood is one piece with the face, so no dark edge covers the eyes
     else: layer(face); layer(front)
-    layer(lambda L: limb(L, near, 3, cs(sleeve), hand, cuff)); return F.crop((0, 0, 48, 48))
+    if not pose: layer(lambda L: limb(L, near, 3, cs(sleeve), hand, cuff))
+    return F.crop((0, 0, 48, 48))
 STAND = (((18, 31), (18, 34)), ((23, 31), (23, 34))); SWING = (((18, 31), (16, 35)), ((23, 30), (28, 33))); STEP = (((18, 31), (16, 34)), ((23, 31), (25, 34)))
 JACKET = ['nnnmmwwmm', 'nnnmMwwMm', 'nnnmMwwMm', 'nnnmmwwmm', 'nnnmmwwmm', 'kkktttttt', 'kkktttttt']
 SHIRT = ['nnnmMMMMm', 'nnnmmMMmm', 'nnnmyyymm', 'nnnmmymmm', 'nnnmmmmmm', 'kkktttttt', 'kkktttttt']
@@ -43,7 +63,8 @@ def bow(L): L.rows(12, 9, ['yy...yy', 'Yyy.yyo', 'YyyRyyo', 'yyy.yyo', 'oo...oo'
 def ponytail(L): limb(L, ((14, 15), (11, 18), (10, 24), (7, 28)), 4, cs('6a2098 9c3cd8 c878ff'), cs('8430c0 b45cf0 e0a8ff'), .6)
 def cap(L): L.rows(14, 9, ['..ggGGGGGGGGgg..', '.gggGGGGGGGGGggg', '.gggGGGwwGGGGggg', 'dgggGGGGGGGGGggg', 'dddddddddddddddd'], dict(g=c('1c9c8c'), G=c('34d0b4'), w=c('ffffff'), d=c('106a6c')))
 def frog_hood(L):
-    L.rows(14, 6, ['..aaa.....aaa...', '.aWWWa...aWWWa..', '.aWKWa...aWKWa..', '.aaaaaggaaaaaag.', 'dgggaaGGGGGGGGgg', 'dgggGGGGGGGGGGgg', 'dgggGGGGGGGGGGgg', 'dgggGGGGGGGGGGgg', 'dgggGG........gg', 'dggG...........g', 'dggG...........g', 'dggG...........g', 'dggG...........g', '.dgG...........g', '.dgG...........g', '.ddG..........gg', '..dgggggggggggg.'],
+    """The hood goes all the way round the face, under the chin too."""
+    L.rows(14, 6, ['..aaa.....aaa...', '.aWWWa...aWWWa..', '.aWKWa...aWKWa..', '.aaaaaggaaaaaag.', 'dgggaaGGGGGGGGgg', 'dgggGGGGGGGGGGGg', 'dgggGGGGGGGGGGGg', 'dggGGGGGGGGGGGGg', 'dggGGd.......dGg', 'dggGd.........dg', 'dggGd.........dg', 'dggGd.........dg', 'dggGd.........dg', 'dggGd.........dg', 'dggGd.........dg', 'dggGGd.......dGg', '.dgGGGGGGGGGGGg.', '..ddgggggggggg..'],
            dict(a=c('58cc60'), g=c('2c9450'), G=c('48b85c'), d=c('1c6848'), W=c('ffffff'), K=INKY))
 def helmet(L):
     L.rows(14, 9, ['....wwwwwwwwwww...', '..mmWWWWWWWWWWww..', '.mmmwwwwwwwwwwwww.', 'nmmmw...........w.', 'nmmmw...........w.', 'nmmmw...........w.', 'nmmmw...........w.', 'nmmmw...........w.', 'nmmmw...........w.', 'nmmmw...........w.', 'nmmmw...........w.', 'nmmmw...........w.', 'nnmmw...........w.', '.nnmwwwwwwwwwwwww.', '..nnmmmmmmmmmmmm..'],
@@ -62,14 +83,15 @@ WHO = {
                 near=((16, 25), (12, 27), (9, 24)), far=((27, 25), (30, 22), (33, 20)), legs=SWING, front=cap),
  'astro':  dict(head=SIDE, hair='1c1430 34284c 54446c 7c6c98', skin='brown', body=(SPACE, dict(n='7478a4', m='a8acd0', w='e4e8f8', b='38b4f0', r='ff5a8c', o='a84818', O='f08428', y='ffe070')), sleeve='8488b0 d0d4ec ffffff', leg='8488b0 d0d4ec ffffff', shoe='a84818 f08428 ffc05c', hand='a84818 f08428 ffc05c',
                 near=((16, 25), (12, 28), (9, 29)), far=((27, 25), (30, 21), (33, 19)), legs=SWING, back=tank, front=helmet, hood=True),
- 'froggy': dict(head=FRINGE, hair='3c1c14 5c3020 84482c b06c44', skin='brown', body=(SHIRT, dict(n='1c6848', m='48b85c', M='7ce078', y='bfe88c', k='3c2470', t='6440b0')), sleeve='1c7848 48b85c 7ce078', leg='3c2470 6440b0 8c64dc', shoe='b06014 f0a024 ffd860',
-                near=((16, 25), (12, 26), (12, 29)), far=((27, 26), (32, 24), (34, 19)), legs=STAND, front=frog_hood, hood=True),
+ 'froggy': dict(head=HOODED, hair='180c14 2c1820 3c2028 5c3438', skin='brown', body=(SHIRT, dict(n='1c6848', m='48b85c', M='7ce078', y='bfe88c', k='3c2470', t='6440b0')), sleeve='1c7848 48b85c 7ce078', leg='3c2470 6440b0 8c64dc', shoe='b06014 f0a024 ffd860',
+                near=((16, 25), (14, 26), (13, 28)), far=((27, 26), (31, 24), (32, 21)), legs=STAND, front=frog_hood, cuff=.78, hood=True),
  'star':   dict(hair='000000 000000 000000 000000', skin='gold', body=(SUIT, dict(n='34186c', m='5c30a8', M='8450dc', w='ffffff', r='ff5a8c', y='ffc838', k='24124c', t='3c2080')), sleeve='34186c 5c30a8 8450dc', leg='24124c 3c2080 5c30a8', shoe='14102c 2c2850 50488c', hand='c0c0e0 e8e8ff ffffff',
                 near=((16, 25), (12, 25), (11, 21)), far=((27, 25), (31, 27), (34, 26)), legs=STAND, back=balloon),
 }
-def people():
+def people(poses=None):
     out = {}
     for n, q in WHO.items():
+        q = dict(q, pose=(poses or {}).get(n, 'open' if n == 'star' else 'down'))                 # the star holds a balloon
         if n == 'star':
             blank = dict(q, head=['.'] * 12); im = person(**blank); L = W.Layer(); L.rows(15, 11, STARHEAD, dict(l=c('fff09a'), y=c('ffcc3c'), o=c('e08c1c'), p=c('ff8c70'), K=INKY)); im.alpha_composite(L.ink(INKY).im.crop((0, 0, 48, 48)))
         else: im = person(**q)

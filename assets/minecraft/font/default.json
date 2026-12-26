@@ -827,15 +827,15 @@
       "advances": {
         "\ue140": -55,
         "\ue141": -1,
-        "\ue142": -207,
-        "\ue143": 174,
+        "\ue142": -206,
+        "\ue143": 179,
         "\ue144": -160,
-        "\ue145": -36,
-        "\ue146": 7,
-        "\ue147": 75,
-        "\ue148": -104,
-        "\ue149": -70,
-        "\ue14a": 168,
+        "\ue145": -31,
+        "\ue146": 11,
+        "\ue147": 79,
+        "\ue148": -99,
+        "\ue149": -68,
+        "\ue14a": 171,
         "\ue14b": -220,
         "\ue14c": -144
       }
@@ -899,7 +899,7 @@
     },
     {
       "type": "bitmap",
-      "file": "clubtopia:titles/tmp_mc_ttt_banner.png",
+      "file": "clubtopia:titles/ttt_banner.png",
       "ascent": 20,
       "height": 40,
       "chars": [
