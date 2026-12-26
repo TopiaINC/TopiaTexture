@@ -234,8 +234,9 @@ def moment(i):
     F = i / FRAMES; return party(), outside()
 def moving():
     """The moving pictures: a flat item model for each half, 2 x 1 blocks, shown by an item display at twice the size.
-    The game shades items by the way a face looks: upright ones get 50 to 75 % and no light setting helps. It only knows six ways, so this picture
-    lies on its back, tilted by 40 degrees: that still counts as 'up'. The display turns it the last 50 and it gets full light."""
+    The game shades items by the way a face looks: upright ones get 50 to 75 % and no light setting helps. The tint 0xFDFEFD tells our shaders
+    (include/full_bright.glsl) to give full light. The picture also lies on its back, tilted by 40 degrees, and the display turns it the last 50:
+    that alone is enough without Sodium, where the game takes the nearest of six ways; Sodium takes the real one."""
     with Pool() as pool: frames = pool.map(moment, range(FRAMES), 2)
     for k, name in enumerate(('party', 'outside')):
         for h, half in enumerate(('left', 'right')):
@@ -244,8 +245,8 @@ def moving():
             o.save(f'{A}textures/item/{n}.png', optimize=True)
             json.dump({'animation': {'width': 128, 'height': 64, 'frametime': TICKS}}, open(f'{A}textures/item/{n}.png.mcmeta', 'w'), indent=2)
             json.dump({'textures': {'0': f'clubtopia:item/{n}', 'particle': f'clubtopia:item/{n}'}, 'elements': [{'from': [-8, 8, 0], 'to': [24, 8, 16], 'rotation': {'origin': [8, 8, 8], 'axis': 'x', 'angle': 40}, 'shade': False, 'light_emission': 15,
-                       'faces': {'up': {'uv': [0, 0, 16, 16], 'texture': '#0'}}}]}, open(f'{A}models/item/{n}.json', 'w'), indent=2)
-            json.dump({'model': {'type': 'minecraft:model', 'model': f'clubtopia:item/{n}'}}, open(f'{A}items/{n}.json', 'w'), indent=2)
+                       'faces': {'up': {'uv': [0, 0, 16, 16], 'texture': '#0', 'tintindex': 0}}}]}, open(f'{A}models/item/{n}.json', 'w'), indent=2)
+            json.dump({'model': {'type': 'minecraft:model', 'model': f'clubtopia:item/{n}', 'tints': [{'type': 'minecraft:constant', 'value': 0xFDFEFD}]}}, open(f'{A}items/{n}.json', 'w'), indent=2)
 def main():
     o = Image.new('RGBA', (BW, 2 * BH)); o.paste(party(), (0, 0)); o.paste(outside(), (0, BH))
     o.save(sys.argv[1] if len(sys.argv) > 1 else 'assets/minecraft/textures/clubtopia/images/signs/lobby_corners.png', optimize=True)

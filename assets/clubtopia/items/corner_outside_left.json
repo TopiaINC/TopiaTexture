@@ -1,6 +1,12 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "clubtopia:item/corner_outside_left"
+    "model": "clubtopia:item/corner_outside_left",
+    "tints": [
+      {
+        "type": "minecraft:constant",
+        "value": 16645885
+      }
+    ]
   }
 }
