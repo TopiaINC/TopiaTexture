@@ -68,19 +68,31 @@ def arrows(f):
 BLOCKS = {'lava_lamp': (lava, 48, 5, True, 'bit', (9, 10, 11)),
           'speaker': (speaker, 16, 2, False, 'bit', (3, 4, 5)),
           'arrows': (arrows, 16, 3, False, 'bit', (6, 7, 8))}
+# One block that joins on every side (seamless_blocks.py): side, top, frames, ticks, note block instrument and note.
+SEAMLESS = {'music_bars': ('bars', 'lights', 32, 2, 'bit', 12), 'lava': ('lava', 'lava', 64, 4, 'bit', 13),
+            'lava2': ('lava2', 'lava2', 64, 4, 'bit', 13), 'lava3': ('lava3', 'lava3', 64, 4, 'bit', 13), 'lava4': ('lava4', 'lava4', 64, 4, 'bit', 13)}
+A = 'assets/clubtopia/'
+def picture(q, tiles, ticks, blend):
+    o = Image.new('RGB', (32, 32 * len(tiles)))
+    for i, t in enumerate(tiles): o.paste(t, (0, 32 * i))
+    o.quantize(255, dither=Image.Dither.NONE).convert('RGB').save(f'{A}textures/block/{q}.png', optimize=True)
+    json.dump({'animation': {'frametime': ticks, 'interpolate': blend}}, open(f'{A}textures/block/{q}.png.mcmeta', 'w'), indent=2)
+def write(q, tiles, ticks, blend, inst, note, d, top=None):
+    picture(q, tiles, ticks, blend); lit = {'shade': False, 'light_emission': 15} if top else {}
+    side = {s: {'uv': [0, 0, 16, 16], 'texture': '#side', 'cullface': s} for s in ('north', 'south', 'east', 'west')}; end = {s: {'uv': [0, 0, 16, 16], 'texture': '#end', 'cullface': s} for s in ('up', 'down')}
+    json.dump({'parent': 'minecraft:block/block', 'ambientocclusion': False, 'textures': {'particle': '#end', 'side': f'clubtopia:block/{q}', 'end': top or 'minecraft:block/black_concrete'},
+               'elements': [{'from': [0, 0, 0], 'to': [16, 16, 16], 'shade': False, 'light_emission': 15, 'faces': side}, {'from': [0, 0, 0], 'to': [16, 16, 16], **lit, 'faces': end}]}, open(f'{A}models/block/{q}.json', 'w'), indent=2)
+    json.dump({'model': {'type': 'minecraft:model', 'model': f'clubtopia:block/{q}'}}, open(f'{A}items/{q}.json', 'w'), indent=2)
+    d['variants'][f'instrument={inst},note={note},powered=true'] = {'model': f'clubtopia:block/{q}'}
 def main():
-    A = 'assets/clubtopia/'; bs = 'assets/minecraft/blockstates/note_block.json'; d = json.load(open(bs))
+    import seamless_blocks as P
+    bs = 'assets/minecraft/blockstates/note_block.json'; d = json.load(open(bs))
     for name, (fn, n, ticks, blend, inst, notes) in BLOCKS.items():
         pics = [fn(i / n)[0] for i in range(n)]
-        for k, (part, note) in enumerate(zip(('bottom', 'middle', 'top'), notes)):
-            q = f'{name}_{part}'; o = Image.new('RGB', (32, 32 * n)); y = 64 - 32 * k
-            for i, p in enumerate(pics): o.paste(p.crop((0, y, 32, y + 32)), (0, 32 * i))
-            o.quantize(255, dither=Image.Dither.NONE).convert('RGB').save(f'{A}textures/block/{q}.png', optimize=True)
-            json.dump({'animation': {'frametime': ticks, 'interpolate': blend}}, open(f'{A}textures/block/{q}.png.mcmeta', 'w'), indent=2)
-            side = {s: {'uv': [0, 0, 16, 16], 'texture': '#side', 'cullface': s} for s in ('north', 'south', 'east', 'west')}; end = {s: {'uv': [0, 0, 16, 16], 'texture': '#end', 'cullface': s} for s in ('up', 'down')}
-            json.dump({'parent': 'minecraft:block/block', 'ambientocclusion': False, 'textures': {'particle': '#end', 'side': f'clubtopia:block/{q}', 'end': 'minecraft:block/black_concrete'},
-                       'elements': [{'from': [0, 0, 0], 'to': [16, 16, 16], 'shade': False, 'light_emission': 15, 'faces': side}, {'from': [0, 0, 0], 'to': [16, 16, 16], 'faces': end}]}, open(f'{A}models/block/{q}.json', 'w'), indent=2)
-            json.dump({'model': {'type': 'minecraft:model', 'model': f'clubtopia:block/{q}'}}, open(f'{A}items/{q}.json', 'w'), indent=2)
-            d['variants'][f'instrument={inst},note={note},powered=true'] = {'model': f'clubtopia:block/{q}'}
+        for k, (part, note) in enumerate(zip(('bottom', 'middle', 'top'), notes)): write(f'{name}_{part}', [p.crop((0, 64 - 32 * k, 32, 96 - 32 * k)) for p in pics], ticks, blend, inst, note, d)
+    for name, (fn, up, n, ticks, inst, note) in SEAMLESS.items():
+        if up != fn: picture(name + '_top', [getattr(P, up)(i / n) for i in range(n)], ticks, False)
+        write(name, [getattr(P, fn)(i / n) for i in range(n)], ticks, False, inst, note, d, f'clubtopia:block/{name}' + ('_top' if up != fn else ''))
+    d['variants']['instrument=bit,note=13,powered=true'] = [{'model': f'clubtopia:block/{q}'} for q in ('lava', 'lava2', 'lava3', 'lava4')]   # the game picks one by place
     json.dump(d, open(bs, 'w'), separators=(',', ':'))
 if __name__ == '__main__': main()
