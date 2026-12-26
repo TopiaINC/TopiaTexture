@@ -8,7 +8,7 @@ white shelf, dark text plates), but every pixel is drawn here. Needs Pillow. Liv
 .github so it is left out of the published pack. Positions are shared with
 ShopScreen.java in TopiaCore.
 """
-import json, os, sys
+import json, math, os, sys
 from PIL import Image, ImageDraw
 sys.dont_write_bytecode = True
 import shop_backdrop as world       # our own characters, houses and clouds, from the wall behind the shopkeeper
@@ -200,6 +200,7 @@ W = world
 LILAC = ('#cdb0ff', '#7f4fe0', '#9366ee', '#43249c', '#2d1670', '#a783f6', '#c9b0ff')
 LIME = ('#c8f58a', '#46ad3c', '#5cc148', '#1c6b3f', '#0d4430', '#7fd65a', '#b4f07a')
 AMBER = ('#ffe89a', '#f29a1c', '#ffae30', '#a8481a', '#742a12', '#ffc648', '#ffe48a')
+ORBIT = ('#ff8ae6', '#3d1078', '#5c149a', '#a81c92', '#5e0f62')
 GOODS = {
  'felt': (['......3222.......', '.w...322221......', '.yw..3222211.....', '..ww.3222211.....', '..yw322222111....', '...ywOOOYYYo.....',
            '...oyOOOYbYoo....', '3...oOOOYYYoo..22', '332.oooooooo.2221', '.332222222222211.', '...22221111111...'],
@@ -216,13 +217,9 @@ GOODS = {
  'mug': (['..s...s....', '..ss..ss...', '...s...s...', '...........', 'wwwwwwwwv..', 'wkkkkkkkv..', 'wwwwwwwwvvv', 'wrrwrrwwv.v', 'wrrrrrwwv.v', 'wwrrrwwwvvv',
           'wwwrwwwwv..', '.wwwwwvv...'],
          {'w': W.CREAM[3], 'v': W.CREAM[1], 'k': W.WOOD[1], 'r': W.RED[2], 's': W.c('e2d0ff')}),
- # the raccoon of the backdrop, here on its feet with both paws up
- 'porter': (['aa.........bb', 'aaa.......bbb', 'tuAa.....aAtu', 'tuaaaaaaaaatu', 'tuwwwaaawwwtu', 'twKKKwawKKKvu', 'tKKWKKwKKWKKu', 'taKKKwwwKKKbu',
-             'ttwwwwKwwwvuu', '.ttwwwwwvvuu.', '..ttttttuuu..', '..ttttttuuu..', '..tttttuuuu..', '..tttttuuuu..', '..aaa..bbb...', '..aaa..bbb...'],
-            W.SPR['coon'][1] | {'t': W.PINK[2], 'u': W.PINK[1]}),
 }
 W.SPR.update(GOODS)
-def on(im, name, x, y, flip=False): W.spr(im, name, x, y, flip)
+def on(im, name, x, y): W.spr(im, name, x, y)
 def saber(im, x, y, n=13):
     """Leans against the wall: a steel grip and a beam in three tones."""
     L = W.Layer()
@@ -263,63 +260,117 @@ def goods_tile(im, y0, y1, pal, label):
     text(im, (x0 + x1 + 1 - width(label)) // 2, y0 + 4, label, WHITE, pal[3])
     return y1 - 7
 
-def sell_scene():
-    """Our hat stall: the frog buys, the others bring their things. 87 x 84."""
+# -- the space both selling screens look out on
+SPACE = W.cs('0d0726 170a3a 260d56 3d1078 5c149a 8a1cb4 bb2cc0 ea4cc8')
+NEON_C, NEON_P = W.cs('0c4c8c 149cd8 48e4ff d8ffff'), W.cs('6a1080 c022b4 ff4cd0 ffc4f4')
+HULL = W.cs('120c30 221a50 3a3078 6a5cb4')
+DUST = W.cs('3c0c64 7a1a94 c83cb8 ff8cd4')
+def space(w, h, bands, stars):
+    """Deep violet with bands of nebula (height at the left edge, slope, half width, brightness) and stars (x, y, big)."""
     im = Image.new('RGBA', (W.W, W.H), W.INK); L = W.Layer()
-    sky = W.cs('1c74cc 1f86da 2a9ce6 44b6f0 6cd0f8 a4e8fc')
-    for y in range(84):
-        for x in range(87): L.px(x, y, sky[max(0, min(5, (y + abs(x // 6 * 6 - 42) // -5 + 2) // 11))])
-    for x, y in ((8, 15), (81, 14), (20, 20), (4, 9), (78, 21)): L.dots(W.c('d4f6ff'), (x, y))
+    for y in range(h):
+        for x in range(w):
+            X = x // 2 * 2; k = .9 + (y - X * .3 + 5 * math.sin(X * .07)) / h * 2.6
+            for y0, slope, half, bright in bands:
+                mid = y0 + slope * X + 3 * math.sin(X * .11 + y0) + 1.6 * math.sin(X * .31)
+                k = max(k, bright - abs(y - mid) / half * bright * (.8 if y < mid else 1.2))
+            L.px(x, y, SPACE[max(0, min(7, int(k)))])
+    for x, y, big in stars:
+        o = L.p[x, y]; L.dots(W.c('ffffff') if big else W.mix(o, W.c('ffd8ff'), .65), (x, y))
+        if big: L.dots(W.mix(o, W.c('ffb4f4'), .55), (x - 1, y), (x + 1, y), (x, y - 1), (x, y + 1))
     W.put(im, L)
-    W.cloud(im, -14, 20, 0, W.ICE); W.cloud(im, 62, 26, 0, W.ICE, True)
-    W.bank(im, [(0, 60), (12, 57), (30, 55), (60, 57), (76, 54)], W.CYAN, 3)
-    W.leaves(im, [(3, 55, 5), (9, 57, 4)], W.LIME, 3)
-    # inside of the stall
-    L = W.Layer(); L.box(24, 32, 62, 58, W.planks(W.cs('2c1a68 40268c 5434a8 6c48c8'), 5, 8)); W.put(im, L.ink())
-    W.glow(im, 43, 45, [(20, .2), (14, .32), (8, .42)], W.c('ffa050'), only=lambda x, y: 24 <= x <= 62 and 32 <= y <= 58)
+    return im
+def oval(L, cx, cy, rx, ry, tilt, part, col):
+    """A thin orbit. part(angle) picks the stretch that is drawn, col(angle) its colour."""
+    for i in range(1440):
+        a = i * math.pi / 720
+        if part(a):
+            u, v = rx * math.cos(a), ry * math.sin(a)
+            L.px(round(cx + u * math.cos(tilt) - v * math.sin(tilt)), round(cy + u * math.sin(tilt) + v * math.cos(tilt)), col(a))
+def planet(im, cx, cy, r, tilt, light):
+    """A banded magenta giant with a dark night side and a dust ring. light points to the sun."""
+    bands = [W.cs(q) for q in ('46187a 7c1a94 e03cb4 ff9cdc', '541c84 98208c ff5cb8 ffc4e4', '3a126a 661690 bc30b4 f474d0', '541c84 b02c8c ff7cb4 ffdcd8')]
+    def ring(front):
+        L = W.Layer()
+        for k, t in ((1.45, 1), (1.53, 2), (1.61, 3), (1.69, 2), (1.85, 1), (1.93, 0)):
+            oval(L, cx, cy, r * k, r * k * .27, tilt, lambda a: (math.sin(a) > 0) == front, lambda a: DUST[max(0, t - (math.cos(a) < -.35))])
+        W.put(im, L)
+    ring(False); L = W.Layer()
+    for y in range(int(cy - r), int(cy + r) + 1):
+        for x in range(int(cx - r), int(cx + r) + 1):
+            u, v = (x - cx) / r, (y - cy) / r
+            if u * u + v * v > 1 - .5 / r: continue
+            q = v * math.cos(tilt) - u * math.sin(tilt) + .05 * math.sin(u * 5 + v * 9)
+            lum = u * light[0] + v * light[1] + .35 * math.sqrt(1 - u * u - v * v)
+            k = 3 if lum > .82 else 2 if lum > .3 else 1 if lum > -.08 else 0
+            if abs(q - .36) < .06: k = max(0, k - 1)           # the shadow of the ring
+            L.px(x, y, bands[int((q + 1.1) * 4.4) * 3 % 4][k])
+    W.put(im, L.ink(SPACE[0])); ring(True)
+def deck(im, cx, cy, rx, ry, depth):
+    """A round floating platform: rim lit cyan to pink, windows, a hull that narrows down to its engine."""
+    foot = cy + depth
+    W.glow(im, cx, foot + 2, [(rx * .5, .25), (rx * .36, .45), (rx * .2, .7)], NEON_P[2], .45)
     L = W.Layer()
-    for x in (22, 62):
-        L.rect(x, 32, x + 2, 74, W.WOOD[2]); L.rect(x, 32, x, 74, W.WOOD[3]); L.rect(x + 2, 32, x + 2, 74, W.WOOD[1])
-    W.put(im, L.ink())
-    on(im, 'frog', 36, 36)
-    # counter with the blue cloth
-    L = W.Layer(); L.box(20, 57, 66, 75, W.planks(W.WOOD, 6, 5)); L.rect(18, 55, 68, 57, W.WOOD[3]); L.rect(18, 57, 68, 57, W.WOOD[1]); W.put(im, L.ink())
-    L = W.Layer(); edge = [(28, 64), (33, 69), (38, 64), (43, 71), (48, 64), (53, 69), (58, 64)]
-    L.poly([(28, 57)] + edge + [(58, 57)], W.BLUE[1]); L.line(edge, W.GOLD[2]); L.rect(28, 57, 58, 57, W.BLUE[3])
-    L.rows(40, 60, ['...g...', 'ggggggg', '.ggggg.', '.gg.gg.'], {'g': W.GOLD[2]}); W.put(im, L.ink())
-    on(im, 'jar', 52, 44); on(im, 'bunny', 25, 43)
-    # the hat that is its roof
-    L = W.Layer()
-    L.poly([(14, 25), (24, 28), (43, 30), (62, 28), (72, 25), (69, 32), (60, 35), (43, 36), (26, 35), (17, 32)], W.FELT[1])
-    L.line([(16, 28), (26, 31), (43, 33), (58, 31)], W.FELT[2]); L.line([(14, 25), (24, 28), (43, 30), (62, 28), (72, 25)], W.FELT[3])
-    W.put(im, L.ink())
-    L = W.Layer()
-    L.tex([(26, 29), (27, 18), (31, 14), (39, 13), (47, 12), (54, 14), (57, 20), (59, 29), (43, 31)],
-          lambda x, y: W.FELT[3 if x < 30 else 2 if x < 42 else 1 if x < 53 else 0])
-    L.poly([(26, 23), (43, 25), (58, 23), (59, 28), (43, 30), (26, 28)], W.ORANGE[2]); L.line([(26, 23), (43, 25), (58, 23)], W.ORANGE[3])
-    L.line([(44, 14), (46, 17), (45, 21)], W.FELT[0]); L.line([(45, 14), (47, 17), (46, 21)], W.FELT[3])
-    L.line([(26, 28), (43, 30), (59, 28)], W.ORANGE[0]); L.rect(45, 23, 51, 29, W.GOLD[2]); L.rect(45, 23, 51, 23, W.GOLD[3]); L.rect(47, 25, 49, 27, W.ORANGE[0])
-    W.put(im, L.ink())
-    L = W.Layer()                                             # the yellow feather
-    for i in range(15):
-        cx, w = 29 - round(8 * (i / 14) ** 1.6), (0, 1, 1, 1, 2, 2, 2, 2, 1, 1, 1, 1, 1, 0, 0)[i]
-        for x in range(cx - w, cx + w + 1): L.px(x, 27 - i, W.GOLD[3 if x < cx else 2 if x > cx else 1])
-    W.put(im, L.ink())
-    on(im, 'cat', 56, 11)
-    # ground and the ones who sell
-    W.bank(im, [(0, 74), (16, 72), (34, 75), (58, 74), (72, 71)], W.SEA, 3)
-    W.bank(im, [(0, 82), (20, 80), (46, 81), (70, 79)], W.CYAN, 3)
-    L = W.Layer()
-    for a, b, y in ((5, 26, 80), (71, 86, 80), (47, 60, 81)): L.rect(a, y, b, y, W.SEA[0]); L.rect(a + 2, y + 1, b + 2, y + 1, W.CYAN[0])
+    for y in range(cy, foot + 1):
+        t = (y - cy) / depth
+        half = rx * (1 - .1 * t if t < .35 else .965 - (t - .35) * 1.15)
+        for x in range(math.ceil(cx - half), int(cx + half) + 1):
+            u = (x - cx) / half
+            low = round(y + ry * math.sqrt(max(0, 1 - u * u)) * (1 - t * .7))
+            L.rect(x, low - 1, x, low, HULL[3 if u < -.7 else 2 if u < -.1 else 1 if u < .6 else 0])
+    W.put(im, L.ink()); L = W.Layer()
+    for x in range(cx - rx, cx + rx + 1):
+        hh = ry * math.sqrt(1 - ((x - cx) / rx) ** 2)
+        L.rect(x, round(cy - hh), x, round(cy + hh), HULL[1])
+    oval(L, cx, cy, rx * .72, ry * .7, 0, lambda a: True, lambda a: HULL[2])
+    for o in (1, 0):
+        oval(L, cx, cy + o, rx, ry, 0, lambda a: o == 0 or math.sin(a) > 0, lambda a: (NEON_C if math.cos(a) < .15 else NEON_P)[2 - o])
+    for i in range(-3, 4):
+        x = round(cx + i * rx * .23); y = round(cy + ry * math.sqrt(1 - (i * .23) ** 2)) + 4
+        L.rect(x - 1, y, x + 1, y, W.GOLD[3 if i < 1 else 2])
     W.put(im, L)
-    on(im, 'hog', 2, 61, True); on(im, 'gift', 18, 68)
-    on(im, 'porter', 71, 64); on(im, 'king', 71, 55)
-    on(im, 'star', 46, 71)
+def beam(im, cx, y0, y1, w0, w1):
+    """Light that stands on the deck, brighter in the middle, and its lamp."""
+    p = im.load()
+    for y in range(y0, y1 + 1):
+        half = w0 + (w1 - w0) * (y - y0) / (y1 - y0)
+        for x in range(math.ceil(cx - half), int(cx + half) + 1):
+            u = abs(x - cx) / half; p[x, y] = W.mix(p[x, y], NEON_C[2], .55 if u < .35 else .36 if u < .7 else .2)
+    L = W.Layer(); oval(L, cx, y1, w1, w1 / 4.5, 0, lambda a: True, lambda a: NEON_C[3]); W.put(im, L)
+
+def tower(im, x, y):
+    """The station's control tower: lit deck window, aerial."""
+    L = W.Layer()
+    L.rect(x + 1, y + 6, x + 5, y + 17, HULL[2]); L.rect(x + 1, y + 6, x + 1, y + 17, HULL[3]); L.rect(x + 5, y + 6, x + 5, y + 17, HULL[1])
+    L.rect(x - 1, y, x + 7, y + 5, HULL[2]); L.rect(x - 1, y, x + 7, y, HULL[3]); L.rect(x - 1, y + 2, x + 7, y + 3, NEON_C[2]); L.rect(x - 1, y + 2, x + 1, y + 3, NEON_C[3])
+    L.rect(x + 3, y - 5, x + 3, y - 1, HULL[3]); L.px(x + 3, y - 6, NEON_P[2])
+    L.dots(W.GOLD[2], (x + 3, y + 8), (x + 3, y + 11), (x + 3, y + 14))
+    W.put(im, L.ink())
+def cargo(im, x, y):
+    """Two containers with a neon strip, ready to be sold."""
+    for a, b, ramp in ((x, y + 6, NEON_C), (x + 1, y, NEON_P)):
+        L = W.Layer()
+        L.rect(a, b, a + 5, b + 4, HULL[2]); L.rect(a, b, a + 5, b, HULL[3]); L.rect(a, b + 2, a + 5, b + 2, ramp[2]); L.rect(a + 5, b + 1, a + 5, b + 4, HULL[1])
+        W.put(im, L.ink())
+
+def sell_scene():
+    """A trading post in orbit: goods circle the deck, the best one stands in the light. 87 x 84."""
+    im = space(87, 84, ((70, -.45, 26, 7.6), (100, -.3, 18, 6.4)), ((6, 15, 0), (15, 22, 1), (30, 14, 0), (4, 32, 0), (82, 60, 0), (24, 33, 0), (80, 13, 0), (72, 68, 0)))
+    planet(im, 60, 33, 19, -.38, (.72, -.6))
+    path = (43, 57, 40, 20, -.12)
+    L = W.Layer(); oval(L, *path, lambda a: math.sin(a) < 0, lambda a: NEON_C[1]); W.put(im, L)
+    deck(im, 41, 62, 27, 6, 13)
+    tower(im, 22, 43); cargo(im, 56, 47)
+    beam(im, 41, 36, 62, 9, 13)
+    L = W.Layer(); oval(L, *path, lambda a: math.sin(a) > 0, lambda a: NEON_C[2]); W.put(im, L)
+    for x, y, r in ((41, 42, 11), (9, 68, 11), (77, 50, 10), (14, 42, 9)): W.glow(im, x, y, [(r, .22), (r * .75, .4)], NEON_P[2])
+    on(im, 'king', 35, 38); on(im, 'felt', 1, 64); saber(im, 69, 56)
+    im.alpha_composite(hud_icon('coin'), (8, 36))
     return im.crop((0, 0, 87, 84))
 
 im, d = window('MARKETPLACE')
-tile(im, 8, 24, 96, 112, BLUE); im.paste(sell_scene(), (9, 26))
-text(im, 53 - width('SELL ITEMS') // 2, 29, 'SELL ITEMS', WHITE, BLUE[3])
+tile(im, 8, 24, 96, 112, ORBIT); im.paste(sell_scene(), (9, 26))
+text(im, 53 - width('SELL ITEMS') // 2, 29, 'SELL ITEMS', WHITE, ORBIT[3])
 button(im, 8, 114, 96, 129, RED, 'MY LISTINGS')
 y = goods_tile(im, 24, 58, LIME, 'HATS')
 on(im, 'felt', 102, y - 11); on(im, 'king', 126, y - 10); on(im, 'cone', 148, y - 13)
@@ -330,46 +381,32 @@ banner(im, 106, y - 11, 'heart', W.BLUE); banner(im, 128, y - 11, 'bolt', W.VIOL
 im.save(TEX + 'market.png')
 
 def coin_strip(im, x, pal, plus):
-    """The badge in row 0 and the five coins below it. x is the left edge of the column's item place."""
+    """The badge in row 0 and five empty cells below it; the plugin puts the coin models there. x is the left edge of the column's item place."""
     d = ImageDraw.Draw(im)
     rect(d, x - 1, 35, x + 16, 129, BLACK); rect(d, x, 36, x + 15, 128, NAVY); rect(d, x, 36, x + 15, 36, STEEL_L); rect(d, x, 36, x, 128, STEEL_D); rect(d, x, 128, x + 15, 128, NAVY_D)
     clear_pts = ((x - 1, 35), (x + 16, 35), (x - 1, 129), (x + 16, 129))
     for p in clear_pts: d.point(p, STEEL)
-    for k, name in enumerate(('coin', 'coin100', 'coin1k', 'coin100k', 'coin1m')):
-        y = 42 + 18 * k
-        if k: rect(d, x, y - 2, x + 15, y - 2, NAVY_D); rect(d, x, y - 1, x + 15, y - 1, STEEL_D)
-        coin = Image.open(f'assets/clubtopia/textures/item/{name}.png').convert('RGBA'); im.alpha_composite(coin, (x, y))
+    for y in range(60, 132, 18): rect(d, x, y - 2, x + 15, y - 2, NAVY_D); rect(d, x, y - 1, x + 15, y - 1, STEEL_D)
     L = W.Layer(); L.ball(x + 7.5, 31.5, 7.5, 7.5, W.cs(pal)); W.put(im, L.ink())
     d = ImageDraw.Draw(im)
     for col, o in ((W.cs(pal)[0], 1), (WHITE, 0)):
         rect(d, x + 4, 31 + o, x + 11, 32 + o, col)
         if plus: rect(d, x + 7, 28 + o, x + 8, 35 + o, col)
 
-def night_scene():
-    """Our village at night. A cloud carries the item. 120 x 67."""
-    im = Image.new('RGBA', (W.W, W.H), W.INK); L = W.Layer()
-    sky = W.cs('10164a 1f0c4c 3a0f70 5e129a 8a16b8 bc28c8 ea4cdc')
-    for y in range(68):
-        for x in range(122): L.px(x, y, sky[max(0, min(6, (y + (x // 8 * 8 - 60) // 7) // 9))])
-    for x, y in ((42, 5), (40, 20), (114, 8), (74, 6), (6, 38), (113, 33), (80, 27), (58, 9)):
-        o = L.p[x, y]; L.dots(W.c('ffffff'), (x, y)); L.dots(W.mix(o, W.c('ffffff'), .45), (x - 1, y), (x + 1, y), (x, y - 1), (x, y + 1))
-    W.put(im, L)
-    L = W.Layer(); W.stripes(L, 98, 17, 10, [W.cs(r) for r in ('7a1f58 c4483c ff8a3c ffc470', '8a3050 e07a4c ffc06c fff0b0', '6a1650 a83048 e85a48 ff9870', '8a3050 e07a4c ffc06c fff0b0')], .32); W.put(im, L.ink())
-    W.cloud(im, 30, 9, 1, W.DUSK); W.cloud(im, 84, 22, 1, W.ROSE); W.cloud(im, 0, 27, 0, W.LILAC)
-    W.hot_air(im, 17, 13, 9); W.cloud(im, 37, 33, 2, W.LILAC)
-    W.bank(im, [(0, 52), (20, 49), (44, 52), (76, 50), (100, 47)], W.cs('8c1cac b428bc e44cc8 ff9ce4'), 3)
-    W.bank(im, [(0, 60), (26, 58), (56, 60), (88, 58)], W.SEA, 3)
-    W.leaves(im, [(3, 54, 4), (33, 56, 4)], W.LIME, 7); W.leaves(im, [(86, 54, 5), (80, 57, 3)], W.AUTUMN, 8)
-    W.house(im, 10, 50, 11, 9, 8, W.ORANGE, W.MINT, 1); W.pane(im, 14, 51, 4, 4)
-    W.house(im, 45, 54, 9, 6, 7, W.RED, W.VIOLET, 3); W.pane(im, 48, 55)
-    on(im, 'bunny', 70, 51)
-    W.house(im, 96, 49, 11, 10, 8, W.ORANGE, W.BLUE, 5); W.pane(im, 100, 50, 4, 4)
-    return im.crop((0, 0, 120, 67))
+def pad_scene():
+    """A quiet landing pad in orbit; its light carries the item. 120 x 66."""
+    im = space(120, 66, ((66, -.36, 23, 6.8), (84, -.16, 16, 6.2)), ((8, 6, 0), (40, 7, 1), (33, 38, 0), (80, 8, 0), (112, 6, 1), (88, 36, 0), (6, 44, 0), (114, 46, 0)))
+    planet(im, 21, 21, 11, -.38, (.72, -.6))
+    for x, y, r in ((98, 17, 5), (109, 32, 3)):
+        L = W.Layer(); L.ball(x, y, r, r, W.cs('2a0a54 5a2ca8 9c68e8 e8ccff')); W.put(im, L.ink(SPACE[0]))
+    deck(im, 60, 48, 38, 7, 10)
+    beam(im, 60, 33, 48, 12, 19)
+    return im.crop((0, 0, 120, 66))
 
 im, d = window('LIST MY ITEM')
 rect(d, 7, 22, 168, 129, STEEL); rect(d, 7, 22, 168, 22, STEEL_XL); rect(d, 7, 129, 168, 129, STEEL_D)
 plate(im, 27, 23, 148, 42)
-rect(d, 27, 44, 148, 111, BLACK); im.paste(night_scene().crop((0, 0, 120, 66)), (28, 45))
+rect(d, 27, 44, 148, 111, BLACK); im.paste(pad_scene(), (28, 45))
 d = ImageDraw.Draw(im)
 rect(d, 77, 57, 98, 78, BLACK); rect(d, 76, 58, 99, 77, BLACK); rect(d, 77, 58, 98, 77, WHITE); rect(d, 78, 78, 97, 78, STEEL_XL); rect(d, 77, 77, 98, 77, STEEL_XL)
 rect(d, 77, 79, 98, 79, BLACK)
