@@ -226,6 +226,15 @@
       ]
     },
     {
+      "type": "bitmap",
+      "file": "minecraft:clubtopia/images/signs/logo_tab.png",
+      "ascent": -4,
+      "height": 30,
+      "chars": [
+        "\ue84b\ue84c"
+      ]
+    },
+    {
       "type": "space",
       "advances": {
         "\ue150": -1.5,
