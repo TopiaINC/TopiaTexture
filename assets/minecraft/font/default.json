@@ -218,6 +218,22 @@
     },
     {
       "type": "bitmap",
+      "file": "minecraft:clubtopia/images/signs/logo_hd.png",
+      "ascent": 350,
+      "height": 578,
+      "chars": [
+        "\ue849\ue84a"
+      ]
+    },
+    {
+      "type": "space",
+      "advances": {
+        "\ue150": -1.5,
+        "\ue151": -14.5
+      }
+    },
+    {
+      "type": "bitmap",
       "file": "minecraft:clubtopia/images/signs/welcome.png",
       "ascent": 61,
       "height": 64,
