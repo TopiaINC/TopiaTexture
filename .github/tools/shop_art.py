@@ -25,8 +25,6 @@ NAVY_D, NAVY, STEEL_D, STEEL, STEEL_L, STEEL_XL = '#262b44', '#3a4466', '#5a6988
 PLATE = '#2c2b38'
 # highlight, base, facet, lip, lip end, glow, glow centre
 PINK = ('#ff9bf0', '#d653d9', '#e271e4', '#8a1f9c', '#5d0f73', '#ee8cf0', '#ffc2fb')
-BLUE = ('#8fe6ff', '#2f9fe0', '#4bb4ec', '#125a9e', '#0b3a70', '#7ad2f7', '#c4f0ff')
-GOLD = ('#ffe08a', '#f59a1f', '#ffb13b', '#a8481a', '#742a12', '#ffc95c', '#ffeaa8')
 RED = ('#ff9a98', '#e0504f', '#f56a66', '#8f1540', '#5a0330')
 GREEN = ('#b4f07a', '#4fb53c', '#6fcb4d', '#1c6b3f', '#0d4430')
 GREY = ('#a9b4c8', '#6b7690', '#7b87a2', '#414a63', '#2b3247')
@@ -121,32 +119,47 @@ def window(title):
     rect(d, 7, 20, 168, 131, BLACK); rect(d, 6, 21, 169, 130, BLACK); rect(d, 5, 22, 170, 129, BLACK)
     rect(d, 7, 21, 168, 130, NAVY); rect(d, 6, 22, 169, 129, NAVY); rect(d, 169, 24, 169, 129, NAVY_D); rect(d, 8, 130, 168, 130, NAVY_D)
     return im, d
-# -- browse
-im, d = window('MARKETPLACE')
-for g in range(3):
-    for y in (41, 77): slot(d, 8 + 54 * g, y, 59 + 54 * g, y + 32)
-balance_plates(im)
-im.save(TEX + 'panel.png')
+# -- the lists: 5 rows of 2, the item in its slot and the price beside it, a scroll bar in the last column
+LILAC = ('#cdb0ff', '#7f4fe0', '#9366ee', '#43249c', '#2d1670', '#a783f6', '#c9b0ff')
+LIME = ('#c8f58a', '#46ad3c', '#5cc148', '#1c6b3f', '#0d4430', '#7fd65a', '#b4f07a')
+AMBER = ('#ffe89a', '#f29a1c', '#ffae30', '#a8481a', '#742a12', '#ffc648', '#ffe48a')
+ROWS, CARD_W = 5, 72
+def flat_plate(d, x0, x1):
+    """Text plate under a list. No steel rim: the last row ends right above it."""
+    rect(d, x0, 113, x1, 128, BLACK); rect(d, x0 + 1, 114, x1 - 1, 127, PLATE); rect(d, x0 + 1, 128, x1 - 1, 128, STEEL_D)
+def list_panel(title):
+    im, d = window(title)
+    for r in range(ROWS):
+        for g in range(2):
+            x, y = 7 + CARD_W * g, 23 + 18 * r
+            slot(d, x + 1, y + 1, x + 71, y + 16)
+    # scroll bar, as in the friends menu: arrows in the first and last row, the handle runs between them
+    rect(d, 153, 23, 168, 112, BLACK); rect(d, 154, 24, 167, 111, STEEL_D); rect(d, 154, 24, 167, 24, STEEL_L); rect(d, 154, 111, 167, 111, NAVY)
+    rect(d, 155, 34, 166, 101, NAVY_D); rect(d, 155, 34, 166, 34, BLACK)
+    for i in range(4):
+        d.line((160 - i, 27 + i, 161 + i, 27 + i), WHITE); d.line((160 - i, 108 - i, 161 + i, 108 - i), WHITE)
+    d.line((157, 31, 164, 31), NAVY); d.line((160, 109, 161, 109), NAVY)
+    return im, d
+for name, title in (('hats', 'HATS'), ('items', 'ITEMS'), ('titles', 'TITLES')):
+    im, d = list_panel(title); flat_plate(d, 27, 86); flat_plate(d, 89, 148); im.save(TEX + f'list_{name}.png')
+im, d = list_panel('MY LISTINGS'); flat_plate(d, 27, 148); im.save(TEX + 'listings.png')
 
-# -- one tab and one card per tab colour
-for n, pal in enumerate((PINK, BLUE, GOLD)):
-    im, d = new(52, 15); tile(im, 0, 0, 51, 14, pal); im.save(TEX + f'tab_{n}.png')
-    im, d = new(52, 34); tile(im, 0, 0, 51, 33, pal)
-    for y in range(2, 18):                                   # stepped glow behind the item
-        for x in range(2, 50):
-            sx, sy = x // 2 * 2 - 25, y // 2 * 2 - 13
-            r = sx * sx + sy * sy * 1.4
-            if r < 110: d.point((x, y), pal[6])
-            elif r < 260: d.point((x, y), pal[5])
-    rect(d, 1, 18, 50, 18, WHITE); rect(d, 1, 18, 4, 18, WINDOW)          # the shelf the item stands on
-    rect(d, 1, 19, 50, 32, pal[3]); rect(d, 3, 19, 48, 32, PLATE); rect(d, 3, 19, 48, 19, BLACK)
-    im.save(TEX + f'card_{n}.png')
-im, d = new(52, 15); tile(im, 0, 0, 51, 14, ('#8b9bb4', '#4a5679', '#525f84', '#2e3654', '#262b44')); im.save(TEX + 'tab_off.png')
-for name, flip in (('prev', False), ('next', True)):
-    im, d = new(16, 15); rect(d, 0, 0, 15, 14, BLACK); rect(d, 1, 1, 14, 13, STEEL_D); rect(d, 1, 1, 14, 1, STEEL_L); rect(d, 1, 12, 14, 13, NAVY)
-    clear(im, (0, 0), (15, 0), (0, 14), (15, 14))
-    for i in range(4): d.line((6 + i, 6 - i, 6 + i, 6 + i), WHITE); d.point((6 + i, 7 + i), NAVY_D)
-    (im.transpose(Image.FLIP_LEFT_RIGHT) if flip else im).save(TEX + name + '.png')
+# one card per list, in the colour of its button on the start menu
+for name, pal in (('hats', LIME), ('items', LILAC), ('titles', AMBER), ('own', PINK)):
+    im, d = new(73, 19); rect(d, 0, 0, 72, 18, BLACK)
+    for y in range(1, 18):
+        for x in range(1, 18):
+            r = (x // 2 * 2 - 8) ** 2 + (y // 2 * 2 - 8) ** 2
+            d.point((x, y), pal[6] if r < 24 else pal[5] if r < 62 else pal[1])
+    rect(d, 1, 1, 17, 1, pal[0]); rect(d, 1, 17, 17, 17, pal[3])
+    rect(d, 19, 1, 71, 17, pal[3]); rect(d, 19, 1, 71, 1, pal[1]); rect(d, 20, 2, 70, 16, PLATE)
+    im.save(TEX + f'card_{name}.png')
+im, d = new(12, 9); rect(d, 0, 0, 11, 8, BLACK); rect(d, 0, 0, 11, 7, STEEL); rect(d, 0, 0, 11, 0, STEEL_XL); rect(d, 0, 7, 11, 7, STEEL_D); rect(d, 3, 2, 8, 5, STEEL_D); rect(d, 4, 3, 7, 4, STEEL_XL)
+im.save(TEX + 'handle.png')
+im, d = new(16, 15); rect(d, 0, 0, 15, 14, BLACK); rect(d, 1, 1, 14, 13, STEEL_D); rect(d, 1, 1, 14, 1, STEEL_L); rect(d, 1, 12, 14, 13, NAVY)
+clear(im, (0, 0), (15, 0), (0, 14), (15, 14))
+for i in range(4): d.line((6 + i, 6 - i, 6 + i, 6 + i), WHITE); d.point((6 + i, 7 + i), NAVY_D)
+im.save(TEX + 'back.png')
 
 # -- the world of the marketplace scenes: wavy clouds, ringed planets, platforms and blocky players
 W, INKY = world, (0, 0, 0, 255)
@@ -354,9 +367,6 @@ im.save(TEX + 'confirm.png')
 im, d = new(54, 16); button(im, 0, 0, 53, 15, GREY, 'NOT YET'); im.save(TEX + 'buy_off.png')
 
 # -- marketplace: main menu, listing an item, own listings
-LILAC = ('#cdb0ff', '#7f4fe0', '#9366ee', '#43249c', '#2d1670', '#a783f6', '#c9b0ff')
-LIME = ('#c8f58a', '#46ad3c', '#5cc148', '#1c6b3f', '#0d4430', '#7fd65a', '#b4f07a')
-AMBER = ('#ffe89a', '#f29a1c', '#ffae30', '#a8481a', '#742a12', '#ffc648', '#ffe48a')
 ORBIT = ('#ff8ae6', '#3d1078', '#5c149a', '#a81c92', '#5e0f62')
 def on(im, name, x, y): W.spr(im, name, x, y)
 def saber(im, x, y, n=13):
@@ -437,11 +447,6 @@ button(im, 42, 113, 59, 129, RED, 'X'); button(im, 62, 113, 133, 129, GREEN, 'CO
 im.save(TEX + 'sell.png')
 im, d = new(72, 17); button(im, 0, 0, 71, 16, GREY, 'CONFIRM'); im.save(TEX + 'sell_off.png')
 
-im, d = window('MY LISTINGS')
-for g in range(3):
-    for y in (41, 77): slot(d, 8 + 54 * g, y, 59 + 54 * g, y + 32)
-plate(im, 8, 25, 167, 39); balance_plates(im)
-im.save(TEX + 'listings.png')
 
 # -- text sheet: white, tinted by the component's colour, with a see-through shadow that suits any tile
 chars = list(GLYPHS); COLS = 8
@@ -458,11 +463,12 @@ SPACES = {chr(0xE000 + i): 2 ** i for i in range(9)} | {chr(0xE010 + i): -2 ** i
 def bitmap(f, y, h, *ch): return {'type': 'bitmap', 'file': f'clubtopia:ui/shop/{f}.png', 'ascent': 19 - y, 'height': h, 'chars': list(ch)}
 def write(name, providers):
     json.dump({'providers': [{'type': 'space', 'advances': SPACES | {' ': 4}}] + providers}, open(FONT + name + '.json', 'w'), indent=2)
-write('shop', [bitmap('panel', 0, 133, '\uE100'), bitmap('confirm', 0, 133, '\uE101'),
-    *(bitmap(f'card_{n}', y, 34, chr(0xE110 + n + 4 * r)) for n in range(3) for r, y in enumerate((41, 77))),
-    *(bitmap(f'tab_{n}', 25, 15, chr(0xE120 + n)) for n in range(3)), bitmap('tab_off', 25, 15, '\uE123'),
-    bitmap('prev', 114, 15, '\uE102'), bitmap('next', 114, 15, '\uE103'), bitmap('buy_off', 95, 16, '\uE104'),
-    bitmap('market', 0, 133, '\uE140'), bitmap('sell', 0, 133, '\uE141'), bitmap('listings', 0, 133, '\uE142'), bitmap('sell_off', 113, 17, '\uE145')])
-for y in (30, 64, 66, 74, 82, 100, 118):
+write('shop', [bitmap('list_hats', 0, 133, '\uE100'), bitmap('list_items', 0, 133, '\uE105'), bitmap('list_titles', 0, 133, '\uE106'),
+    bitmap('listings', 0, 133, '\uE142'), bitmap('confirm', 0, 133, '\uE101'),
+    *(bitmap(f'card_{name}', 23 + 18 * r, 19, chr(0xE110 + 4 * r + n)) for n, name in enumerate(('hats', 'items', 'titles', 'own')) for r in range(ROWS)),
+    *(bitmap('handle', 35 + round(i * 57 / 14), 9, chr(0xE170 + i)) for i in range(15)),
+    bitmap('back', 114, 15, '\uE102'), bitmap('buy_off', 95, 16, '\uE104'),
+    bitmap('market', 0, 133, '\uE140'), bitmap('sell', 0, 133, '\uE141'), bitmap('sell_off', 113, 17, '\uE145')])
+for y in (30, 48, 66, 82, 84, 102, 118):
     write(f'shop_{y}', [bitmap('text', y, 6, *text_rows), bitmap('coin', y - 3, 12, '\uE130'), bitmap('star', y - 3, 12, '\uE131')])
 print('narrow glyphs:', {c: len(g.split()[0]) for c, g in GLYPHS.items() if len(g.split()[0]) != 5})
