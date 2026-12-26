@@ -148,59 +148,8 @@ for name, flip in (('prev', False), ('next', True)):
     for i in range(4): d.line((6 + i, 6 - i, 6 + i, 6 + i), WHITE); d.point((6 + i, 7 + i), NAVY_D)
     (im.transpose(Image.FLIP_LEFT_RIGHT) if flip else im).save(TEX + name + '.png')
 
-# -- confirm: inside the stall at night
-im, d = window('BUY ITEM')
-rect(d, 7, 22, 168, 129, STEEL); rect(d, 7, 129, 168, 129, STEEL_D); rect(d, 168, 24, 168, 129, STEEL_D); rect(d, 7, 24, 7, 128, STEEL_XL)
-rect(d, 9, 24, 166, 127, BLACK)
-bands = ['#8d6bff', '#7450e0', '#5d3bc2', '#4a2ca3', '#3a2286', '#2d1a6b']
-for y in range(25, 94):
-    for x in range(10, 166):
-        sx, sy = abs(x // 4 * 4 + 2 + (y // 4 % 2) * 2 - 88), abs(y // 4 * 4 + 2 - 50)
-        d.point((x, y), bands[min(5, int((sx * sx + sy * sy * 2.2) ** .5 / 14))])
-for x, y in ((24, 31), (47, 44), (62, 29), (118, 30), (133, 41), (152, 33), (70, 40), (108, 47)):
-    d.point((x, y), WHITE)
-    for p in ((x - 1, y), (x + 1, y), (x, y - 1), (x, y + 1)): d.point(p, '#b59cff')
-# back wall, stepped like the scenery in the other menus
-for x0, h in ((10, 34), (18, 28), (26, 20), (34, 14), (42, 8)):
-    for a, b in ((x0, x0 + 7), (175 - x0 - 7, 175 - x0)):
-        rect(d, a, 94 - h, b, 93, '#23486b'); rect(d, a, 94 - h, b, 94 - h, '#3d86a8'); rect(d, a, 94 - h - 1, b, 94 - h - 1, BLACK)
-for x, y in ((12, 66), (20, 74), (29, 80), (13, 82), (148, 80), (157, 70), (160, 84)): rect(d, x, y, x + 4, y + 1, '#1a3654')
-# posts
-for x in (11, 160):
-    rect(d, x - 1, 24, x + 5, 94, BLACK); rect(d, x, 24, x + 4, 93, '#a85a32'); rect(d, x, 24, x, 93, '#d98a4e'); rect(d, x + 4, 24, x + 4, 93, '#6e3322')
-    for y in range(34, 92, 14): rect(d, x + 1, y, x + 3, y, '#7d3f28')
-# counter
-rect(d, 10, 92, 165, 126, BLACK); rect(d, 10, 93, 165, 96, '#ffb13b'); rect(d, 10, 93, 165, 93, '#ffe08a'); rect(d, 10, 97, 165, 126, '#a84a2a'); rect(d, 10, 97, 165, 98, '#6e2a22')
-for x in range(10, 166, 26): rect(d, x, 99, x, 126, '#7d3424'); rect(d, x + 1, 99, x + 1, 126, '#c2623a')
-# goods on two shelves
-shelf(d, 20, 66, 58); shelf(d, 110, 156, 58)
-K = {'#': BLACK, 'r': '#e0504f', 'R': '#8f1540', 'p': '#ff9a98', 'y': '#ffc83d', 'Y': '#fff1a8', 'g': '#4fb53c', 'G': '#1c6b3f', 'l': '#b4f07a',
-     'o': '#d98a4e', 'O': '#a85a32', 'c': '#f3c79a', 'w': WHITE, 'b': '#2f9fe0', 'B': '#125a9e', 'h': '#8fe6ff', 'v': '#7a4fe0', 'V': '#47289c', 's': '#c0cbdc'}
-gift = ['...##...##...','..#yy#.#yy#..','..#y##y##y#..','.####yYy####.','#hbbbbyybbbb#','#bbbbbyybbbB#','#############','.#bbbbyybbB#.','.#hbbbyybbB#.','.#bbbbyybbB#.','.#bbbbyybbB#.','.#BBBByyBBB#.','.###########.']
-bear = ['.##.....##.','#oo#####oo#','#oOoooooOo#','.#ooooooo#.','.#o#ooo#o#.','.#occ#cco#.','..#ccccc#..','.##ooooo##.','#oo#ccc#oo#','#oo#ccc#oo#','.##ooooo##.','#OOo###oOO#','.###...###.']
-plant = ['...#...#...','..#l#.#g#..','.#lg###gg#.','.#ggGgGgg#.','#lg#gGg#gg#','#g##gGg##G#','.#.#gGg#.#.','..#######..','..#prrrR#..','..#rrrrR#..','...#rrR#...','...#rrR#...','...#####...']
-mug = ['.........','.######..','#wwwwws#.','#wwwwws##','#wpwpws.#','#wpppws##','#wwpwws#.','.######..']
-hat = ['......####...','.....#vvV#...','....#vvvV#...','....#vvV#....','...#vvvV#....','..#vvvvV#....','..#yyyyyy#...','.##yyyyyy##..','#vvvvvvvvvV#.','.##########..']
-sprite(im, 22, 46, gift, K); sprite(im, 38, 46, bear, K); sprite(im, 53, 46, plant, K)
-sprite(im, 112, 49, hat, K); sprite(im, 127, 51, mug, K)
-stack = ['...#####...','..#ooyys#..','..#yyyyo#..','.#########.','.#oyyyyyo#.','.#yyyyyyo#.','###########','#oyyyyyyyo#','#yyyyyyyyo#','###########']
-sprite(im, 142, 48, [r.replace('s', 'o').replace('o', 'z') for r in stack], K | {'z': '#e8982a'})
-# item slot, name, price, buttons, balance
-rect(d, 76, 38, 99, 61, BLACK); rect(d, 77, 39, 98, 60, STEEL); rect(d, 77, 39, 98, 39, STEEL_XL); rect(d, 77, 60, 98, 60, STEEL_D); rect(d, 78, 40, 97, 59, BLACK); rect(d, 79, 41, 96, 58, '#8b8b8b')
-clear_pts = ((76, 38), (99, 38), (76, 61), (99, 61))
-for p in clear_pts: d.point(p, bands[1])
-plate(im, 17, 62, 158, 74); plate(im, 50, 76, 125, 93)
-button(im, 25, 95, 78, 110, RED, 'CANCEL'); button(im, 97, 95, 150, 110, GREEN, 'BUY')
-balance_plates(im)
-im.save(TEX + 'confirm.png')
-im, d = new(54, 16); button(im, 0, 0, 53, 15, GREY, 'NOT YET'); im.save(TEX + 'buy_off.png')
-
-# -- marketplace: main menu, listing an item, own listings
-W = world
-LILAC = ('#cdb0ff', '#7f4fe0', '#9366ee', '#43249c', '#2d1670', '#a783f6', '#c9b0ff')
-LIME = ('#c8f58a', '#46ad3c', '#5cc148', '#1c6b3f', '#0d4430', '#7fd65a', '#b4f07a')
-AMBER = ('#ffe89a', '#f29a1c', '#ffae30', '#a8481a', '#742a12', '#ffc648', '#ffe48a')
-ORBIT = ('#ff8ae6', '#3d1078', '#5c149a', '#a81c92', '#5e0f62')
+# -- the world of the marketplace scenes: wavy clouds, ringed planets, platforms and blocky players
+W, INKY = world, (0, 0, 0, 255)
 GOODS = {
  'felt': (['......3222.......', '.w...322221......', '.yw..3222211.....', '..ww.3222211.....', '..yw322222111....', '...ywOOOYYYo.....',
            '...oyOOOYbYoo....', '3...oOOOYYYoo..22', '332.oooooooo.2221', '.332222222222211.', '...22221111111...'],
@@ -219,6 +168,175 @@ GOODS = {
          {'w': W.CREAM[3], 'v': W.CREAM[1], 'k': W.WOOD[1], 'r': W.RED[2], 's': W.c('e2d0ff')}),
 }
 W.SPR.update(GOODS)
+SKY = W.cs('17408a 1c2b5e 40296f 7642ba c062dc ffb6f0')
+STARS = W.cs('1f6cb0 2f5490 7442b0 a868e4 ffaef0 ffecfc')          # each a little lighter than its cloud
+def sky(w, h, start):
+    """The one sky of all scenes: six flat cloud layers in long waves with plus-shaped stars. start is where the window begins."""
+    im = Image.new('RGBA', (W.W, W.H), INKY); L = W.Layer()
+    waves = ((.10, .10, 21, .3, 9), (.26, .08, 27, 2.1, 12), (.41, .09, 24, 4.4, 10), (.58, .10, 29, 1.2, 13), (.79, .08, 22, 3.3, 11))
+    def layer(x, y):
+        n = 0
+        for base, amp, length, turn, short in waves:
+            a = x + start
+            n += y > h * (base + amp * math.sin(a / length + turn) + amp * .45 * math.sin(a / short + turn))
+        return n
+    for y in range(h):
+        for x in range(w): L.px(x, y, SKY[layer(x, y)])
+    for j in range(h // 13 + 1):
+        for i in range(w // 15 + 1):
+            if W.h(i, j, start) < .3: continue
+            x, y = i * 15 + 3 + int(W.h(i, j, start + 1) * 10), j * 13 + 3 + int(W.h(i, j, start + 2) * 8)
+            col, big = STARS[layer(x, y)], W.h(i, j, start + 3) > .6
+            for k in range(-2 if big else -1, 3 if big else 2): L.dots(col, (x + k, y), (x, y + k))
+            if big: L.px(x, y, W.mix(col, W.c('ffffff'), .5))
+    W.put(im, L)
+    return im
+def ringed(im, cx, cy, r, ramp, ring=True):
+    """A small round planet: one bright spot, a dark side, a grey ring laid across."""
+    L, t = W.Layer(), -.62
+    def band(front):
+        for i in range(720):
+            a = i * math.pi / 360
+            if (math.sin(a) > 0) != front: continue
+            u, v = r * 1.75 * math.cos(a), r * .3 * math.sin(a)
+            x, y = round(cx + u * math.cos(t) - v * math.sin(t)), round(cy + u * math.sin(t) + v * math.cos(t))
+            L.px(x, y + 1, W.c('6878a0')); L.px(x, y, W.c('c4d4e4'))
+    if ring: band(False)
+    L.ball(cx, cy, r, r, ramp); s = round(r * .4)
+    L.rect(round(cx) - s, round(cy) - s, round(cx) - s + (r > 6), round(cy) - s, W.mix(ramp[3], W.c('ffffff'), .6))
+    if ring: band(True)
+    W.put(im, L.ink(INKY))
+MINTY, FIRE, OCEAN, BERRY = W.cs('0c5058 1c8a5c 48b854 a4e464'), W.cs('8a3030 c85a30 f09a38 ffd060'), W.cs('0c3a98 1a62cc 48a0f4 9ce4ff'), W.cs('6a0a40 a81e60 d84888 ff94bc')
+SLATE = W.cs('35355c 53557e 6c7298 93a4c0')
+def platform(im, x0, x1, y, edge, steel=6, foot=None, bottom=0):
+    """A chunky platform: bright top edge, a steel slab, and a brick foot (x0, x1) down to bottom."""
+    if foot:
+        L = W.Layer(); L.box(foot[0], y + steel, foot[1], bottom, W.bricks(SLATE, 8, 4, 3))
+        for x in range(foot[1] - 4, foot[1] + 1):
+            for j in range(y + steel, bottom + 1): L.px(x, j, W.mix(L.p[x, j], W.c('201c40'), .45))
+        W.put(im, L.ink(INKY))
+    L = W.Layer()
+    L.rect(x0, y, x1, y, edge[3]); L.rect(x0, y + 1, x1, y + 2, edge[2]); L.rect(x1 - 5, y, x1, y + 2, edge[1]); L.rect(x1 - 5, y, x1, y, edge[2])
+    W.put(im, L.ink(INKY)); L = W.Layer()
+    L.rect(x0 + 2, y + 4, x1 - 2, y + 3 + steel, W.c('3c3c50')); L.rect(x0 + 2, y + 4, x1 - 2, y + 4, W.c('56566e'))
+    for a, b in ((.42, .46), (.5, .53), (.57, .65), (.7, .82)): L.rect(round(x0 + (x1 - x0) * a), y + 4, round(x0 + (x1 - x0) * b), y + 3 + steel, W.c('56566e'))
+    W.put(im, L.ink(INKY))
+
+# Players, all drawn looking to the right. A head is 17 wide and 14 high, the body under it 11 wide and 14 high.
+# The first five columns of a head are its dark side; the eyes sit at the two ends of the face.
+def pal(**k): return {a: W.c(b) for a, b in k.items()}
+SKINS = {'tan': W.cs('8a4a44 bc7458 e8a27c'), 'brown': W.cs('5c2c30 8a4838 b06a4c'), 'light': W.cs('9a5450 cc7c68 f8b494')}
+HEADS = {
+ 'keeper': ['.sSSShhhhhhhhhhhh', '.sSSShhhhhhhhhhhh', '.sSSShhhhdddhhhhh', '.sSddhhdffffffdhh', '.sSddhdfffffffffd', '.sdddffffffffffff', '..dddfKffffffffKf', '..dddffffffffffff', '..dddffffffffffff', '...ddgggggggggggg'],
+ 'phones': ['........HH.......', '..SSSHHHLLHHHHHH.', '.SSSShhHHhhhhHHHh', '.SSSShHHhhhhHHhhh', 'sSSSShhhhhhhHhhhh', 'sSSSShhhhhhhhhhhh', 'sSSSShhhhhhhhhhhh', 'sSSSShhhhhhhddddh',
+    'sSSSSShhhhddffffd', 'sSSSSShhddfffffff', 'sSSSddfKffffffffK', 'ssSSddfffffffffff', '.ssSddfffffffffff', '..ssdgggggggggggg'],
+ 'astro': ['...wwwwwwwwwwwwww..', '..mWWWWWWWWWWWWWWw.', '.mmmwvvVVvvvvvvvvvv', 'mmmmwvVVvvvvvvvvvu', 'nmmmwuuuuuuuuuuuuu', 'nmmmwShhHHhhhhhhh.', 'nmmmwShHhhhhhhhhh.', 'nnmmwShhhhhhddddh.',
+    'nnmmwSShhhddfffff.', 'nnmmwddSddfffffff.', 'nnnmwddfKfffffffK.', 'nnnmwddffffffffff.', '.nnnwddffffffffff.', '..nnnwggggggggggg.'],
+}
+BODIES = {
+ 'keeper': ['nnnwWoooWwm', 'nnnmwWoWwmm', 'nnnmmwowmmm', 'nnnmmMomMmm', 'nnnmMMgMMmm', 'nnnmmmmmgmm', 'nnnnnnnnnnn', 'kkktttttttt', 'kkktttttttt'],
+ 'phones': ['nnnmmddddmm', 'nnnMMMddMMm', 'nnnMMwMMwMm', 'nnnmMwMMwmm', 'nnnmmmmmmmm', 'nnnmnnnnnmm', 'nnnnnnnnnnn', 'kkktttttttt', 'kkktttttttt'],
+ 'astro': ['nnnmmmmmmmm', 'nnnwwwwwwww', 'nnnwwwwwvpw', 'nnnwwwwwuqw', 'nnnmmmmmmmm', 'ooOOOOyOOOO', 'nnnmmmmmmmm', 'nnnwwwwwwww', 'nnnwwwwwwww'],
+}
+SUIT, BOOT = W.cs('5c6088 9094b4 c4c8dc f4f6ff'), W.cs('803410 b04c1c f08428 ffb858')
+LOOKS = {   # clothes and colours; cuff is how much of the arm the sleeve covers
+ 'keeper': dict(skin='tan', hair=W.cs('2a1a20 40261f 5a3828 7c5238'), body=pal(n='1f2850', m='2f3f7c', M='3f56a0', w='c8c4d8', W='ffffff', o='e0852c', g='ffc83c', k='3c3850', t='5c5870'),
+                sleeve=W.cs('8c88a8 bcb8d0 e4e2ee ffffff'), leg=W.cs('2c2a40 3c3850 5c5870 78748c'), shoe=W.cs('241418 3a2424 54342c 6e4838'), cuff=.55),
+ 'phones': dict(skin='light', hair=W.cs('5a2418 8c3c1e c0602a ee9444'), body=pal(n='14645c', m='22a07c', M='48cc94', w='e8fff0', k='1c2c60', t='2c4894'),
+                sleeve=W.cs('14645c 1c8870 30b888 70e4ac'), leg=W.cs('1c2c60 1c2c60 2c4894 4468bc'), shoe=W.cs('8088a8 b4b8d0 e8e8f4 ffffff'), cuff=.7),
+ 'astro': dict(skin='brown', hair=W.cs('7a1850 a82468 e04890 ff90c0'), body=pal(n='7c80a4', m='b0b4cc', w='e4e8f4', v='ffd84c', p='ffd84c', u='e8a020', q='e8a020', o='b04c1c', O='f08428', y='ffe070'),
+               sleeve=SUIT, leg=SUIT, shoe=BOOT, glove=BOOT, cuff=.72),
+}
+def limb(L, pts, w, ramp, end, at):
+    """An arm or leg along pts, w px thick; from the share at on it has the colours of end."""
+    path, cells = [], {}
+    for (ax, ay), (bx, by) in zip(pts, pts[1:]):
+        n = max(abs(bx - ax), abs(by - ay)); path += [(round(ax + (bx - ax) * i / n), round(ay + (by - ay) * i / n)) for i in range(n)]
+    path.append(pts[-1])
+    for i, (x, y) in enumerate(path):
+        for a in range(w):
+            for b in range(w): cells[x + a, y + b] = end if i >= len(path) * at else ramp
+    for (x, y), q in cells.items(): L.px(x, y, q[min(len(q) - 1, 3 if (x, y - 1) not in cells else 1 if (x, y + 1) not in cells or w > 3 and (x - 1, y) not in cells else 2)])
+def player(im, x, y, who, near, far, legs, flip=False, held=None):
+    """Draws a player with the feet on row y. x is the left edge of a 48 px wide field with the head at 14-30.
+    near and far are the arms from the shoulder out, legs the two legs. held draws what the far hand holds."""
+    q = LOOKS[who]; skin = SKINS[q['skin']]; glove = q.get('glove') or skin; h = q['hair']
+    F, top = Image.new('RGBA', (W.W, W.H)), 26
+    if held: held(F)
+    if who == 'astro':                                        # the air on the back
+        L = W.Layer(); L.rect(13, top + 1, 17, top + 8, W.c('9094b4')); L.rect(13, top + 1, 17, top + 1, W.c('e4e8f4')); L.rect(13, top + 3, 17, top + 4, W.c('f08428')); W.put(F, L.ink(INKY))
+    L = W.Layer(); limb(L, far, 3, q['sleeve'], glove, q['cuff']); W.put(F, L.ink(INKY))
+    L = W.Layer()
+    for leg in legs: limb(L, leg, 4, q['leg'], q['shoe'], .6)
+    L.rows(18, top, BODIES[who], q['body'] | {'d': skin[1]})
+    face = dict(s=h[0], S=h[1], h=h[2], H=h[3], L=W.mix(h[3], W.c('ffffff'), .4), d=skin[1], f=skin[2], g=skin[1], K=INKY)
+    if who == 'astro': face |= pal(w='ffffff', W='dce0f0', m='a8acc8', n='74789c', v='38b4f0', V='c0f4ff', u='1868b0')
+    L.rows(14, top - len(HEADS[who]), HEADS[who], face); W.put(F, L.ink(INKY)); L = W.Layer()
+    if who == 'keeper':
+        L.rows(11, top - 18, ['......ccCCCC..CCC......', '.....bccCCCCCCCCCC.....', '.....bbcccccCCCCCC.....', '.....bbccccccccccc.....', '..Y..bbccccccccccc.....', '..YY.oOOOOOOOOOOOO.....', '...YYoOOOOOOOOOOOO.....', 'CCCCCCCCCCCCCCCCCCCCCCC', '.bbbbbbbbccccccccccccb.'],
+               pal(b='3a3050', c='5a5070', C='7c7296', o='a8541c', O='e8892c', Y='ffe07c'))
+    if who == 'phones':
+        L.rows(14, top - 9, ['.pPp.', 'pPPPq', 'pPwPq', 'pPPPq', 'pPPPq', '.pqq.'], pal(p='e83c90', P='ff70b8', w='ffd0ec', q='981c64'))
+        L.rect(16, top - 14, 17, top - 10, W.c('9094b4')); L.rect(17, top - 15, 29, top - 14, W.c('c4c8dc')); L.rect(17, top - 15, 29, top - 15, W.c('ffffff'))
+    W.put(F, L.ink(INKY)); L = W.Layer(); limb(L, near, 3, q['sleeve'], glove, q['cuff']); W.put(F, L.ink(INKY))
+    F = F.crop((0, 0, 48, 41))
+    if flip: F = F.transpose(Image.FLIP_LEFT_RIGHT)
+    im.alpha_composite(F, (max(0, x), y - 39), (max(0, -x), 0))
+STAND = (((19, 33), (19, 36)), ((25, 33), (25, 36)))
+STRIDE = (((19, 33), (16, 36)), ((25, 33), (28, 36)))
+def crown(im, x, y): L = W.Layer(); L.rows(x, y, *GOODS['king']); W.put(im, L.ink(INKY))
+
+def sell_scene():
+    """A deal in space: an astronaut offers a crown, our shopkeeper pays in gold. 87 x 84."""
+    im = sky(87, 84, 0)
+    ringed(im, 72, 24, 7, MINTY); ringed(im, 9, 24, 4, FIRE, False)
+    platform(im, 3, 83, 73, OCEAN, 5, (12, 74), 90)
+    player(im, -4, 66, 'keeper', ((17, 27), (13, 30), (16, 33)), ((27, 27), (33, 25), (37, 23)), STAND, False, lambda F: F.alpha_composite(hud_icon('coin'), (34, 11)))
+    player(im, 39, 72, 'astro', ((17, 27), (12, 28), (10, 25)), ((27, 27), (33, 23), (34, 14)), STRIDE, True, lambda F: crown(F, 30, 4))
+    platform(im, 4, 42, 57, FIRE, 11)
+    return im.crop((0, 0, 87, 84))
+
+def list_scene():
+    """Two players look at what lies on the pedestal. 120 x 66."""
+    im = sky(120, 66, 40)
+    ringed(im, 13, 14, 6, FIRE); ringed(im, 107, 13, 5, OCEAN); ringed(im, 92, 8, 2.6, BERRY, False)
+    platform(im, 12, 107, 53, OCEAN, 5, (28, 91), 70)
+    platform(im, 49, 70, 36, BERRY, 3, (54, 65), 51)
+    player(im, 6, 52, 'phones', ((17, 27), (12, 28), (11, 31)), ((27, 27), (32, 25), (35, 22)), STRIDE)
+    player(im, 66, 52, 'astro', ((17, 27), (12, 30), (15, 33)), ((27, 27), (32, 25), (36, 21)), STAND, True)
+    return im.crop((0, 0, 120, 66))
+
+def buy_scene():
+    """The shopkeeper hands it over, the buyer cheers. 156 x 102; the plates and buttons lie on top."""
+    im = sky(156, 92, 90)
+    ringed(im, 12, 14, 6, OCEAN); ringed(im, 143, 16, 6, MINTY)
+    platform(im, 6, 149, 34, OCEAN, 8)
+    platform(im, 0, 155, 70, FIRE, 5, (0, 155), 102)
+    player(im, 14, 33, 'keeper', ((17, 27), (12, 28), (13, 31)), ((27, 27), (32, 26), (36, 24)), STAND)
+    player(im, 94, 33, 'phones', ((17, 27), (12, 22), (10, 17)), ((27, 27), (32, 22), (33, 17)), STRIDE, True)
+    return im.crop((0, 0, 156, 102))
+
+# -- confirm
+im, d = window('BUY ITEM')
+rect(d, 7, 22, 168, 129, STEEL); rect(d, 7, 129, 168, 129, STEEL_D); rect(d, 168, 24, 168, 129, STEEL_D); rect(d, 7, 24, 7, 128, STEEL_XL)
+rect(d, 9, 24, 166, 127, BLACK)
+im.paste(buy_scene(), (10, 25))
+d = ImageDraw.Draw(im)
+# item slot, name, price, buttons, balance
+corners = {p: im.getpixel(p) for p in ((76, 38), (99, 38), (76, 61), (99, 61))}
+rect(d, 76, 38, 99, 61, BLACK); rect(d, 77, 39, 98, 60, STEEL); rect(d, 77, 39, 98, 39, STEEL_XL); rect(d, 77, 60, 98, 60, STEEL_D); rect(d, 78, 40, 97, 59, BLACK); rect(d, 79, 41, 96, 58, '#8b8b8b')
+for p, col in corners.items(): d.point(p, col)
+plate(im, 17, 62, 158, 74); plate(im, 50, 76, 125, 93)
+button(im, 25, 95, 78, 110, RED, 'CANCEL'); button(im, 97, 95, 150, 110, GREEN, 'BUY')
+balance_plates(im)
+im.save(TEX + 'confirm.png')
+im, d = new(54, 16); button(im, 0, 0, 53, 15, GREY, 'NOT YET'); im.save(TEX + 'buy_off.png')
+
+# -- marketplace: main menu, listing an item, own listings
+LILAC = ('#cdb0ff', '#7f4fe0', '#9366ee', '#43249c', '#2d1670', '#a783f6', '#c9b0ff')
+LIME = ('#c8f58a', '#46ad3c', '#5cc148', '#1c6b3f', '#0d4430', '#7fd65a', '#b4f07a')
+AMBER = ('#ffe89a', '#f29a1c', '#ffae30', '#a8481a', '#742a12', '#ffc648', '#ffe48a')
+ORBIT = ('#ff8ae6', '#3d1078', '#5c149a', '#a81c92', '#5e0f62')
 def on(im, name, x, y): W.spr(im, name, x, y)
 def saber(im, x, y, n=13):
     """Leans against the wall: a steel grip and a beam in three tones."""
@@ -260,117 +378,9 @@ def goods_tile(im, y0, y1, pal, label):
     text(im, (x0 + x1 + 1 - width(label)) // 2, y0 + 4, label, WHITE, pal[3])
     return y1 - 7
 
-# -- the space both selling screens look out on
-SPACE = W.cs('0d0726 170a3a 260d56 3d1078 5c149a 8a1cb4 bb2cc0 ea4cc8')
-NEON_C, NEON_P = W.cs('0c4c8c 149cd8 48e4ff d8ffff'), W.cs('6a1080 c022b4 ff4cd0 ffc4f4')
-HULL = W.cs('120c30 221a50 3a3078 6a5cb4')
-DUST = W.cs('3c0c64 7a1a94 c83cb8 ff8cd4')
-def space(w, h, bands, stars):
-    """Deep violet with bands of nebula (height at the left edge, slope, half width, brightness) and stars (x, y, big)."""
-    im = Image.new('RGBA', (W.W, W.H), W.INK); L = W.Layer()
-    for y in range(h):
-        for x in range(w):
-            X = x // 2 * 2; k = .9 + (y - X * .3 + 5 * math.sin(X * .07)) / h * 2.6
-            for y0, slope, half, bright in bands:
-                mid = y0 + slope * X + 3 * math.sin(X * .11 + y0) + 1.6 * math.sin(X * .31)
-                k = max(k, bright - abs(y - mid) / half * bright * (.8 if y < mid else 1.2))
-            L.px(x, y, SPACE[max(0, min(7, int(k)))])
-    for x, y, big in stars:
-        o = L.p[x, y]; L.dots(W.c('ffffff') if big else W.mix(o, W.c('ffd8ff'), .65), (x, y))
-        if big: L.dots(W.mix(o, W.c('ffb4f4'), .55), (x - 1, y), (x + 1, y), (x, y - 1), (x, y + 1))
-    W.put(im, L)
-    return im
-def oval(L, cx, cy, rx, ry, tilt, part, col):
-    """A thin orbit. part(angle) picks the stretch that is drawn, col(angle) its colour."""
-    for i in range(1440):
-        a = i * math.pi / 720
-        if part(a):
-            u, v = rx * math.cos(a), ry * math.sin(a)
-            L.px(round(cx + u * math.cos(tilt) - v * math.sin(tilt)), round(cy + u * math.sin(tilt) + v * math.cos(tilt)), col(a))
-def planet(im, cx, cy, r, tilt, light):
-    """A banded magenta giant with a dark night side and a dust ring. light points to the sun."""
-    bands = [W.cs(q) for q in ('46187a 7c1a94 e03cb4 ff9cdc', '541c84 98208c ff5cb8 ffc4e4', '3a126a 661690 bc30b4 f474d0', '541c84 b02c8c ff7cb4 ffdcd8')]
-    def ring(front):
-        L = W.Layer()
-        for k, t in ((1.45, 1), (1.53, 2), (1.61, 3), (1.69, 2), (1.85, 1), (1.93, 0)):
-            oval(L, cx, cy, r * k, r * k * .27, tilt, lambda a: (math.sin(a) > 0) == front, lambda a: DUST[max(0, t - (math.cos(a) < -.35))])
-        W.put(im, L)
-    ring(False); L = W.Layer()
-    for y in range(int(cy - r), int(cy + r) + 1):
-        for x in range(int(cx - r), int(cx + r) + 1):
-            u, v = (x - cx) / r, (y - cy) / r
-            if u * u + v * v > 1 - .5 / r: continue
-            q = v * math.cos(tilt) - u * math.sin(tilt) + .05 * math.sin(u * 5 + v * 9)
-            lum = u * light[0] + v * light[1] + .35 * math.sqrt(1 - u * u - v * v)
-            k = 3 if lum > .82 else 2 if lum > .3 else 1 if lum > -.08 else 0
-            if abs(q - .36) < .06: k = max(0, k - 1)           # the shadow of the ring
-            L.px(x, y, bands[int((q + 1.1) * 4.4) * 3 % 4][k])
-    W.put(im, L.ink(SPACE[0])); ring(True)
-def deck(im, cx, cy, rx, ry, depth):
-    """A round floating platform: rim lit cyan to pink, windows, a hull that narrows down to its engine."""
-    foot = cy + depth
-    W.glow(im, cx, foot + 2, [(rx * .5, .25), (rx * .36, .45), (rx * .2, .7)], NEON_P[2], .45)
-    L = W.Layer()
-    for y in range(cy, foot + 1):
-        t = (y - cy) / depth
-        half = rx * (1 - .1 * t if t < .35 else .965 - (t - .35) * 1.15)
-        for x in range(math.ceil(cx - half), int(cx + half) + 1):
-            u = (x - cx) / half
-            low = round(y + ry * math.sqrt(max(0, 1 - u * u)) * (1 - t * .7))
-            L.rect(x, low - 1, x, low, HULL[3 if u < -.7 else 2 if u < -.1 else 1 if u < .6 else 0])
-    W.put(im, L.ink()); L = W.Layer()
-    for x in range(cx - rx, cx + rx + 1):
-        hh = ry * math.sqrt(1 - ((x - cx) / rx) ** 2)
-        L.rect(x, round(cy - hh), x, round(cy + hh), HULL[1])
-    oval(L, cx, cy, rx * .72, ry * .7, 0, lambda a: True, lambda a: HULL[2])
-    for o in (1, 0):
-        oval(L, cx, cy + o, rx, ry, 0, lambda a: o == 0 or math.sin(a) > 0, lambda a: (NEON_C if math.cos(a) < .15 else NEON_P)[2 - o])
-    for i in range(-3, 4):
-        x = round(cx + i * rx * .23); y = round(cy + ry * math.sqrt(1 - (i * .23) ** 2)) + 4
-        L.rect(x - 1, y, x + 1, y, W.GOLD[3 if i < 1 else 2])
-    W.put(im, L)
-def beam(im, cx, y0, y1, w0, w1):
-    """Light that stands on the deck, brighter in the middle, and its lamp."""
-    p = im.load()
-    for y in range(y0, y1 + 1):
-        half = w0 + (w1 - w0) * (y - y0) / (y1 - y0)
-        for x in range(math.ceil(cx - half), int(cx + half) + 1):
-            u = abs(x - cx) / half; p[x, y] = W.mix(p[x, y], NEON_C[2], .55 if u < .35 else .36 if u < .7 else .2)
-    L = W.Layer(); oval(L, cx, y1, w1, w1 / 4.5, 0, lambda a: True, lambda a: NEON_C[3]); W.put(im, L)
-
-def tower(im, x, y):
-    """The station's control tower: lit deck window, aerial."""
-    L = W.Layer()
-    L.rect(x + 1, y + 6, x + 5, y + 17, HULL[2]); L.rect(x + 1, y + 6, x + 1, y + 17, HULL[3]); L.rect(x + 5, y + 6, x + 5, y + 17, HULL[1])
-    L.rect(x - 1, y, x + 7, y + 5, HULL[2]); L.rect(x - 1, y, x + 7, y, HULL[3]); L.rect(x - 1, y + 2, x + 7, y + 3, NEON_C[2]); L.rect(x - 1, y + 2, x + 1, y + 3, NEON_C[3])
-    L.rect(x + 3, y - 5, x + 3, y - 1, HULL[3]); L.px(x + 3, y - 6, NEON_P[2])
-    L.dots(W.GOLD[2], (x + 3, y + 8), (x + 3, y + 11), (x + 3, y + 14))
-    W.put(im, L.ink())
-def cargo(im, x, y):
-    """Two containers with a neon strip, ready to be sold."""
-    for a, b, ramp in ((x, y + 6, NEON_C), (x + 1, y, NEON_P)):
-        L = W.Layer()
-        L.rect(a, b, a + 5, b + 4, HULL[2]); L.rect(a, b, a + 5, b, HULL[3]); L.rect(a, b + 2, a + 5, b + 2, ramp[2]); L.rect(a + 5, b + 1, a + 5, b + 4, HULL[1])
-        W.put(im, L.ink())
-
-def sell_scene():
-    """A trading post in orbit: goods circle the deck, the best one stands in the light. 87 x 84."""
-    im = space(87, 84, ((70, -.45, 26, 7.6), (100, -.3, 18, 6.4)), ((6, 15, 0), (15, 22, 1), (30, 14, 0), (4, 32, 0), (82, 60, 0), (24, 33, 0), (80, 13, 0), (72, 68, 0)))
-    planet(im, 60, 33, 19, -.38, (.72, -.6))
-    path = (43, 57, 40, 20, -.12)
-    L = W.Layer(); oval(L, *path, lambda a: math.sin(a) < 0, lambda a: NEON_C[1]); W.put(im, L)
-    deck(im, 41, 62, 27, 6, 13)
-    tower(im, 22, 43); cargo(im, 56, 47)
-    beam(im, 41, 36, 62, 9, 13)
-    L = W.Layer(); oval(L, *path, lambda a: math.sin(a) > 0, lambda a: NEON_C[2]); W.put(im, L)
-    for x, y, r in ((41, 42, 11), (9, 68, 11), (77, 50, 10), (14, 42, 9)): W.glow(im, x, y, [(r, .22), (r * .75, .4)], NEON_P[2])
-    on(im, 'king', 35, 38); on(im, 'felt', 1, 64); saber(im, 69, 56)
-    im.alpha_composite(hud_icon('coin'), (8, 36))
-    return im.crop((0, 0, 87, 84))
-
 im, d = window('MARKETPLACE')
 tile(im, 8, 24, 96, 112, ORBIT); im.paste(sell_scene(), (9, 26))
-text(im, 53 - width('SELL ITEMS') // 2, 29, 'SELL ITEMS', WHITE, ORBIT[3])
+text(im, 53 - width('SELL ITEMS') // 2, 29, 'SELL ITEMS', WHITE, '#0c1a48')
 button(im, 8, 114, 96, 129, RED, 'MY LISTINGS')
 y = goods_tile(im, 24, 58, LIME, 'HATS')
 on(im, 'felt', 102, y - 11); on(im, 'king', 126, y - 10); on(im, 'cone', 148, y - 13)
@@ -393,20 +403,10 @@ def coin_strip(im, x, pal, plus):
         rect(d, x + 4, 31 + o, x + 11, 32 + o, col)
         if plus: rect(d, x + 7, 28 + o, x + 8, 35 + o, col)
 
-def pad_scene():
-    """A quiet landing pad in orbit; its light carries the item. 120 x 66."""
-    im = space(120, 66, ((66, -.36, 23, 6.8), (84, -.16, 16, 6.2)), ((8, 6, 0), (40, 7, 1), (33, 38, 0), (80, 8, 0), (112, 6, 1), (88, 36, 0), (6, 44, 0), (114, 46, 0)))
-    planet(im, 21, 21, 11, -.38, (.72, -.6))
-    for x, y, r in ((98, 17, 5), (109, 32, 3)):
-        L = W.Layer(); L.ball(x, y, r, r, W.cs('2a0a54 5a2ca8 9c68e8 e8ccff')); W.put(im, L.ink(SPACE[0]))
-    deck(im, 60, 48, 38, 7, 10)
-    beam(im, 60, 33, 48, 12, 19)
-    return im.crop((0, 0, 120, 66))
-
 im, d = window('LIST MY ITEM')
 rect(d, 7, 22, 168, 129, STEEL); rect(d, 7, 22, 168, 22, STEEL_XL); rect(d, 7, 129, 168, 129, STEEL_D)
 plate(im, 27, 23, 148, 42)
-rect(d, 27, 44, 148, 111, BLACK); im.paste(pad_scene(), (28, 45))
+rect(d, 27, 44, 148, 111, BLACK); im.paste(list_scene(), (28, 45))
 d = ImageDraw.Draw(im)
 rect(d, 77, 57, 98, 78, BLACK); rect(d, 76, 58, 99, 77, BLACK); rect(d, 77, 58, 98, 77, WHITE); rect(d, 78, 78, 97, 78, STEEL_XL); rect(d, 77, 77, 98, 77, STEEL_XL)
 rect(d, 77, 79, 98, 79, BLACK)
