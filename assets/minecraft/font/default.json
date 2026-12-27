@@ -665,7 +665,7 @@
       "type": "bitmap",
       "file": "minecraft:clubtopia/images/inventory/left.png",
       "ascent": 13,
-      "height": 166,
+      "height": 167,
       "chars": [
         "\ueba6"
       ]
@@ -674,7 +674,7 @@
       "type": "bitmap",
       "file": "minecraft:clubtopia/images/inventory/right.png",
       "ascent": 13,
-      "height": 166,
+      "height": 167,
       "chars": [
         "\ueba7"
       ]
