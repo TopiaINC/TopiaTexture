@@ -61,6 +61,17 @@ BADGES = [
  ('console', dict(L='d0a8ff', u='9a5cf4', U='5c34b0', k='000000', g='3e8948', G='63c74d', w='ffffff', r='ff4c78', p='feae34'), """
   .LLLLLLLLLu. LuuuuuuuuuuU LukkkkkkkkuU LukGGGGGGkuU LukGwGGGGkuU LukGGGwGGkuU LukggggggkuU LukkkkkkkkuU LuuuuuuuurrU LukuuuuuurrU LkkkuuppuuUU .UkUUUppUUU."""),
 ]
+# The Laser Tag teams, the last four places of badges.png (\uEC5C-\uEC5F, LaserTagTeam in TopiaCore). Chat and tab list only: nobody owns one, so no item.
+TEAMS = [
+ ('ruby', dict(w='ffffff', a='ffc8c0', b='ff8494', c='f83c5c', d='c81c4c', e='8c1044', f='500c34'), """
+  ..babbbccc.. .awbbaaccdd. awbbaaaaccdd aabaaaaaacdd ccccwbcceeee .cccwbccede. ..ccabccee.. ...cbbcee... ...ccbcee... ....cbce.... .....ce..... ............"""),
+ ('lapis', dict(w='ffffff', a='b8ecff', b='6cb0ff', c='3c74f4', d='2448c4', e='1c2c8c', f='141c58', y='ffd048'), """
+  .....bc..... ...aaabcc... .aaaabbcccc. baaawwbccccd bbbbwbbccydd bbbbbbbcyydd bbbbbccyyddd bbbcccyycddd beecccyccffd .eeeecccfff. ...eeefff... .....ef....."""),
+ ('emerald', dict(w='ffffff', a='dcffb8', b='84f088', c='34c868', d='149058', e='0c6050', f='0c3c3c'), """
+  .abbbbbbbbc. abbbbbbbbccd bbccccccccdd bbcaaaaabcdd bbcawwabbcdd bbcawabbbcdd bbcaabbbbcdd bbcabbbbwcdd bbcbbbbbbcdd bccdddddddde cdddddddddee .deeeeeeeee."""),
+ ('amethyst', dict(w='ffffff', a='ffd4fc', b='e09cff', c='b064f8', d='7c38d0', e='50209c', f='2c1460'), """
+  .....wa..... ....wabd.... ....abcd.... .a..wbcd..b. wab.wbcd.bcd abddwbcebcde abcdwbcebcde abcdabcebcde abcdabcebcde .bcdabcebcd. .ccdbccecde. ..eeffffee.."""),
+]
 TITLES = 'assets/minecraft/textures/clubtopia/titles/'
 def disco():
     """A mirror ball: 2 x 2 mirrors, some of them with the light of a lamp in them."""
@@ -93,6 +104,9 @@ def main():
         for f in m['elements'][1]['faces'].values(): f['uv'] = [x / 8, y / 8, (x + 14) / 8, (y + 14) / 8]
         json.dump(m, open(f'assets/clubtopia/models/titles/{name}.json', 'w'), indent=2)
         json.dump(dict(model=dict(type='minecraft:model', model='clubtopia:titles/' + name, tints=[dict(type='minecraft:dye', default=-1)])), open(f'assets/clubtopia/items/titles/{name}.json', 'w'), indent=2)
+    assert len(BADGES) <= 28, 'the last four places are the Laser Tag teams'
+    for n, (name, pal, rows) in enumerate(TEAMS):
+        im = icon(pal, rows); assert im.getbbox()[2] == 14, name; tab.paste(im, ((12 + n) * 14, 14))
     tab.save(TITLES + 'badges.png', optimize=True); item.save('assets/clubtopia/textures/item/badges.png', optimize=True)
     letters, cells = Image.new('RGBA', (26 * 5, 7)), Image.new('RGBA', (29 * 6, 7))
     for n, ch in enumerate(sorted(FONT)):
