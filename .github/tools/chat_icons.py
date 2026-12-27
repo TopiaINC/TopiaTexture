@@ -1,0 +1,110 @@
+#!/usr/bin/env python3
+"""Draws the pictures of the framed chat messages. Run from the pack root.
+
+    python3 .github/tools/chat_icons.py [folder]
+
+notifications.png is 5 x 5 cells of 40 x 40 with the picture on 4-35; announce_frame.png goes around it, 40 x 40 too. The font shows both 40 high, so one
+pixel here is one pixel in the chat. Column 35 must stay filled: it sets the width of the character, and with it where the text starts.
+The guests come from esc_people.py. Cells without a message of their own show the star.
+"""
+import os, sys
+from PIL import Image
+sys.dont_write_bytecode = True
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import shop_backdrop as W, esc_people
+c, cs, mix = W.c, W.cs, W.mix
+INK, WHITE, N = c('150a2c'), c('ffffff'), 32
+PEOPLE = esc_people.people()
+CALM = esc_people.people({n: 'down' for n in PEOPLE if n != 'star'})                     # no arm in front of a neighbour's face
+def sky(ramp, stars=()):
+    im = Image.new('RGBA', (W.W, W.H)); p = im.load(); f = cs(ramp)
+    for y in range(N):
+        for x in range(N):
+            v = y / N * len(f); i = int(v); p[x, y] = f[min(len(f) - 1, i + (v - i > .7 and (x + y) % 2))]
+    for x, y in stars: p[x, y] = mix(p[x, y], WHITE, .75)
+    return im
+def put(im, fn, ink=True):
+    L = W.Layer(); fn(L); W.put(im, L.ink(INK) if ink else L)
+def who(im, name, x, y, flip=False, people=PEOPLE):
+    """x, y: where the upper left corner of the face lands. The face is at 16, 12 in the 48 x 48 field."""
+    q = people[name]; q = q.transpose(Image.FLIP_LEFT_RIGHT) if flip else q; t = Image.new('RGBA', im.size)
+    dx, dy = x - (18 if flip else 16), y - 12; t.paste(q.crop((max(0, -dx), max(0, -dy), 48, 48)), (max(0, dx), max(0, dy))); im.alpha_composite(t)
+def ground(im, y, top, face):
+    p = im.load()
+    for x in range(N):
+        for j in range(y, N): p[x, j] = c(top) if j == y else c(face)
+GOLD = dict(l=c('fff09a'), y=c('ffc838'), o=c('dd8f1e'), d=c('8c4a14'))
+COIN = ['...llllll...', '..lyyyyyyo..', '.lyyyddyyyo.', 'lyyyddddyyyo', 'lyyddyyddyyo', 'lyyddyyyyyyo', 'lyyddyyyyyyo', 'lyyddyyddyyo', 'lyyyddddyyyo', '.lyyyddyyyo.', '..lyyyyyyo..', '...oooooo...']
+SMALL = ['.lyy.', 'lyoyo', 'yyoyo', 'yyoyo', '.yoo.']
+def coin(im, x, y, rows=SMALL): put(im, lambda L: L.rows(x, y, rows, GOLD))
+def bubble(im, x, y, w, h, tail):
+    """A speech bubble; tail is the column its point hangs from."""
+    def draw(L):
+        L.rect(x + 1, y, x + w - 2, y + h - 1, WHITE); L.rect(x, y + 1, x + w - 1, y + h - 2, WHITE); L.rect(x + 1, y + h - 1, x + w - 2, y + h - 1, c('c4c8f4'))
+        L.rows(tail, y + h, ['www', 'ww.', 'w..'], dict(w=c('c4c8f4')))
+    put(im, draw)
+
+def welcome():                                                       # the star with the balloon, in front of the evening sky
+    im = sky('24104c 3c1878 6428a8 9c3cd0 dc64dc', ((3, 4), (9, 2), (2, 11), (14, 6))); who(im, 'star', 5, 11); return im
+RING = ['..llllllllll..', '.lmmmmmmmmmmo.', 'lmmmoooooommmo', 'lmmo......lmmo', 'lmmo......lmmo', 'lmmo......lmmo', 'lmmo......lmmo', 'lmmo......lmmo', 'lmmmllllllmmmo', '.lmmmmmmmmmmo.', '..oooooooooo..']
+def link():                                                          # two links of a chain in a speech bubble
+    im = sky('20247c 3038a8 444cd0 5c68f0 7c8cff', ((2, 28), (29, 28), (25, 30))); bubble(im, 2, 2, 28, 22, 6)
+    def ring(x, y, o, m, l):
+        L = W.Layer(); L.rows(x, y, RING, dict(o=c(o), m=c(m), l=c(l))); L.ink(INK); return L.im
+    a, b = ring(4, 3, '3c44c0', '5c68f0', '9cacff'), ring(14, 11, 'b02478', 'f04ca8', 'ff9cd8')
+    im.alpha_composite(a); im.alpha_composite(b); q = (12, 11, 17, 16); im.alpha_composite(a.crop(q), q[:2])     # there the blue one lies on top
+    return im
+def earn():                                                          # two players side by side, coins raining on them
+    im = sky('0c3c50 0c6470 109488 30c898 90f0a8'); who(im, 'climber', 1, 17, people=CALM); who(im, 'dj', 17, 17, True, CALM)
+    for x, y in ((3, 2), (13, 5), (24, 1)): coin(im, x, y)
+    return im
+def balance():                                                       # a wallet with our coin sticking out
+    im = sky('501c0c 84300c b8500c e87c14 ffb03c', ((3, 4), (28, 3), (26, 9))); coin(im, 9, 3, COIN)
+    def wallet(L):
+        L.rect(4, 13, 27, 28, c('7c40d0')); L.rect(3, 14, 28, 27, c('7c40d0')); L.rect(4, 13, 27, 13, c('b888ff')); L.rect(3, 14, 28, 14, c('9c60ec')); L.rect(3, 27, 28, 27, c('5428a0')); L.rect(4, 28, 27, 28, c('5428a0'))
+        for x in range(5, 27, 3): L.rect(x, 16, x + 1, 16, c('c8a0ff')); L.rect(x, 25, x + 1, 25, c('c8a0ff'))
+    put(im, wallet); put(im, lambda L: (L.rect(20, 18, 28, 23, c('5428a0')), L.rect(20, 18, 28, 18, c('9c60ec')), L.rect(22, 20, 23, 21, c('ffc838')), L.px(22, 20, c('fff09a')))); return im
+HEART = ['.rr.rr.', 'rwrrrrr', 'rrrrrrd', '.rrrrd.', '..rrd..', '...d...']
+def heart(im, x, y): put(im, lambda L: L.rows(x, y, HEART, dict(r=c('ff4c78'), w=c('ffd0dc'), d=c('c02450'))))
+def friend():                                                        # two friends and a heart
+    im = sky('5c1050 901c70 c83490 f060a8 ffa0c4', ((3, 3), (27, 4), (6, 9))); who(im, 'astro', 1, 17, people=CALM); who(im, 'party', 17, 17, True, CALM); heart(im, 13, 3); return im
+def discord():                                                       # someone with a headset is talking
+    im = sky('20247c 3038a8 444cd0 5c68f0 7c8cff', ((2, 4), (5, 12))); who(im, 'dj', 3, 17); bubble(im, 13, 2, 17, 9, 16)
+    put(im, lambda L: [L.rect(x, 5, x + 1, 6, c('5c68f0')) for x in (16, 20, 24)] and None, False); return im
+def trade():                                                         # a present one way, a coin the other way
+    im = sky('0c1c5c 143c94 1c68c8 38a0ec 90dcff')
+    put(im, lambda L: L.rows(2, 3, ['.......gg...', '.......ggg..', 'gggggggGggg.', 'GGGGGGGGGGGG', 'dddddddGGGd.', '.......GGd..', '.......dd...'], dict(g=c('a8f0a0'), G=c('58cc60'), d=c('2c9450'))))
+    put(im, lambda L: L.rows(18, 22, ['.......gg...', '.......ggg..', 'gggggggGggg.', 'GGGGGGGGGGGG', 'dddddddGGGd.', '.......GGd..', '.......dd...'], dict(g=c('ffe08c'), G=c('ffb030'), d=c('c86c14')), True))
+    coin(im, 18, 4, COIN)
+    def present(L):
+        L.rect(3, 19, 13, 28, c('ff70b8')); L.rect(11, 19, 13, 28, c('d83c90')); L.rect(2, 16, 14, 19, c('ffa8d8')); L.rect(2, 19, 14, 19, c('d83c90')); L.rect(7, 16, 9, 28, c('ffe05c')); L.rows(5, 13, ['yy...yy', 'y.y.y.y', '.yyyyy.'], dict(y=c('ffe05c')))
+    put(im, present); return im
+def party():                                                         # the guest of honour below a string of flags
+    im = sky('48085c 740c8c a81cb8 dc48d8 ff94ec', ((3, 13), (28, 14), (26, 20))); who(im, 'froggy', 9, 16)
+    def flags(L):
+        for x in range(N): L.px(x, 1, c('f4e8ff'))
+        for n, x in enumerate(range(1, 30, 6)): L.rows(x, 2, ['ccccc', '.ccc.', '..c..'], dict(c=c(('ffd23c', '34d8e0', 'ff4c78', '7ce078', 'ff9430')[n])))
+    put(im, flags); return im
+def duel():                                                          # the board of Tic Tac Toe
+    im = sky('082c5c 0c4c90 1078c0 28a8e8 80dcff'); X, O, line = c('ff9cd8'), c('5ce0ff'), c('7c5ce8')
+    put(im, lambda L: (L.rect(3, 3, 28, 28, c('241858')), L.rect(3, 3, 28, 3, c('9c80ff')), L.rect(3, 3, 3, 28, c('7c5ce8')), [(L.rect(a, 5, a, 27, line), L.rect(5, a, 27, a, line)) for a in (11, 20)]))
+    x, o = ['x...x', 'xx.xx', '.xxx.', 'xx.xx', 'x...x'], ['.ooo.', 'o...o', 'o...o', 'o...o', '.ooo.']
+    put(im, lambda L: [L.rows((5, 13, 22)[i], (5, 13, 22)[j], r, dict(x=X, o=O)) for i, j, r in ((0, 0, x), (1, 0, o), (1, 1, x), (0, 2, o), (2, 2, x), (2, 0, o))] and None, False); return im
+STAR = ['...........ll...........', '..........lyyo..........', '..........lyyo..........', '.........lyyyyo.........', '.........lyyyyo.........', '........lyyyyyyo........', '........lyyyyyyo........', 'llllllllyyyyyyyyoooooooo', 'lyyyyyyyyyyyyyyyyyyyyyyo', '.lyyyyyyyyyyyyyyyyyyyyo.', '..lyyyyyKyyyyyyKyyyyyo..', '...lyyyyKyyyyyyKyyyyo...', '....lyyyKyyyyyyKyyyo....',
+        '.....lyppyKyyKyppyo.....', '.....lyyyyyKKyyyyyo.....', '....lyyyyyyyyyyyyyyo....', '....lyyyyyyyyyyyyyyo....', '...lyyyyyyyyyyyyyyyyo...', '...lyyyyyyyooyyyyyyyo...', '..lyyyyyyoo..ooyyyyyyo..', '..lyyyyoo......ooyyyyo..', '.lyyyoo..........ooyyyo.', '.oooo..............oooo.']
+def star():                                                          # for cells nothing uses yet
+    im = sky('24104c 3c1878 6428a8 9c3cd0 dc64dc', ((3, 4), (28, 6), (16, 28), (6, 9)))
+    put(im, lambda L: L.rows(4, 5, STAR, dict(l=c('fff09a'), y=c('ffc838'), o=c('dd8f1e'), p=c('ff8c70'), K=INK))); return im
+CELLS = [welcome, link, earn, balance, friend, discord, trade, party, duel]                # the number in sendNotification and in broadcasts.messages
+
+def main():
+    out = sys.argv[1] if len(sys.argv) > 1 else 'assets/minecraft/textures/clubtopia/images/notifications'; os.makedirs(out, exist_ok=True)
+    sheet = Image.new('RGBA', (200, 200))
+    for n in range(25):
+        im = (CELLS[n] if n < len(CELLS) else star)().crop((0, 0, N, N))
+        for x, y in ((0, 0), (1, 0), (0, 1)):                             # room for the corners of the frame
+            for a in (x, N - 1 - x):
+                for b in (y, N - 1 - y): im.putpixel((a, b), (0, 0, 0, 0))
+        sheet.paste(im, (n % 5 * 40 + 4, n // 5 * 40 + 4))
+    sheet.save(out + '/notifications.png', optimize=True)
+if __name__ == '__main__': main()
