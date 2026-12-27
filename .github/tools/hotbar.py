@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""The hotbar: nine rounded dance floor tiles from cyan to pink, the selected slot, and the slot for the other hand.
+"""The hotbar: nine plain dark slots, a colourful selected slot, and the slot for the other hand.
 
     python3 .github/tools/hotbar.py
 
@@ -9,42 +9,35 @@ from PIL import Image
 OUT = 'assets/minecraft/textures/gui/sprites/hud/'
 rgb = lambda s, a=255: tuple(bytes.fromhex(s)) + (a,)
 mix = lambda a, b, t: tuple(round(x + (y - x) * t) for x, y in zip(a, b))
-INK, BODY, LINE, DEEP = rgb('0c0618'), rgb('2a1f48'), rgb('5a4890'), rgb('150d28')
-HUES = ['30d0f8', '3ca4fc', '5480ff', '7468ff', '9458fc', 'b44cf4', 'd446e4', 'f044cc', 'ff50ac']
+INK, BODY, LINE = rgb('0c0618'), rgb('241a3c'), rgb('4a3a70')
+RIMS = '--flat' not in sys.argv
 def inside(x, y, x0, y0, x1, y1, r):
     """In a box with corners cut in steps of r."""
     a, b = min(x - x0, x1 - 1 - x), min(y - y0, y1 - 1 - y)
     return a >= 0 and b >= 0 and a + b >= r
-def tile(p, x0, y0, hue):
-    """One slot, 18 x 18 units: a coloured rim that is light on top, and a dark middle with a soft checker, so that items stay clear."""
-    c = rgb(hue); light, dark = mix(c, rgb('ffffff'), .55), mix(c, INK, .55)
+SLOT, EDGE, SHADE = rgb('17102a'), rgb('3a2f5c'), rgb('0f0a1e')
+def tile(p, x0, y0):
+    """One slot, 18 x 18 units: a dark field with cut corners. Only the selected slot has colours; the owner wants the rest calm."""
     for y in range(y0, y0 + 36):
         for x in range(x0, x0 + 36):
             if not inside(x, y, x0, y0, x0 + 36, y0 + 36, 4): continue
-            v = (y - y0) / 36
-            if not inside(x, y, x0 + 2, y0 + 2, x0 + 34, y0 + 34, 4): k = light if y < y0 + 2 else mix(c, dark, v)
-            else:
-                k = mix(DEEP, c, .10 + .16 * v)
-                if ((x - x0 - 2) // 8 + (y - y0 - 2) // 8) % 2: k = mix(k, c, .07)
-                if y < y0 + 4: k = mix(INK, k, .4)
-            p[x, y] = k[:3] + (255,)
-    for x in range(x0 + 12, x0 + 24):                    # the light of the tile, on its lower rim
-        for y in (y0 + 34, y0 + 35): p[x, y] = light if y == y0 + 34 else c
+            rim = not inside(x, y, x0 + 2, y0 + 2, x0 + 34, y0 + 34, 4)
+            p[x, y] = (EDGE if RIMS else SLOT) if rim else SHADE if y < y0 + 4 else SLOT
 def plate(p, w, h):
     for y in range(h):
         for x in range(w):
             if not inside(x, y, 0, 0, w, h, 6): continue
             if not inside(x, y, 2, 2, w - 2, h - 2, 5): c = INK
-            elif not inside(x, y, 4, 4, w - 4, h - 4, 4): c = LINE if y < 4 else mix(LINE, INK, .3 + .5 * y / h)
+            elif not inside(x, y, 4, 4, w - 4, h - 4, 4): c = LINE if y < 4 else BODY
             else: c = BODY
             p[x, y] = c[:3] + (255,)
 def hotbar():
     im = Image.new('RGBA', (364, 44)); p = im.load(); plate(p, 364, 44)
-    for n, hue in enumerate(HUES): tile(p, 4 + 40 * n, 4, hue)
+    for n in range(9): tile(p, 4 + 40 * n, 4)
     return im
 def offhand(left):
     """29 x 24 units; the slot starts at x 0 on the left side and x 7 on the right side, one unit down."""
-    s = Image.new('RGBA', (44, 44)); p = s.load(); plate(p, 44, 44); tile(p, 4, 4, HUES[0 if left else 8])
+    s = Image.new('RGBA', (44, 44)); p = s.load(); plate(p, 44, 44); tile(p, 4, 4)
     im = Image.new('RGBA', (58, 48)); im.paste(s, (0 if left else 14, 2)); return im
 RING = [rgb(c) for c in ('fff4ff', 'ff9cec', 'ff5cd8', 'b45cff', '5ca8ff', '7cf0ff', 'b45cff', 'ff5cd8', 'ff9cec')]
 FRAMES = 12
