@@ -97,15 +97,15 @@ def bars(name, w, h, *a, **k):
     o.save(OUT + name, optimize=True)
 def own():
     """The player's own health: a thin line in twelve parts over the hotbar, with the spacing of the owner's picture."""
-    o = Image.new('RGBA', (182, 4 * (STEPS + 1)))
+    o = Image.new('RGBA', (182, 6 * (STEPS + 1)))
     ink, empty = rgb('3a0818'), rgb('5c2034')
     for n in range(STEPS + 1):
         a, b = map(rgb, ('ff6c7c', 'ee4058') if n > STEPS // 4 else ('ff4848', 'c81c30'))
-        for y in range(4):
+        for y in range(6):
             for x in range(181):
-                if x in (0, 180) and y in (0, 3): continue
-                line = y in (0, 3) or x % 15 == 0
-                o.putpixel((x, 4 * n + y), ink if line else (a if y == 1 else b) if (x - 1) * STEPS < 179 * n else empty)
+                if x in (0, 180) and y in (0, 5): continue
+                line = y in (0, 5) or x % 15 == 0
+                o.putpixel((x, 6 * n + y), ink if line else (a if y < 3 else b) if (x - 1) * STEPS < 179 * n else empty)
     o.save(OUT + 'health_hud.png', optimize=True)
 if __name__ == '__main__':
     bars('health_head.png', 88, 14, 4, 84, 4, 10, px=2)              # over a player's head, 44 x 7 units
