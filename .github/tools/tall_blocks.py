@@ -80,13 +80,22 @@ def upright(f, C):
     to the block above and below. The first try had both lines close together in one tone on a flat panel; next to the blue lines that looked wrong."""
     im,gl=lines(f, C+C); box=(0,0,32,32); return im.crop(box).transpose(Image.Transpose.TRANSPOSE),gl.crop(box).transpose(Image.Transpose.TRANSPOSE)
 
+def pillar(f):
+    """One block and still: a neon pillar that stands alone. Two tubes near the middle with light between them, the same from both sides, dark at the edges."""
+    dark,body=hx('0c0a1c'),hx('a848f4'); g=lambda t: mix(dark,body,t); light,deep=hx('d88cff'),hx('7c28c8'); im,gl=Image.new('RGB',(W,32)),Image.new('L',(W,32)); p=im.load()
+    row=[hx('0a0818')]*2+[dark,g(.05),g(.05),g(.12),g(.12),g(.24),deep,body,light,body,deep,g(.40),g(.32),g(.32)]
+    for x in range(W):
+        for y in range(32): p[x,y]=(row+row[::-1])[x]
+    return im,gl
+
 #        name: (drawing, frames, ticks per frame, blend, note block instrument and notes of bottom, middle, top)
 BLOCKS = {'lava_lamp': (lava, 48, 5, True, 'bit', (9, 10, 11)),
           'speaker': (speaker, 16, 2, False, 'bit', (3, 4, 5)),
           'arrows': (arrows, 16, 3, False, 'bit', (6, 7, 8)),
           'blue_lines': (lambda f: lines(f, BLUE), 1, 1, False, 'bit', (14, 15)),          # two high: bottom and top
           'pink_lines': (lambda f: lines(f, PINK), 1, 1, False, 'bit', (16, 17)),
-          'purple_lines_up': (lambda f: upright(f, PINK[2:]), 1, 1, False, 'bit', (18,))}              # one block, stack as high as you like
+          'purple_lines_up': (lambda f: upright(f, PINK[2:]), 1, 1, False, 'bit', (18,)),
+          'neon_pillar': (pillar, 1, 1, False, 'bit', (19,))}              # one block, stack as high as you like
 # One block that joins on every side (seamless_blocks.py): side, top, frames, ticks, note block instrument and note.
 SEAMLESS = {'music_bars': ('bars', 'lights', 32, 2, 'bit', 12), 'lava': ('lava', 'lava', 64, 4, 'bit', 13),
             'lava2': ('lava2', 'lava2', 64, 4, 'bit', 13), 'lava3': ('lava3', 'lava3', 64, 4, 'bit', 13), 'lava4': ('lava4', 'lava4', 64, 4, 'bit', 13)}
