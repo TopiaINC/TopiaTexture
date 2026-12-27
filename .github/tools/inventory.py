@@ -18,7 +18,9 @@ c, cs, mix = W.c, W.cs, W.mix
 INK, WHITE = c('150a2c'), c('ffffff')
 PEOPLE, CALM = I.PEOPLE, I.CALM
 SLOTS = [(8, 8 + 18 * i) for i in range(4)] + [(8 + 18 * i, 84 + 18 * j) for j in range(3) for i in range(9)] + [(8 + 18 * i, 142) for i in range(9)] + [(77, 62)]
-BLACK, WINDOW, SHADE, NAVY, CELL, DEEP, EDGE = c('000000'), c('d4d2e4'), c('8c88a8'), c('c4c4dc'), c('9c9ebe'), c('54547c'), c('f0f0fc')
+BLACK, WINDOW, SHADE, NAVY, CELL, DEEP, EDGE = c('000000'), c('ece4ff'), c('a88ce4'), c('ece4ff'), c('c8b8f4'), c('9474d8'), c('ffffff')
+LINE = c('6c44b8')                                                     # around the parts of the window: violet, black looked heavy
+TOP, LOW = c('c4b8fc'), c('f4b4ec')                                   # the slots go from lilac to pink
 PLATES = (98, 116)                                                    # the lower two crafting slots, 98 and 116 / 36: the server puts the Discord and Twitter item there
 GUI = 'assets/minecraft/textures/gui/'; IMG = 'assets/minecraft/textures/clubtopia/images/inventory/'
 
@@ -66,26 +68,26 @@ def window():
         for y in range(y0 - 1, y1 + 2):
             for x in range(x0 - 1, x1 + 2):
                 rim = x in (x0 - 1, x1 + 1) or y in (y0 - 1, y1 + 1); corner = x in (x0 - 1, x1 + 1) and y in (y0 - 1, y1 + 1)
-                if not corner: p[x, y] = BLACK if rim else NAVY
+                if not corner: p[x, y] = LINE if rim else NAVY
     tray(7, 83, 168, 136); tray(7, 141, 168, 158); tray(7, 7, 24, 78)
     def slot(x, y):
         for b in range(16):
             for a in range(16):
-                p[x + a, y + b] = CELL
+                p[x + a, y + b] = mix(TOP, LOW, max(0, min(1, (y + b - 8) / 150)))
         for a in range(-1, 17):                                       # dark above and left, bright below and right
             p[x + a, y - 1] = p[x - 1, y + a] = DEEP
         for a in range(0, 17): p[x + a, y + 16] = p[x + 16, y + a] = EDGE
-        p[x + 16, y - 1] = p[x - 1, y + 16] = CELL
+        p[x + 16, y - 1] = p[x - 1, y + 16] = p[x + 8, y + 8]
     for x, y in SLOTS[:-1]: slot(x, y)
     # the player: a dark night, so every skin stands out
     for y in range(7, 79):
-        for x in range(25, 76): p[x, y] = BLACK
+        for x in range(25, 76): p[x, y] = LINE
     sky(im, (26, 8, 74, 77), '2c1c6c 40288c 5c38b0 8450cc', 5, 22)
     for x in range(26, 75):
         for y in range(73, 78): p[x, y] = c('f0a0f4') if y == 73 else c('a850cc')
     # our world, where the crafting grid was
     for y in range(7, 79):
-        for x in range(77, 170): p[x, y] = BLACK
+        for x in range(77, 170): p[x, y] = LINE
     sky(im, (78, 8, 168, 25), '34207c 482ca0 6440c4', 3, 10); logo(im, 83, 11)
     sky(im, (78, 27, 168, 77), '34207c 5030a4 7844cc a85ce4 e084f0', 9, 18)
     q = blank()
@@ -99,7 +101,7 @@ def window():
         put(q, lambda L: (L.rect(x, 53, x + 15, 53, WHITE), L.rect(x, 54, x + 15, 54, c('b4a8e0'))))
     im.paste(q.crop((78, 27, 169, 78)), (78, 27), q.crop((78, 27, 169, 78)))
     for y in range(60, 79):                                          # the slot of the other hand stands in the corner
-        for x in range(76, 95): p[x, y] = BLACK if y == 60 or x == 94 or x == 76 or y == 78 else NAVY
+        for x in range(76, 95): p[x, y] = LINE if y == 60 or x == 94 or x == 76 or y == 78 else NAVY
     slot(77, 62)
     for x in range(77, 94): p[x, 61] = NAVY
     return im.crop((0, 0, 176, 166))
@@ -172,7 +174,7 @@ def banner(name, text, ramp, right):
     for y in range(ih_):
         for x in range(iw_):
             d = (sw - 1 - x) if right else x - X                      # how far the scene reaches in: steps of 3 px
-            k = (ih_ - 1 - y) // 4 * 3; pi[x, y] = s.getpixel((x, y)) if d >= k else BLACK if d == k - 1 else c('4c4878') if y == 0 else c('3c3864')
+            k = (ih_ - 1 - y) // 4 * 3; pi[x, y] = s.getpixel((x, y)) if d >= k else BLACK if d == k - 1 else c('2c2840') if y == 0 else c('1e1b2c')
     b = blank(); b.paste(inner, (0, 0)); rows, pal = ICONS[name]; iw = len(rows[0]); ih = len(rows); tw = word_width(name); y = (ih_ - 8) // 2
     if right: small(b, iw_ - 3 - 11 + (11 - iw) // 2, (ih_ - ih) // 2, rows, pal); word(b, iw_ - 17 - tw, y, name, text)
     else: small(b, 3 + (11 - iw) // 2, (ih_ - ih) // 2, rows, pal); word(b, 17, y, name, text)
