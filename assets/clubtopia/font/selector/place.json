@@ -1,0 +1,14 @@
+{
+  "providers": [
+    {
+      "type": "bitmap",
+      "file": "clubtopia:font/selector/place.png",
+      "ascent": 46,
+      "height": 96,
+      "chars": [
+        "ab",
+        "cd"
+      ]
+    }
+  ]
+}

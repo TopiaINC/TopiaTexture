@@ -1,0 +1,14 @@
+{
+  "providers": [
+    {
+      "type": "bitmap",
+      "file": "clubtopia:font/selector/spawn.png",
+      "ascent": 46,
+      "height": 96,
+      "chars": [
+        "ab",
+        "cd"
+      ]
+    }
+  ]
+}
