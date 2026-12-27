@@ -97,19 +97,21 @@ def bars(name, w, h, *a, **k):
     o.save(OUT + name, optimize=True)
 HEART = '.oo...oo. oaao.oaao owwaoaaao owaaaaaao oaaaaaabo .oaaabbo. ..oabbo.. ...obo... ....o....'.split()
 def own():
-    """The player's own health: a heart, without a box around it, and a line in twelve parts over the hotbar."""
+    """The player's own health: a heart, without a box around it, and a line in eleven parts over the hotbar.
+    It stops where the straight top edge of the hotbar stops (x 178), not at its outermost pixel: that looked too long."""
     o = Image.new('RGBA', (182, 9 * (STEPS + 1)))
     ink, empty = rgb('3a0818'), rgb('5c2034')
     for n in range(STEPS + 1):
         a, b = map(rgb, ('ff6c7c', 'ee4058') if n > STEPS // 4 else ('ff4848', 'c81c30'))
         for y in range(6):
-            for x in range(169):
-                if x in (0, 168) and y in (0, 5): continue
-                line = y in (0, 5) or x % 14 == 0
-                o.putpixel((12 + x, 9 * n + 2 + y), ink if line else (a if y < 3 else b) if (x - 1) * STEPS < 167 * n else empty)
+            for x in range(166):
+                if x in (0, 165) and y in (0, 5): continue
+                line = y in (0, 5) or x % 15 == 0
+                o.putpixel((13 + x, 9 * n + 2 + y), ink if line else (a if y < 3 else b) if (x - 1) * STEPS < 164 * n else empty)
+        o.putpixel((180, 9 * n), (0, 0, 0, 1))            # not visible; keeps the width, and with it the centre
         for y, r in enumerate(HEART):
             for x, v in enumerate(r):
-                if v != '.': o.putpixel((x, 9 * n + y), dict(o=ink, a=a if n else empty, b=b if n else empty, w=rgb('ffc4cc') if n else empty)[v])
+                if v != '.': o.putpixel((1 + x, 9 * n + y), dict(o=ink, a=a if n else empty, b=b if n else empty, w=rgb('ffc4cc') if n else empty)[v])
     o.save(OUT + 'health_hud.png', optimize=True)
 if __name__ == '__main__':
     bars('health_head.png', 88, 14, 4, 84, 4, 10, px=2)              # over a player's head, 44 x 7 units
