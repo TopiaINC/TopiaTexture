@@ -1,0 +1,2478 @@
+{
+  "textures": {
+    "0": "clubtopia:item/games_wall_full",
+    "particle": "clubtopia:item/games_wall_full"
+  },
+  "elements": [
+    {
+      "from": [
+        10.0,
+        17.92,
+        5.92
+      ],
+      "to": [
+        14.0,
+        22.0,
+        5.92
+      ],
+      "shade": false,
+      "light_emission": 15,
+      "faces": {
+        "north": {
+          "uv": [
+            5.8182,
+            0.0,
+            7.2727,
+            1.6
+          ],
+          "texture": "#0",
+          "tintindex": 0
+        }
+      }
+    },
+    {
+      "from": [
+        6.0,
+        17.92,
+        5.92
+      ],
+      "to": [
+        10.0,
+        22.0,
+        5.92
+      ],
+      "shade": false,
+      "light_emission": 15,
+      "faces": {
+        "north": {
+          "uv": [
+            7.2727,
+            0.0,
+            8.7273,
+            1.6
+          ],
+          "texture": "#0",
+          "tintindex": 0
+        }
+      }
+    },
+    {
+      "from": [
+        2.0,
+        17.92,
+        5.92
+      ],
+      "to": [
+        6.0,
+        22.0,
+        5.92
+      ],
+      "shade": false,
+      "light_emission": 15,
+      "faces": {
+        "north": {
+          "uv": [
+            8.7273,
+            0.0,
+            10.1818,
+            1.6
+          ],
+          "texture": "#0",
+          "tintindex": 0
+        }
+      }
+    },
+    {
+      "from": [
+        14.0,
+        14.0,
+        9.92
+      ],
+      "to": [
+        18.0,
+        18.0,
+        9.92
+      ],
+      "shade": false,
+      "light_emission": 15,
+      "faces": {
+        "north": {
+          "uv": [
+            4.3636,
+            1.6,
+            5.8182,
+            3.2
+          ],
+          "texture": "#0",
+          "tintindex": 0
+        }
+      }
+    },
+    {
+      "from": [
+        10.0,
+        13.92,
+        9.92
+      ],
+      "to": [
+        14.0,
+        18.0,
+        9.92
+      ],
+      "shade": false,
+      "light_emission": 15,
+      "faces": {
+        "north": {
+          "uv": [
+            5.8182,
+            1.6,
+            7.2727,
+            3.2
+          ],
+          "texture": "#0",
+          "tintindex": 0
+        }
+      }
+    },
+    {
+      "from": [
+        6.0,
+        13.92,
+        9.92
+      ],
+      "to": [
+        10.0,
+        18.0,
+        9.92
+      ],
+      "shade": false,
+      "light_emission": 15,
+      "faces": {
+        "north": {
+          "uv": [
+            7.2727,
+            1.6,
+            8.7273,
+            3.2
+          ],
+          "texture": "#0",
+          "tintindex": 0
+        }
+      }
+    },
+    {
+      "from": [
+        2.0,
+        13.92,
+        9.92
+      ],
+      "to": [
+        6.0,
+        18.0,
+        9.92
+      ],
+      "shade": false,
+      "light_emission": 15,
+      "faces": {
+        "north": {
+          "uv": [
+            8.7273,
+            1.6,
+            10.1818,
+            3.2
+          ],
+          "texture": "#0",
+          "tintindex": 0
+        }
+      }
+    },
+    {
+      "from": [
+        -2.0,
+        14.0,
+        9.92
+      ],
+      "to": [
+        2.0,
+        18.0,
+        9.92
+      ],
+      "shade": false,
+      "light_emission": 15,
+      "faces": {
+        "north": {
+          "uv": [
+            10.1818,
+            1.6,
+            11.6364,
+            3.2
+          ],
+          "texture": "#0",
+          "tintindex": 0
+        }
+      }
+    },
+    {
+      "from": [
+        26.0,
+        10.0,
+        5.92
+      ],
+      "to": [
+        30.0,
+        14.0,
+        5.92
+      ],
+      "shade": false,
+      "light_emission": 15,
+      "faces": {
+        "north": {
+          "uv": [
+            0.0,
+            3.2,
+            1.4545,
+            4.8
+          ],
+          "texture": "#0",
+          "tintindex": 0
+        }
+      }
+    },
+    {
+      "from": [
+        21.92,
+        9.92,
+        5.92
+      ],
+      "to": [
+        26.0,
+        14.0,
+        5.92
+      ],
+      "shade": false,
+      "light_emission": 15,
+      "faces": {
+        "north": {
+          "uv": [
+            1.4545,
+            3.2,
+            2.9091,
+            4.8
+          ],
+          "texture": "#0",
+          "tintindex": 0
+        }
+      }
+    },
+    {
+      "from": [
+        18.0,
+        10.0,
+        9.92
+      ],
+      "to": [
+        22.0,
+        14.0,
+        9.92
+      ],
+      "shade": false,
+      "light_emission": 15,
+      "faces": {
+        "north": {
+          "uv": [
+            2.9091,
+            3.2,
+            4.3636,
+            4.8
+          ],
+          "texture": "#0",
+          "tintindex": 0
+        }
+      }
+    },
+    {
+      "from": [
+        13.92,
+        9.92,
+        9.92
+      ],
+      "to": [
+        18.0,
+        14.0,
+        9.92
+      ],
+      "shade": false,
+      "light_emission": 15,
+      "faces": {
+        "north": {
+          "uv": [
+            4.3636,
+            3.2,
+            5.8182,
+            4.8
+          ],
+          "texture": "#0",
+          "tintindex": 0
+        }
+      }
+    },
+    {
+      "from": [
+        10.0,
+        10.0,
+        13.92
+      ],
+      "to": [
+        14.0,
+        14.0,
+        13.92
+      ],
+      "shade": false,
+      "light_emission": 15,
+      "faces": {
+        "north": {
+          "uv": [
+            5.8182,
+            3.2,
+            7.2727,
+            4.8
+          ],
+          "texture": "#0",
+          "tintindex": 0
+        }
+      }
+    },
+    {
+      "from": [
+        6.0,
+        10.0,
+        13.92
+      ],
+      "to": [
+        10.0,
+        14.0,
+        13.92
+      ],
+      "shade": false,
+      "light_emission": 15,
+      "faces": {
+        "north": {
+          "uv": [
+            7.2727,
+            3.2,
+            8.7273,
+            4.8
+          ],
+          "texture": "#0",
+          "tintindex": 0
+        }
+      }
+    },
+    {
+      "from": [
+        2.0,
+        10.0,
+        13.92
+      ],
+      "to": [
+        6.0,
+        14.0,
+        13.92
+      ],
+      "shade": false,
+      "light_emission": 15,
+      "faces": {
+        "north": {
+          "uv": [
+            8.7273,
+            3.2,
+            10.1818,
+            4.8
+          ],
+          "texture": "#0",
+          "tintindex": 0
+        }
+      }
+    },
+    {
+      "from": [
+        -2.0,
+        9.92,
+        9.92
+      ],
+      "to": [
+        2.08,
+        14.0,
+        9.92
+      ],
+      "shade": false,
+      "light_emission": 15,
+      "faces": {
+        "north": {
+          "uv": [
+            10.1818,
+            3.2,
+            11.6364,
+            4.8
+          ],
+          "texture": "#0",
+          "tintindex": 0
+        }
+      }
+    },
+    {
+      "from": [
+        -6.0,
+        10.0,
+        9.92
+      ],
+      "to": [
+        -2.0,
+        14.0,
+        9.92
+      ],
+      "shade": false,
+      "light_emission": 15,
+      "faces": {
+        "north": {
+          "uv": [
+            11.6364,
+            3.2,
+            13.0909,
+            4.8
+          ],
+          "texture": "#0",
+          "tintindex": 0
+        }
+      }
+    },
+    {
+      "from": [
+        -10.0,
+        9.92,
+        5.92
+      ],
+      "to": [
+        -5.92,
+        14.0,
+        5.92
+      ],
+      "shade": false,
+      "light_emission": 15,
+      "faces": {
+        "north": {
+          "uv": [
+            13.0909,
+            3.2,
+            14.5455,
+            4.8
+          ],
+          "texture": "#0",
+          "tintindex": 0
+        }
+      }
+    },
+    {
+      "from": [
+        -14.0,
+        10.0,
+        5.92
+      ],
+      "to": [
+        -10.0,
+        14.0,
+        5.92
+      ],
+      "shade": false,
+      "light_emission": 15,
+      "faces": {
+        "north": {
+          "uv": [
+            14.5455,
+            3.2,
+            16.0,
+            4.8
+          ],
+          "texture": "#0",
+          "tintindex": 0
+        }
+      }
+    },
+    {
+      "from": [
+        25.92,
+        6.0,
+        5.92
+      ],
+      "to": [
+        30.0,
+        10.0,
+        5.92
+      ],
+      "shade": false,
+      "light_emission": 15,
+      "faces": {
+        "north": {
+          "uv": [
+            0.0,
+            4.8,
+            1.4545,
+            6.4
+          ],
+          "texture": "#0",
+          "tintindex": 0
+        }
+      }
+    },
+    {
+      "from": [
+        22.0,
+        6.0,
+        9.92
+      ],
+      "to": [
+        26.0,
+        10.0,
+        9.92
+      ],
+      "shade": false,
+      "light_emission": 15,
+      "faces": {
+        "north": {
+          "uv": [
+            1.4545,
+            4.8,
+            2.9091,
+            6.4
+          ],
+          "texture": "#0",
+          "tintindex": 0
+        }
+      }
+    },
+    {
+      "from": [
+        17.92,
+        6.0,
+        9.92
+      ],
+      "to": [
+        22.0,
+        10.0,
+        9.92
+      ],
+      "shade": false,
+      "light_emission": 15,
+      "faces": {
+        "north": {
+          "uv": [
+            2.9091,
+            4.8,
+            4.3636,
+            6.4
+          ],
+          "texture": "#0",
+          "tintindex": 0
+        }
+      }
+    },
+    {
+      "from": [
+        14.0,
+        6.0,
+        13.92
+      ],
+      "to": [
+        18.0,
+        10.0,
+        13.92
+      ],
+      "shade": false,
+      "light_emission": 15,
+      "faces": {
+        "north": {
+          "uv": [
+            4.3636,
+            4.8,
+            5.8182,
+            6.4
+          ],
+          "texture": "#0",
+          "tintindex": 0
+        }
+      }
+    },
+    {
+      "from": [
+        10.0,
+        6.0,
+        13.92
+      ],
+      "to": [
+        14.0,
+        10.0,
+        13.92
+      ],
+      "shade": false,
+      "light_emission": 15,
+      "faces": {
+        "north": {
+          "uv": [
+            5.8182,
+            4.8,
+            7.2727,
+            6.4
+          ],
+          "texture": "#0",
+          "tintindex": 0
+        }
+      }
+    },
+    {
+      "from": [
+        6.0,
+        6.0,
+        13.92
+      ],
+      "to": [
+        10.0,
+        10.0,
+        13.92
+      ],
+      "shade": false,
+      "light_emission": 15,
+      "faces": {
+        "north": {
+          "uv": [
+            7.2727,
+            4.8,
+            8.7273,
+            6.4
+          ],
+          "texture": "#0",
+          "tintindex": 0
+        }
+      }
+    },
+    {
+      "from": [
+        2.0,
+        6.0,
+        13.92
+      ],
+      "to": [
+        6.0,
+        10.0,
+        13.92
+      ],
+      "shade": false,
+      "light_emission": 15,
+      "faces": {
+        "north": {
+          "uv": [
+            8.7273,
+            4.8,
+            10.1818,
+            6.4
+          ],
+          "texture": "#0",
+          "tintindex": 0
+        }
+      }
+    },
+    {
+      "from": [
+        -2.0,
+        6.0,
+        13.92
+      ],
+      "to": [
+        2.0,
+        10.0,
+        13.92
+      ],
+      "shade": false,
+      "light_emission": 15,
+      "faces": {
+        "north": {
+          "uv": [
+            10.1818,
+            4.8,
+            11.6364,
+            6.4
+          ],
+          "texture": "#0",
+          "tintindex": 0
+        }
+      }
+    },
+    {
+      "from": [
+        -6.0,
+        6.0,
+        9.92
+      ],
+      "to": [
+        -1.92,
+        10.0,
+        9.92
+      ],
+      "shade": false,
+      "light_emission": 15,
+      "faces": {
+        "north": {
+          "uv": [
+            11.6364,
+            4.8,
+            13.0909,
+            6.4
+          ],
+          "texture": "#0",
+          "tintindex": 0
+        }
+      }
+    },
+    {
+      "from": [
+        -10.0,
+        6.0,
+        9.92
+      ],
+      "to": [
+        -6.0,
+        10.0,
+        9.92
+      ],
+      "shade": false,
+      "light_emission": 15,
+      "faces": {
+        "north": {
+          "uv": [
+            13.0909,
+            4.8,
+            14.5455,
+            6.4
+          ],
+          "texture": "#0",
+          "tintindex": 0
+        }
+      }
+    },
+    {
+      "from": [
+        -14.0,
+        6.0,
+        5.92
+      ],
+      "to": [
+        -9.92,
+        10.0,
+        5.92
+      ],
+      "shade": false,
+      "light_emission": 15,
+      "faces": {
+        "north": {
+          "uv": [
+            14.5455,
+            4.8,
+            16.0,
+            6.4
+          ],
+          "texture": "#0",
+          "tintindex": 0
+        }
+      }
+    },
+    {
+      "from": [
+        25.92,
+        2.0,
+        5.92
+      ],
+      "to": [
+        30.0,
+        6.0,
+        5.92
+      ],
+      "shade": false,
+      "light_emission": 15,
+      "faces": {
+        "north": {
+          "uv": [
+            0.0,
+            6.4,
+            1.4545,
+            8.0
+          ],
+          "texture": "#0",
+          "tintindex": 0
+        }
+      }
+    },
+    {
+      "from": [
+        22.0,
+        2.0,
+        9.92
+      ],
+      "to": [
+        26.0,
+        6.0,
+        9.92
+      ],
+      "shade": false,
+      "light_emission": 15,
+      "faces": {
+        "north": {
+          "uv": [
+            1.4545,
+            6.4,
+            2.9091,
+            8.0
+          ],
+          "texture": "#0",
+          "tintindex": 0
+        }
+      }
+    },
+    {
+      "from": [
+        17.92,
+        2.0,
+        9.92
+      ],
+      "to": [
+        22.0,
+        6.0,
+        9.92
+      ],
+      "shade": false,
+      "light_emission": 15,
+      "faces": {
+        "north": {
+          "uv": [
+            2.9091,
+            6.4,
+            4.3636,
+            8.0
+          ],
+          "texture": "#0",
+          "tintindex": 0
+        }
+      }
+    },
+    {
+      "from": [
+        14.0,
+        2.0,
+        13.92
+      ],
+      "to": [
+        18.0,
+        6.0,
+        13.92
+      ],
+      "shade": false,
+      "light_emission": 15,
+      "faces": {
+        "north": {
+          "uv": [
+            4.3636,
+            6.4,
+            5.8182,
+            8.0
+          ],
+          "texture": "#0",
+          "tintindex": 0
+        }
+      }
+    },
+    {
+      "from": [
+        10.0,
+        2.0,
+        13.92
+      ],
+      "to": [
+        14.0,
+        6.0,
+        13.92
+      ],
+      "shade": false,
+      "light_emission": 15,
+      "faces": {
+        "north": {
+          "uv": [
+            5.8182,
+            6.4,
+            7.2727,
+            8.0
+          ],
+          "texture": "#0",
+          "tintindex": 0
+        }
+      }
+    },
+    {
+      "from": [
+        6.0,
+        2.0,
+        13.92
+      ],
+      "to": [
+        10.0,
+        6.0,
+        13.92
+      ],
+      "shade": false,
+      "light_emission": 15,
+      "faces": {
+        "north": {
+          "uv": [
+            7.2727,
+            6.4,
+            8.7273,
+            8.0
+          ],
+          "texture": "#0",
+          "tintindex": 0
+        }
+      }
+    },
+    {
+      "from": [
+        2.0,
+        2.0,
+        13.92
+      ],
+      "to": [
+        6.0,
+        6.0,
+        13.92
+      ],
+      "shade": false,
+      "light_emission": 15,
+      "faces": {
+        "north": {
+          "uv": [
+            8.7273,
+            6.4,
+            10.1818,
+            8.0
+          ],
+          "texture": "#0",
+          "tintindex": 0
+        }
+      }
+    },
+    {
+      "from": [
+        -2.0,
+        2.0,
+        13.92
+      ],
+      "to": [
+        2.0,
+        6.0,
+        13.92
+      ],
+      "shade": false,
+      "light_emission": 15,
+      "faces": {
+        "north": {
+          "uv": [
+            10.1818,
+            6.4,
+            11.6364,
+            8.0
+          ],
+          "texture": "#0",
+          "tintindex": 0
+        }
+      }
+    },
+    {
+      "from": [
+        -6.0,
+        2.0,
+        9.92
+      ],
+      "to": [
+        -1.92,
+        6.0,
+        9.92
+      ],
+      "shade": false,
+      "light_emission": 15,
+      "faces": {
+        "north": {
+          "uv": [
+            11.6364,
+            6.4,
+            13.0909,
+            8.0
+          ],
+          "texture": "#0",
+          "tintindex": 0
+        }
+      }
+    },
+    {
+      "from": [
+        -10.0,
+        2.0,
+        9.92
+      ],
+      "to": [
+        -6.0,
+        6.0,
+        9.92
+      ],
+      "shade": false,
+      "light_emission": 15,
+      "faces": {
+        "north": {
+          "uv": [
+            13.0909,
+            6.4,
+            14.5455,
+            8.0
+          ],
+          "texture": "#0",
+          "tintindex": 0
+        }
+      }
+    },
+    {
+      "from": [
+        -14.0,
+        2.0,
+        5.92
+      ],
+      "to": [
+        -9.92,
+        6.0,
+        5.92
+      ],
+      "shade": false,
+      "light_emission": 15,
+      "faces": {
+        "north": {
+          "uv": [
+            14.5455,
+            6.4,
+            16.0,
+            8.0
+          ],
+          "texture": "#0",
+          "tintindex": 0
+        }
+      }
+    },
+    {
+      "from": [
+        25.92,
+        -2.0,
+        5.92
+      ],
+      "to": [
+        30.0,
+        2.0,
+        5.92
+      ],
+      "shade": false,
+      "light_emission": 15,
+      "faces": {
+        "north": {
+          "uv": [
+            0.0,
+            8.0,
+            1.4545,
+            9.6
+          ],
+          "texture": "#0",
+          "tintindex": 0
+        }
+      }
+    },
+    {
+      "from": [
+        22.0,
+        -2.0,
+        9.92
+      ],
+      "to": [
+        26.0,
+        2.0,
+        9.92
+      ],
+      "shade": false,
+      "light_emission": 15,
+      "faces": {
+        "north": {
+          "uv": [
+            1.4545,
+            8.0,
+            2.9091,
+            9.6
+          ],
+          "texture": "#0",
+          "tintindex": 0
+        }
+      }
+    },
+    {
+      "from": [
+        17.92,
+        -2.0,
+        9.92
+      ],
+      "to": [
+        22.0,
+        2.0,
+        9.92
+      ],
+      "shade": false,
+      "light_emission": 15,
+      "faces": {
+        "north": {
+          "uv": [
+            2.9091,
+            8.0,
+            4.3636,
+            9.6
+          ],
+          "texture": "#0",
+          "tintindex": 0
+        }
+      }
+    },
+    {
+      "from": [
+        14.0,
+        -2.0,
+        13.92
+      ],
+      "to": [
+        18.0,
+        2.0,
+        13.92
+      ],
+      "shade": false,
+      "light_emission": 15,
+      "faces": {
+        "north": {
+          "uv": [
+            4.3636,
+            8.0,
+            5.8182,
+            9.6
+          ],
+          "texture": "#0",
+          "tintindex": 0
+        }
+      }
+    },
+    {
+      "from": [
+        10.0,
+        -2.0,
+        13.92
+      ],
+      "to": [
+        14.0,
+        2.0,
+        13.92
+      ],
+      "shade": false,
+      "light_emission": 15,
+      "faces": {
+        "north": {
+          "uv": [
+            5.8182,
+            8.0,
+            7.2727,
+            9.6
+          ],
+          "texture": "#0",
+          "tintindex": 0
+        }
+      }
+    },
+    {
+      "from": [
+        6.0,
+        -2.0,
+        13.92
+      ],
+      "to": [
+        10.0,
+        2.0,
+        13.92
+      ],
+      "shade": false,
+      "light_emission": 15,
+      "faces": {
+        "north": {
+          "uv": [
+            7.2727,
+            8.0,
+            8.7273,
+            9.6
+          ],
+          "texture": "#0",
+          "tintindex": 0
+        }
+      }
+    },
+    {
+      "from": [
+        2.0,
+        -2.0,
+        13.92
+      ],
+      "to": [
+        6.0,
+        2.0,
+        13.92
+      ],
+      "shade": false,
+      "light_emission": 15,
+      "faces": {
+        "north": {
+          "uv": [
+            8.7273,
+            8.0,
+            10.1818,
+            9.6
+          ],
+          "texture": "#0",
+          "tintindex": 0
+        }
+      }
+    },
+    {
+      "from": [
+        -2.0,
+        -2.0,
+        13.92
+      ],
+      "to": [
+        2.0,
+        2.0,
+        13.92
+      ],
+      "shade": false,
+      "light_emission": 15,
+      "faces": {
+        "north": {
+          "uv": [
+            10.1818,
+            8.0,
+            11.6364,
+            9.6
+          ],
+          "texture": "#0",
+          "tintindex": 0
+        }
+      }
+    },
+    {
+      "from": [
+        -6.0,
+        -2.0,
+        9.92
+      ],
+      "to": [
+        -1.92,
+        2.0,
+        9.92
+      ],
+      "shade": false,
+      "light_emission": 15,
+      "faces": {
+        "north": {
+          "uv": [
+            11.6364,
+            8.0,
+            13.0909,
+            9.6
+          ],
+          "texture": "#0",
+          "tintindex": 0
+        }
+      }
+    },
+    {
+      "from": [
+        -10.0,
+        -2.0,
+        9.92
+      ],
+      "to": [
+        -6.0,
+        2.0,
+        9.92
+      ],
+      "shade": false,
+      "light_emission": 15,
+      "faces": {
+        "north": {
+          "uv": [
+            13.0909,
+            8.0,
+            14.5455,
+            9.6
+          ],
+          "texture": "#0",
+          "tintindex": 0
+        }
+      }
+    },
+    {
+      "from": [
+        -14.0,
+        -2.0,
+        5.92
+      ],
+      "to": [
+        -9.92,
+        2.0,
+        5.92
+      ],
+      "shade": false,
+      "light_emission": 15,
+      "faces": {
+        "north": {
+          "uv": [
+            14.5455,
+            8.0,
+            16.0,
+            9.6
+          ],
+          "texture": "#0",
+          "tintindex": 0
+        }
+      }
+    },
+    {
+      "from": [
+        25.92,
+        -6.0,
+        5.92
+      ],
+      "to": [
+        30.0,
+        -2.0,
+        5.92
+      ],
+      "shade": false,
+      "light_emission": 15,
+      "faces": {
+        "north": {
+          "uv": [
+            0.0,
+            9.6,
+            1.4545,
+            11.2
+          ],
+          "texture": "#0",
+          "tintindex": 0
+        }
+      }
+    },
+    {
+      "from": [
+        22.0,
+        -6.0,
+        9.92
+      ],
+      "to": [
+        26.0,
+        -2.0,
+        9.92
+      ],
+      "shade": false,
+      "light_emission": 15,
+      "faces": {
+        "north": {
+          "uv": [
+            1.4545,
+            9.6,
+            2.9091,
+            11.2
+          ],
+          "texture": "#0",
+          "tintindex": 0
+        }
+      }
+    },
+    {
+      "from": [
+        18.0,
+        -6.0,
+        9.92
+      ],
+      "to": [
+        22.0,
+        -2.0,
+        9.92
+      ],
+      "shade": false,
+      "light_emission": 15,
+      "faces": {
+        "north": {
+          "uv": [
+            2.9091,
+            9.6,
+            4.3636,
+            11.2
+          ],
+          "texture": "#0",
+          "tintindex": 0
+        }
+      }
+    },
+    {
+      "from": [
+        13.92,
+        -6.0,
+        9.92
+      ],
+      "to": [
+        18.0,
+        -1.92,
+        9.92
+      ],
+      "shade": false,
+      "light_emission": 15,
+      "faces": {
+        "north": {
+          "uv": [
+            4.3636,
+            9.6,
+            5.8182,
+            11.2
+          ],
+          "texture": "#0",
+          "tintindex": 0
+        }
+      }
+    },
+    {
+      "from": [
+        10.0,
+        -6.0,
+        13.92
+      ],
+      "to": [
+        14.0,
+        -2.0,
+        13.92
+      ],
+      "shade": false,
+      "light_emission": 15,
+      "faces": {
+        "north": {
+          "uv": [
+            5.8182,
+            9.6,
+            7.2727,
+            11.2
+          ],
+          "texture": "#0",
+          "tintindex": 0
+        }
+      }
+    },
+    {
+      "from": [
+        6.0,
+        -6.0,
+        13.92
+      ],
+      "to": [
+        10.0,
+        -2.0,
+        13.92
+      ],
+      "shade": false,
+      "light_emission": 15,
+      "faces": {
+        "north": {
+          "uv": [
+            7.2727,
+            9.6,
+            8.7273,
+            11.2
+          ],
+          "texture": "#0",
+          "tintindex": 0
+        }
+      }
+    },
+    {
+      "from": [
+        2.0,
+        -6.0,
+        13.92
+      ],
+      "to": [
+        6.0,
+        -2.0,
+        13.92
+      ],
+      "shade": false,
+      "light_emission": 15,
+      "faces": {
+        "north": {
+          "uv": [
+            8.7273,
+            9.6,
+            10.1818,
+            11.2
+          ],
+          "texture": "#0",
+          "tintindex": 0
+        }
+      }
+    },
+    {
+      "from": [
+        -2.0,
+        -6.0,
+        9.92
+      ],
+      "to": [
+        2.08,
+        -1.92,
+        9.92
+      ],
+      "shade": false,
+      "light_emission": 15,
+      "faces": {
+        "north": {
+          "uv": [
+            10.1818,
+            9.6,
+            11.6364,
+            11.2
+          ],
+          "texture": "#0",
+          "tintindex": 0
+        }
+      }
+    },
+    {
+      "from": [
+        -6.0,
+        -6.0,
+        9.92
+      ],
+      "to": [
+        -2.0,
+        -2.0,
+        9.92
+      ],
+      "shade": false,
+      "light_emission": 15,
+      "faces": {
+        "north": {
+          "uv": [
+            11.6364,
+            9.6,
+            13.0909,
+            11.2
+          ],
+          "texture": "#0",
+          "tintindex": 0
+        }
+      }
+    },
+    {
+      "from": [
+        -10.0,
+        -6.0,
+        9.92
+      ],
+      "to": [
+        -6.0,
+        -2.0,
+        9.92
+      ],
+      "shade": false,
+      "light_emission": 15,
+      "faces": {
+        "north": {
+          "uv": [
+            13.0909,
+            9.6,
+            14.5455,
+            11.2
+          ],
+          "texture": "#0",
+          "tintindex": 0
+        }
+      }
+    },
+    {
+      "from": [
+        -14.0,
+        -6.0,
+        5.92
+      ],
+      "to": [
+        -9.92,
+        -2.0,
+        5.92
+      ],
+      "shade": false,
+      "light_emission": 15,
+      "faces": {
+        "north": {
+          "uv": [
+            14.5455,
+            9.6,
+            16.0,
+            11.2
+          ],
+          "texture": "#0",
+          "tintindex": 0
+        }
+      }
+    },
+    {
+      "from": [
+        10.0,
+        17.92,
+        5.92
+      ],
+      "to": [
+        14.0,
+        17.92,
+        9.92
+      ],
+      "shade": false,
+      "light_emission": 15,
+      "faces": {
+        "down": {
+          "uv": [
+            13.0909,
+            11.2,
+            11.6364,
+            12.8
+          ],
+          "texture": "#0",
+          "tintindex": 0
+        }
+      }
+    },
+    {
+      "from": [
+        6.0,
+        17.92,
+        5.92
+      ],
+      "to": [
+        10.0,
+        17.92,
+        9.92
+      ],
+      "shade": false,
+      "light_emission": 15,
+      "faces": {
+        "down": {
+          "uv": [
+            1.4545,
+            12.8,
+            0.0,
+            14.4
+          ],
+          "texture": "#0",
+          "tintindex": 0
+        }
+      }
+    },
+    {
+      "from": [
+        2.0,
+        17.92,
+        5.92
+      ],
+      "to": [
+        6.0,
+        17.92,
+        9.92
+      ],
+      "shade": false,
+      "light_emission": 15,
+      "faces": {
+        "down": {
+          "uv": [
+            4.3636,
+            12.8,
+            2.9091,
+            14.4
+          ],
+          "texture": "#0",
+          "tintindex": 0
+        }
+      }
+    },
+    {
+      "from": [
+        21.92,
+        10.0,
+        5.92
+      ],
+      "to": [
+        21.92,
+        14.0,
+        9.92
+      ],
+      "shade": false,
+      "light_emission": 15,
+      "faces": {
+        "west": {
+          "uv": [
+            7.2727,
+            11.2,
+            5.8182,
+            12.8
+          ],
+          "texture": "#0",
+          "tintindex": 0
+        }
+      }
+    },
+    {
+      "from": [
+        13.92,
+        10.0,
+        9.92
+      ],
+      "to": [
+        13.92,
+        14.0,
+        13.92
+      ],
+      "shade": false,
+      "light_emission": 15,
+      "faces": {
+        "west": {
+          "uv": [
+            14.5455,
+            11.2,
+            13.0909,
+            12.8
+          ],
+          "texture": "#0",
+          "tintindex": 0
+        }
+      }
+    },
+    {
+      "from": [
+        10.0,
+        13.92,
+        9.92
+      ],
+      "to": [
+        14.0,
+        13.92,
+        13.92
+      ],
+      "shade": false,
+      "light_emission": 15,
+      "faces": {
+        "down": {
+          "uv": [
+            14.5455,
+            11.2,
+            13.0909,
+            12.8
+          ],
+          "texture": "#0",
+          "tintindex": 0
+        }
+      }
+    },
+    {
+      "from": [
+        6.0,
+        13.92,
+        9.92
+      ],
+      "to": [
+        10.0,
+        13.92,
+        13.92
+      ],
+      "shade": false,
+      "light_emission": 15,
+      "faces": {
+        "down": {
+          "uv": [
+            2.9091,
+            12.8,
+            1.4545,
+            14.4
+          ],
+          "texture": "#0",
+          "tintindex": 0
+        }
+      }
+    },
+    {
+      "from": [
+        2.08,
+        10.0,
+        9.92
+      ],
+      "to": [
+        2.08,
+        14.0,
+        13.92
+      ],
+      "shade": false,
+      "light_emission": 15,
+      "faces": {
+        "east": {
+          "uv": [
+            5.8182,
+            12.8,
+            4.3636,
+            14.4
+          ],
+          "texture": "#0",
+          "tintindex": 0
+        }
+      }
+    },
+    {
+      "from": [
+        2.0,
+        13.92,
+        9.92
+      ],
+      "to": [
+        6.0,
+        13.92,
+        13.92
+      ],
+      "shade": false,
+      "light_emission": 15,
+      "faces": {
+        "down": {
+          "uv": [
+            5.8182,
+            12.8,
+            4.3636,
+            14.4
+          ],
+          "texture": "#0",
+          "tintindex": 0
+        }
+      }
+    },
+    {
+      "from": [
+        -5.92,
+        10.0,
+        5.92
+      ],
+      "to": [
+        -5.92,
+        14.0,
+        9.92
+      ],
+      "shade": false,
+      "light_emission": 15,
+      "faces": {
+        "east": {
+          "uv": [
+            13.0909,
+            12.8,
+            11.6364,
+            14.4
+          ],
+          "texture": "#0",
+          "tintindex": 0
+        }
+      }
+    },
+    {
+      "from": [
+        25.92,
+        6.0,
+        5.92
+      ],
+      "to": [
+        25.92,
+        10.0,
+        9.92
+      ],
+      "shade": false,
+      "light_emission": 15,
+      "faces": {
+        "west": {
+          "uv": [
+            1.4545,
+            11.2,
+            0.0,
+            12.8
+          ],
+          "texture": "#0",
+          "tintindex": 0
+        }
+      }
+    },
+    {
+      "from": [
+        22.0,
+        9.92,
+        5.92
+      ],
+      "to": [
+        26.0,
+        9.92,
+        9.92
+      ],
+      "shade": false,
+      "light_emission": 15,
+      "faces": {
+        "down": {
+          "uv": [
+            1.4545,
+            11.2,
+            0.0,
+            12.8
+          ],
+          "texture": "#0",
+          "tintindex": 0
+        }
+      }
+    },
+    {
+      "from": [
+        17.92,
+        6.0,
+        9.92
+      ],
+      "to": [
+        17.92,
+        10.0,
+        13.92
+      ],
+      "shade": false,
+      "light_emission": 15,
+      "faces": {
+        "west": {
+          "uv": [
+            8.7273,
+            11.2,
+            7.2727,
+            12.8
+          ],
+          "texture": "#0",
+          "tintindex": 0
+        }
+      }
+    },
+    {
+      "from": [
+        14.0,
+        9.92,
+        9.92
+      ],
+      "to": [
+        18.0,
+        9.92,
+        13.92
+      ],
+      "shade": false,
+      "light_emission": 15,
+      "faces": {
+        "down": {
+          "uv": [
+            8.7273,
+            11.2,
+            7.2727,
+            12.8
+          ],
+          "texture": "#0",
+          "tintindex": 0
+        }
+      }
+    },
+    {
+      "from": [
+        -1.92,
+        6.0,
+        9.92
+      ],
+      "to": [
+        -1.92,
+        10.0,
+        13.92
+      ],
+      "shade": false,
+      "light_emission": 15,
+      "faces": {
+        "east": {
+          "uv": [
+            8.7273,
+            12.8,
+            7.2727,
+            14.4
+          ],
+          "texture": "#0",
+          "tintindex": 0
+        }
+      }
+    },
+    {
+      "from": [
+        -2.0,
+        9.92,
+        9.92
+      ],
+      "to": [
+        2.0,
+        9.92,
+        13.92
+      ],
+      "shade": false,
+      "light_emission": 15,
+      "faces": {
+        "down": {
+          "uv": [
+            8.7273,
+            12.8,
+            7.2727,
+            14.4
+          ],
+          "texture": "#0",
+          "tintindex": 0
+        }
+      }
+    },
+    {
+      "from": [
+        -9.92,
+        6.0,
+        5.92
+      ],
+      "to": [
+        -9.92,
+        10.0,
+        9.92
+      ],
+      "shade": false,
+      "light_emission": 15,
+      "faces": {
+        "east": {
+          "uv": [
+            14.5455,
+            12.8,
+            13.0909,
+            14.4
+          ],
+          "texture": "#0",
+          "tintindex": 0
+        }
+      }
+    },
+    {
+      "from": [
+        -10.0,
+        9.92,
+        5.92
+      ],
+      "to": [
+        -6.0,
+        9.92,
+        9.92
+      ],
+      "shade": false,
+      "light_emission": 15,
+      "faces": {
+        "down": {
+          "uv": [
+            14.5455,
+            12.8,
+            13.0909,
+            14.4
+          ],
+          "texture": "#0",
+          "tintindex": 0
+        }
+      }
+    },
+    {
+      "from": [
+        25.92,
+        2.0,
+        5.92
+      ],
+      "to": [
+        25.92,
+        6.0,
+        9.92
+      ],
+      "shade": false,
+      "light_emission": 15,
+      "faces": {
+        "west": {
+          "uv": [
+            2.9091,
+            11.2,
+            1.4545,
+            12.8
+          ],
+          "texture": "#0",
+          "tintindex": 0
+        }
+      }
+    },
+    {
+      "from": [
+        17.92,
+        2.0,
+        9.92
+      ],
+      "to": [
+        17.92,
+        6.0,
+        13.92
+      ],
+      "shade": false,
+      "light_emission": 15,
+      "faces": {
+        "west": {
+          "uv": [
+            10.1818,
+            11.2,
+            8.7273,
+            12.8
+          ],
+          "texture": "#0",
+          "tintindex": 0
+        }
+      }
+    },
+    {
+      "from": [
+        -1.92,
+        2.0,
+        9.92
+      ],
+      "to": [
+        -1.92,
+        6.0,
+        13.92
+      ],
+      "shade": false,
+      "light_emission": 15,
+      "faces": {
+        "east": {
+          "uv": [
+            10.1818,
+            12.8,
+            8.7273,
+            14.4
+          ],
+          "texture": "#0",
+          "tintindex": 0
+        }
+      }
+    },
+    {
+      "from": [
+        -9.92,
+        2.0,
+        5.92
+      ],
+      "to": [
+        -9.92,
+        6.0,
+        9.92
+      ],
+      "shade": false,
+      "light_emission": 15,
+      "faces": {
+        "east": {
+          "uv": [
+            16.0,
+            12.8,
+            14.5455,
+            14.4
+          ],
+          "texture": "#0",
+          "tintindex": 0
+        }
+      }
+    },
+    {
+      "from": [
+        25.92,
+        -2.0,
+        5.92
+      ],
+      "to": [
+        25.92,
+        2.0,
+        9.92
+      ],
+      "shade": false,
+      "light_emission": 15,
+      "faces": {
+        "west": {
+          "uv": [
+            4.3636,
+            11.2,
+            2.9091,
+            12.8
+          ],
+          "texture": "#0",
+          "tintindex": 0
+        }
+      }
+    },
+    {
+      "from": [
+        17.92,
+        -2.0,
+        9.92
+      ],
+      "to": [
+        17.92,
+        2.0,
+        13.92
+      ],
+      "shade": false,
+      "light_emission": 15,
+      "faces": {
+        "west": {
+          "uv": [
+            11.6364,
+            11.2,
+            10.1818,
+            12.8
+          ],
+          "texture": "#0",
+          "tintindex": 0
+        }
+      }
+    },
+    {
+      "from": [
+        14.0,
+        -1.92,
+        9.92
+      ],
+      "to": [
+        18.0,
+        -1.92,
+        13.92
+      ],
+      "shade": false,
+      "light_emission": 15,
+      "faces": {
+        "up": {
+          "uv": [
+            11.6364,
+            11.2,
+            10.1818,
+            12.8
+          ],
+          "texture": "#0",
+          "tintindex": 0
+        }
+      }
+    },
+    {
+      "from": [
+        -1.92,
+        -2.0,
+        9.92
+      ],
+      "to": [
+        -1.92,
+        2.0,
+        13.92
+      ],
+      "shade": false,
+      "light_emission": 15,
+      "faces": {
+        "east": {
+          "uv": [
+            11.6364,
+            12.8,
+            10.1818,
+            14.4
+          ],
+          "texture": "#0",
+          "tintindex": 0
+        }
+      }
+    },
+    {
+      "from": [
+        -2.0,
+        -1.92,
+        9.92
+      ],
+      "to": [
+        2.0,
+        -1.92,
+        13.92
+      ],
+      "shade": false,
+      "light_emission": 15,
+      "faces": {
+        "up": {
+          "uv": [
+            11.6364,
+            12.8,
+            10.1818,
+            14.4
+          ],
+          "texture": "#0",
+          "tintindex": 0
+        }
+      }
+    },
+    {
+      "from": [
+        -9.92,
+        -2.0,
+        5.92
+      ],
+      "to": [
+        -9.92,
+        2.0,
+        9.92
+      ],
+      "shade": false,
+      "light_emission": 15,
+      "faces": {
+        "east": {
+          "uv": [
+            1.4545,
+            14.4,
+            0.0,
+            16.0
+          ],
+          "texture": "#0",
+          "tintindex": 0
+        }
+      }
+    },
+    {
+      "from": [
+        25.92,
+        -6.0,
+        5.92
+      ],
+      "to": [
+        25.92,
+        -2.0,
+        9.92
+      ],
+      "shade": false,
+      "light_emission": 15,
+      "faces": {
+        "west": {
+          "uv": [
+            5.8182,
+            11.2,
+            4.3636,
+            12.8
+          ],
+          "texture": "#0",
+          "tintindex": 0
+        }
+      }
+    },
+    {
+      "from": [
+        13.92,
+        -6.0,
+        9.92
+      ],
+      "to": [
+        13.92,
+        -2.0,
+        13.92
+      ],
+      "shade": false,
+      "light_emission": 15,
+      "faces": {
+        "west": {
+          "uv": [
+            16.0,
+            11.2,
+            14.5455,
+            12.8
+          ],
+          "texture": "#0",
+          "tintindex": 0
+        }
+      }
+    },
+    {
+      "from": [
+        2.08,
+        -6.0,
+        9.92
+      ],
+      "to": [
+        2.08,
+        -2.0,
+        13.92
+      ],
+      "shade": false,
+      "light_emission": 15,
+      "faces": {
+        "east": {
+          "uv": [
+            7.2727,
+            12.8,
+            5.8182,
+            14.4
+          ],
+          "texture": "#0",
+          "tintindex": 0
+        }
+      }
+    },
+    {
+      "from": [
+        -9.92,
+        -6.0,
+        5.92
+      ],
+      "to": [
+        -9.92,
+        -2.0,
+        9.92
+      ],
+      "shade": false,
+      "light_emission": 15,
+      "faces": {
+        "east": {
+          "uv": [
+            2.9091,
+            14.4,
+            1.4545,
+            16.0
+          ],
+          "texture": "#0",
+          "tintindex": 0
+        }
+      }
+    }
+  ]
+}

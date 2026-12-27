@@ -1,0 +1,12 @@
+{
+  "model": {
+    "type": "minecraft:model",
+    "model": "clubtopia:item/games_wall_full",
+    "tints": [
+      {
+        "type": "minecraft:constant",
+        "value": 16645885
+      }
+    ]
+  }
+}
