@@ -1,7 +1,7 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "clubtopia:titles/builder",
+    "model": "clubtopia:titles/rockstar",
     "tints": [
       {
         "type": "minecraft:dye",

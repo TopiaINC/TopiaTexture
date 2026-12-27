@@ -15,41 +15,39 @@ FONT = dict(A='.###. #...# ##### #...# #...#', B='####. #...# ####. #...# ####.'
             P='####. #...# ####. #.... #....', Q='.###. #...# #.#.# #..#. .##.#', R='####. #...# ####. #...# #...#', S='.#### #.... .###. ....# ####.', T='##### ..#.. ..#.. ..#.. ..#..',
             U='#...# #...# #...# #...# .###.', V='#...# #...# #...# .#.#. ..#..', W='#...# #...# #.#.# ##.## #...#', X='#...# .#.#. ..#.. .#.#. #...#', Y='#...# #...# .###. ..#.. ..#..',
             Z='##### ...#. ..#.. .#... #####')
-GOLD = dict(w='ffffff', y='fee761', o='feae34', d='f77622', r='9e2835', R='6b1c2c', k='000000')
-STEEL = dict(w='ffffff', s='c0cbdc', S='8b9bb4', k='000000')
-# 12 x 12, and a black outline comes around it. Fill the square with big areas in three or four strong shades, light from the upper left, one white shine.
+SKIN = dict(s='f6ca9f', S='e0986c', k='000000', w='ffffff', m='9e3a44')
+# 12 x 12, and a black outline comes around it. The owner wants people: a head and the shoulders, so every badge is somebody. Big areas in three or four strong
+# shades, light from the upper left, eyes 1 x 2 far apart. The shoulders reach both edges, which also keeps every icon equally wide.
 BADGES = [
- ('starman', dict(GOLD, b='8b9bb4'), '.....wo..... ....wyyo.... ....wyyo.... wwyyyyyyyood yyyyyyyyyood .yykyyykood. ..ykyyykod.. ..yyyyyyod.. .yyyyyyyood. .yyyooooodd. .yyo....odd. .oo......dd.'),
- ('dj', dict(STEEL, P='ff9cd0', p='f0418f', q='a82060', b='2ce8f5', B='0095e9', g='63c74d'), '..sssssssS.. .ss......SS. PPPPPPPPPPPp PpbbbBBBpwpq PpbbBBBBpwpq PppppppppppQ PsSspppsSspq sSkSSpsSkSSq SkwkSpSkwkSq sSkSSpsSkSSq pSSSpppSSSpq qqqqqqqqqqqq'.replace('Q', 'q')),
- ('froggy', dict(L='b4f07c', g='63c74d', G='3e8948', D='265c42', w='ffffff', k='000000', m='6b1c3c', t='ff6c90'), '.LLg....Lgg. LwwwL..gwwwG LwwkgLggwwkG LwwkggggwwkG LLgggggggggG LggggggggggG gkmmmmmmmmkG gkmmttttmmkG ggkkttttkkGG GggggttggGGD .GGGGttGGGD. ..DDDDDDDD..'),
- ('party', None, None),
- ('astro', dict(STEEL, b='124e89', B='223078', c='44d7ff', r='ff5c70', R='a82844'), '...wwwwss... .wwwwwwwsss. .wwwwwwwwss. wwkkkkkkkkss wkbccbbbbbkS rkcwwcbbbbkR rkcwcbbbBBkR wkbcbbbBBBkS wskkkkkkkkSS .wssssssSSS. ..rrrrrRRR.. ..ssssSSSS..'),
- ('gamer', dict(L='d0a8ff', u='9a5cf4', U='5c34b0', k='000000', g='3e8948', G='63c74d', w='ffffff', r='ff4c78', p='feae34'), '.LLLLLLLLLu. LuuuuuuuuuuU LukkkkkkkkuU LukGGGGGGkuU LukGwGGGGkuU LukGGGwGGkuU LukggggggkuU LukkkkkkkkuU LuuuuuuuurrU LukuuuuuurrU LkkkuuppuuUU .UkUUUppUUU.'),
- ('champion', GOLD, '.yyyyyyyyyo. wywwyyyyyood y.wwyyyyoo.d y.wyyyyyoo.d yywyyyyyoodd .oyyyyyyood. ...yyyyoo... ....yood.... .....od..... ...yyoood... ..rrrrrRRR.. ..RRRRRRRR..'),
- ('builder', dict(w='ffffff', y='ffc05c', o='f77622', d='b8441c', s='f6ca9f', S='d8956c', k='000000', m='8a3c34', h='6b3420'), '....wyyo.... ..yywyyooo.. .yyywyyoood. yyyywyyooood wyyyyyyyyood oooooooooddd .hssssssssh. .hskssssksS. .sskssssksS. .sssssssssS. .sssmmmmsSS. ..sssssSSS..'),
- ('bughunter', dict(L='b4a0ff', w='ffffff', u='7c5cf0', U='4830a8', k='000000', p='ff84bc', P='f0418f'), '..k......k.. ...kkkkkk... ..kwwkkwwk.. .LwLukkuuuU. LwLuukkuuuUU LLpPukkupPUU LuPPukkuPPUU LuuuukkuuuUU uupPukkupPUU .uPPukkuPPU. .UuuukkuuUU. ..UUUkkUUU..'),
- ('groovy', dict(STEEL, D='5a6988', c='e4c8ff', u='7038c8', U='48208c', p='ffb8dc', P='ff4fa4', q='c02878'), '....wsSD.... ...wssSSD... ...cuuuuU... ..cuupPuuU.. ..cuuPquuU.. ..cuuuuuuU.. ..cupPPuuU.. ..cuPPPquU.. ..cuuPqpuU.. ...cPPPqU... ..wsssSSSD.. wssssssSSSDD'),
+ ('starman', dict(w='ffffff', y='fee761', o='feae34', d='f77622', k='000000', u='7c4ce0', U='4a2898', p='f0418f'), """
+  .....wy..... ....wyyo.... wyyyyyyyyyod .yyyyyyyyod. ..ykyyyyko.. ..ykyyyyko.. .yyyyyyyyod. .yyooooooodd ..uuwwwwUU.. .uuuwppwUUU. uuuuuppUUUUU uuUuuppUUuUU"""),
+ ('dj', dict(SKIN, b='2ccdf4', c='9cf4ff', B='0c86c8', v='b4b8e0', P='ff9cd0', p='f0418f', q='a82060'), """
+  ...wwwwww... ..wbbbbbBv.. .wbccbbbbBv. .wbcbbbbBBv. PPbsbssbsBqq PpsksssskSpq PpsksssskSpq qqsssssssSqq ..SssmmsSS.. .pppwsswqqq. pPppwwwwpqqq ppqpwwwwqpqq"""),
+ ('froggy', dict(SKIN, L='b4f07c', g='63c74d', G='3e8948', D='265c42', y='e8f8b8'), """
+  .LLg....Lgg. LwkgggggwkgG LwkgggggwkgG .LggggggggG. .LgssssssgG. .LskssssksG. .gskssssksG. .ggssmmssGG. ..GGGGGGGG.. .LggyyyygGG. LgggyyyyggGG LgGgyyyygDGD"""),
+ ('party', dict(SKIN, y='fee761', o='feae34', P='ff84bc', p='f0418f', c='2ce8f5', C='0c9cc8', h='9a5cf4', H='5c34b0'), """
+  .....yo..... .....Pc..... ....PPcc.... ...PPccpp... ..hhhhhhhH.. ..hssssshH.. ..skssssks.. ..skssssks.. ..ssmwwmsS.. .cccpsspCCC. cccyccccCpCC ccCccpcCyCCC"""),
+ ('astro', dict(SKIN, v='c0cbdc', V='8b9bb4', c='9cf4ff', b='2c6cc8', r='ff5c70', R='a82844', h='6c2c18'), """
+  ...wwwwvv... ..wwwwwvvv.. .wwkkkkkkvv. .wkcchhhhkV. rwkchhhhhkVR rwksksskskVR .wkskssksk V. .wwkkkkkkVV. ..wvvvvvVV.. .wwwrrrrvVV. wwwwvbbvvVVV wwvwvbbvVvVV""".replace('k V.', 'kV.')),
+ ('gamer', dict(SKIN, L='d0a8ff', u='9a5cf4', U='5c34b0', g='9cf45c', G='3e8948', b='2ce8f5', K='4c5878', D='2c3450', h='6b3420'), """
+  ...uuuuuu... ..LLuuuuUU.. .LLuuwwuuUU. .LuuuwwuuUU. .UUUUUUUUUU. ggkssssssSGG ggbbbssbbbGG ggbwbkkbwbGG ..ssssssSS.. .KKgssSGDDD. KKKKggGGDDDD KKDKKDDDDKDD"""),
+ ('champion', dict(SKIN, h='c86c2c', H='8a4020', i='f4a04c', r='ff4c5c', R='a82844', v='b4c0dc', y='fee761', o='f7a022'), """
+  ...hhhhhh... ..hiihhhhH.. .hihhhhhhHH. .hhshhhshhH. .rrrrrrrrRR. ..skssssksRR ..skssssks.R ..ssssssSS.. ..SsmmmmSS.. .wwrsssSRvv. wwwwryyRvvvv wwvwwyyovvwv"""),
+ ('rockstar', dict(SKIN, P='ff9cd0', p='f0418f', q='a82060', K='5a6488', D='30385c', h='8a5440', y='fee761'), """
+  .....Pp..... ....PPpq.... ....PPpq.... ..hhPPpqhh.. ..ssPPpqsS.. ..ssssssSS.. .kkkkkkkkkk. ..kwkssKwk.. ..sssmmsSS.. .KKKsssSDDD. KyKKwwwwDyDD KKDKwwwwDKDD""".replace('ssKwk', 'sskwk')),
+ ('bughunter', dict(SKIN, t='f0d49c', T='b88c54', g='3e8948', G='265c42', h='8a4a2c', H='5c2c1c', u='b070ff', U='6c34c8'), """
+  ...ttttTT... ..ttttttTT.. ..gggggggG.. tttttttttTTT ..TTTTTTTT.. ..hssssssH.. ..skssssks.. ..skssssks.. ..hhhmmhhH.. .ttgssSgTTT. ttttkuUkTTTT ttTtkuUkTtTT"""),
+ ('groovy', dict(SKIN, h='8a4a30', H='54281c', i='b46c44', n='c88454', N='9c5c38', P='ff84bc', p='f0418f', o='f77622', O='fee761', v='2ce8f5', V='0c8cc0', y='fee761'), """
+  ..hhhhhhhh.. .hiihhhhhHH. hhihhhhhhhHH hhhhhhhhhHHH hhPPPPppppHH hhnnnnnnnNHH hhoOonnoOoHH .hoOonnoOoH. ..nnnwwnNN.. .vvvnnnNVVV. vvyvvnnVVyVV vyvyvvVVyVyV"""),
 ]
-def disco():
-    """The mirror ball of PARTY: 2 x 2 mirrors, some of them with the light of a lamp in them."""
-    im = Image.new('RGBA', (12, 12)); p = im.load(); grey = ['3a4466', '5a6988', '8b9bb4', 'c0cbdc', 'ffffff']; lamp = {(1, 3): 'f0418f', (3, 1): '2ce8f5', (2, 2): 'ff9cd0', (4, 3): '9a5cf4', (3, 4): 'f0418f', (0, 2): '2ce8f5', (2, 4): '0095e9', (4, 1): 'ff84bc'}
-    for y in range(12):
-        for x in range(12):
-            if (x - 5.5) ** 2 + (y - 5.5) ** 2 > 36: continue
-            t = (x // 2, y // 2); v = 4.4 - (t[0] + t[1]) * .48 + (.5 if sum(t) % 2 else -.3)
-            p[x, y] = rgb(lamp.get(t, grey[max(0, min(4, round(v)))]))
-    for x, y in ((3, 2), (2, 3), (3, 3), (2, 2)): p[x, y] = rgb('ffffff')
-    return im
 TITLES = 'assets/minecraft/textures/clubtopia/titles/'
 def rgb(h): return tuple(int(h[i:i + 2], 16) for i in (0, 2, 4)) + (255,)
 def icon(pal, rows):
     im = Image.new('RGBA', (14, 14))
-    if rows is None: im.paste(disco(), (1, 1))
-    else:
-        rows = rows.split(); assert len(rows) == 12 and all(len(r) == 12 for r in rows), [(r, len(r)) for r in rows if len(r) != 12]
-        for y, r in enumerate(rows):
-            for x, v in enumerate(r):
-                if v != '.': im.putpixel((x + 1, y + 1), rgb(pal[v]))
+    rows = rows.split(); assert len(rows) == 12 and all(len(r) == 12 for r in rows), [r for r in rows if len(r) != 12]
+    for y, r in enumerate(rows):
+        for x, v in enumerate(r):
+            if v != '.': im.putpixel((x + 1, y + 1), rgb(pal[v]))
     p = im.load()
     o = im.copy(); q = o.load()                                       # the black outline every picture of ours has
     for y in range(14):
