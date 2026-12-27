@@ -691,6 +691,13 @@
     },
     {
       "type": "bitmap",
+      "file": "minecraft:clubtopia/titles/lasertag_bar.png",
+      "ascent": 7,
+      "height": 7,
+      "chars": ["\uEC64\uEC65\uEC66"]
+    },
+    {
+      "type": "bitmap",
       "file": "minecraft:clubtopia/titles/title_cells.png",
       "ascent": 7,
       "height": 7,

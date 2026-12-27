@@ -72,6 +72,15 @@ TEAMS = [
  ('amethyst', dict(w='ffffff', a='ffd4fc', b='e09cff', c='b064f8', d='7c38d0', e='50209c', f='2c1460'), """
   .....aa..... ....aabb.... ...aabbcc... ..waabbccd.. .waaabbcccd. waaaabbccccd wbaaabbcccde bbbaabbccdde .bbbabbcdde. ..bbbbbdde.. ...cccdde... ....ccde...."""),
 ]
+# The team bar of Laser Tag (\uEC64-\uEC66, LaserTagTeamBar): a head and a skull that take the team's colour, and the gem of a team that is gone.
+BAR = [
+ ('head', dict(w='ffffff', g='b0b0b0', k='181818', h='6c6c6c'), """
+  ..wwwwwwww.. .wwwwwwwwwg. wwwwwwwwwwgg wwwwwwwwwwgg wkkkkkkkkkkg wkhhkkkkkkkg wkhkkkkkkkkg wkkkkkkkkkkg wwwwwwwwwwgg .wwwggggwwg. .wwwwwwwwgg. ..gggggggg.."""),
+ ('skull', dict(w='ffffff', g='b0b0b0', k='181818'), """
+  ..wwwwwwww.. .wwwwwwwwwg. wwwwwwwwwwgg wwkkkwwkkkgg wwkkkwwkkkgg wwkkkwwkkkgg wwwwwkkwwwgg .wwwwwwwwgg. ..wwwwwwgg.. ..wkwkwkwg.. ..wkwkwkwg.. ...wwwwgg..."""),
+ ('gone', dict(w='c8c8d0', a='a8a8b4', b='8c8c98', c='70707c', d='585864', e='40404a', f='303038', k='101014'), """
+  ............ ..bbbaakcc.. .awbaakaccd. awbaaakaacdd bbbbbbbkcccd cccwbbckcdee .ccwbbkccde. ..cbbkccde.. ...cbbkce... ....bbce.... .....ce..... ............"""),
+]
 TITLES = 'assets/minecraft/textures/clubtopia/titles/'
 def disco():
     """A mirror ball: 2 x 2 mirrors, some of them with the light of a lamp in them."""
@@ -107,6 +116,10 @@ def main():
     assert len(BADGES) <= 28, 'the last four places are the Laser Tag teams'
     for n, (name, pal, rows) in enumerate(TEAMS):
         im = icon(pal, rows); assert im.getbbox()[2] == 14, name; tab.paste(im, ((12 + n) * 14, 14))
+    bar = Image.new('RGBA', (14 * len(BAR), 14))
+    for n, (name, pal, rows) in enumerate(BAR):
+        im = icon(pal, rows); assert im.getbbox()[2] == 14, name; bar.paste(im, (n * 14, 0))
+    bar.save(TITLES + 'lasertag_bar.png', optimize=True)
     tab.save(TITLES + 'badges.png', optimize=True); item.save('assets/clubtopia/textures/item/badges.png', optimize=True)
     letters, cells = Image.new('RGBA', (26 * 5, 7)), Image.new('RGBA', (29 * 6, 7))
     for n, ch in enumerate(sorted(FONT)):
