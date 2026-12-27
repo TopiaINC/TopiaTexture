@@ -1,50 +1,55 @@
 #!/usr/bin/env python3
-"""The hotbar: nine flat square slots, the selected slot, and the slot for the other hand. Simple on purpose: only the selected slot has a colour.
+"""The hotbar: nine flat slots, the rounded selected slot, and the slot for the other hand. Only the selected slot has a colour.
 
-    python3 .github/tools/hotbar.py [--frame]
+    python3 .github/tools/hotbar.py
 
-One pixel per unit, like the game's own. The item of slot n is at x 3 + 20n, y 3 (16 x 16); the selected slot starts one unit left of and above the bar.
-The selected slot is a full pink tile; --frame makes it a frame whose colours run around."""
-import json, math, os, sys
+One pixel per unit. The spacing was measured in a picture from the owner: a slot every 20 units with ONE dark line between two slots, 17 units of
+field inside, a thicker lower edge, the top row left empty. The item of slot n is at x 3 + 20n, y 3 (16 x 16). The selected slot starts one unit left
+of and above the bar. Also writes the empty pictures that hide the hearts and the experience bar (Laser Tag has its own health bar)."""
+import os
 from PIL import Image
 OUT = 'assets/minecraft/textures/gui/sprites/hud/'
 rgb = lambda s, a=255: tuple(bytes.fromhex(s)) + (a,)
-mix = lambda a, b, t: tuple(round(x + (y - x) * t) for x, y in zip(a, b))
-INK, RIM, UPPER, LOWER = rgb('120a22'), rgb('54468a'), rgb('2c2350'), rgb('3a2f66')
-def slot(p, x0, y0):
-    """20 x 20: a thin light rim and two flat halves."""
-    for y in range(20):
-        for x in range(20):
-            edge = x in (0, 19) or y in (0, 19)
-            p[x0 + x, y0 + y] = RIM if edge else UPPER if y < 10 else LOWER
-def hotbar():
-    im = Image.new('RGBA', (182, 22), INK); p = im.load()
-    for n in range(9): slot(p, 1 + 20 * n, 1)
-    for n in range(1, 9):                                   # one dark line between two slots
-        for y in range(1, 21): p[20 * n, y] = p[20 * n + 1, y] = INK
+INK, RIM, UPPER, LOWER, SHADE, ACCENT = map(rgb, ('150c28', '5f4f9c', '43377a', '352a64', '251c48', 'a68cf0'))
+ROUND = (4, 2, 1, 1)                                  # how far each row is cut in at a rounded corner
+def cut(x, y, w, h, steps):
+    """Outside of a w x h box whose corners are cut in by steps."""
+    a, b = min(x, w - 1 - x), min(y, h - 1 - y)
+    return a < 0 or b < 0 or (b < len(steps) and a < steps[b])
+def bar(slots):
+    """Rows 1 to 21 of the bar; row 0 stays empty."""
+    w = 20 * slots + 1; im = Image.new('RGBA', (w + 1, 22)); p = im.load()
+    for y in range(21):
+        for x in range(w):
+            if cut(x, y, w, 21, (2, 1)): continue
+            u = x % 20
+            if y in (0, 20) or u == 0 or cut(x, y, w, 21, (3, 2, 1)): c = INK
+            elif y == 19: c = SHADE
+            elif u in (1, 19) or y in (1, 18): c = RIM
+            else: c = UPPER if y < 10 else LOWER
+            p[x, y + 1] = c
+    for x, y in [(3, 1), (4, 1), (5, 1), (6, 1), (2, 2), (1, 3), (1, 4), (1, 5), (1, 6), (3, 18), (4, 18), (5, 18), (6, 18), (2, 17), (1, 16), (1, 15), (1, 14), (1, 13)]:
+        p[x, y + 1] = p[w - 1 - x, y + 1] = ACCENT     # the corners at both ends
     return im
 def offhand(left):
-    s = Image.new('RGBA', (22, 22), INK); slot(s.load(), 1, 1)
-    im = Image.new('RGBA', (29, 24)); im.paste(s, (0 if left else 7, 1)); return im
-RING = [rgb(c) for c in ('ff9cec', 'ff5cd8', 'b45cff', '5ca8ff', '7cf0ff', '5ca8ff', 'b45cff', 'ff5cd8')]
-FRAMES = 16
-def selection(f, filled):
+    im = Image.new('RGBA', (29, 24)); im.paste(bar(1), (0 if left else 7, 1)); return im
+def selection():
     im = Image.new('RGBA', (24, 23)); p = im.load()
+    out, light, up, low, side, lip = map(rgb, ('4a0a40', 'ffb8f0', 'f45ccc', 'e244b8', 'ff86dc', 'a82488'))
     for y in range(23):
-        for x in range(24):
-            d = min(x, 23 - x, y, 22 - y)
-            if filled:
-                p[x, y] = INK if d == 0 else rgb('ffa4ec') if y == 1 else rgb('b0288c') if y == 21 else rgb('f04cc4') if y < 12 else rgb('dc38b0')
-            elif d < 4:
-                t = ((math.atan2(y - 11, x - 11.5) / math.tau + f / FRAMES) % 1) * 8; c = mix(RING[int(t) % 8], RING[(int(t) + 1) % 8], round(t % 1 * 2) / 2)
-                p[x, y] = INK if d in (0, 3) else c
+        for x in range(22):
+            if cut(x, y, 22, 23, ROUND): continue
+            if cut(x - 1, y - 1, 20, 21, ROUND): c = out
+            elif y >= 20: c = lip
+            elif cut(x - 2, y - 2, 18, 18, (3, 1, 1)): c = light if y < 3 else side
+            else: c = up if y < 11 else low
+            p[x + 1, y] = c
     return im
+def hide():
+    names = [k + h + s + b for k in ('', 'poisoned_', 'withered_', 'absorbing_', 'frozen_') for h in ('', 'hardcore_') for s in ('full', 'half') for b in ('', '_blinking')]
+    names += ['container' + h + b for h in ('', '_hardcore') for b in ('', '_blinking')]
+    for n in names: Image.new('RGBA', (9, 9)).save(OUT + f'heart/{n}.png', optimize=True)
+    for n in ('experience_bar_background', 'experience_bar_progress'): Image.new('RGBA', (182, 5)).save(OUT + n + '.png', optimize=True)
 if __name__ == '__main__':
-    filled = '--frame' not in sys.argv; n = 1 if filled else FRAMES
-    hotbar().save(OUT + 'hotbar.png', optimize=True)
+    bar(9).save(OUT + 'hotbar.png', optimize=True); selection().save(OUT + 'hotbar_selection.png', optimize=True); hide()
     for left, name in ((True, 'left'), (False, 'right')): offhand(left).save(OUT + f'hotbar_offhand_{name}.png', optimize=True)
-    o = Image.new('RGBA', (24, 23 * n))
-    for f in range(n): o.paste(selection(f, filled), (0, 23 * f))
-    o.save(OUT + 'hotbar_selection.png', optimize=True); meta = OUT + 'hotbar_selection.png.mcmeta'
-    if filled: os.path.exists(meta) and os.remove(meta)
-    else: json.dump({'animation': {'width': 24, 'height': 23, 'frametime': 3}}, open(meta, 'w'), indent=2)

@@ -96,23 +96,16 @@ def bars(name, w, h, *a, **k):
     for n in range(STEPS + 1): o.paste(bar(w, h, *a, n, **k), (0, h * n))
     o.save(OUT + name, optimize=True)
 def own():
-    """The player's own health: flat like the hotbar under it. The plate has to be solid, it covers the hearts and the experience bar."""
-    o = Image.new('RGBA', (182, 16 * (STEPS + 1)))
-    ink, rim, body, empty = map(rgb, ('120a22', '54468a', '2c2350', '1c1236'))
+    """The player's own health: a thin line in twelve parts over the hotbar, with the spacing of the owner's picture."""
+    o = Image.new('RGBA', (182, 4 * (STEPS + 1)))
+    ink, empty = rgb('3a0818'), rgb('5c2034')
     for n in range(STEPS + 1):
-        im = Image.new('RGBA', (182, 16), ink); p = im.load(); low = n <= STEPS // 4
-        a, b = map(rgb, ('ff6474', 'e03c54') if not low else ('ff4040', 'b81c30'))
-        for y in range(1, 15):
-            for x in range(1, 181): p[x, y] = rim if x in (1, 180) or y in (1, 14) else body
-        for y in range(4, 12):
-            for x in range(16, 178):
-                if x in (16, 177) or y in (4, 11): p[x, y] = ink; continue
-                k = x - 17; c = empty if k >= 160 * n // STEPS else a if y < 8 else b
-                p[x, y] = mix(c, ink, .6) if k % 16 == 15 and k < 159 else c
-        for y, r in enumerate('.aa.aa. aaaaaaa aaaaaaa bbbbbbb .bbbbb. ..bbb.. ...b...'.split()):
-            for x, v in enumerate(r):
-                if v != '.': p[5 + x, 5 + y] = dict(a=a, b=b)[v] if n else empty
-        o.paste(im, (0, 16 * n))
+        a, b = map(rgb, ('ff6c7c', 'ee4058') if n > STEPS // 4 else ('ff4848', 'c81c30'))
+        for y in range(4):
+            for x in range(181):
+                if x in (0, 180) and y in (0, 3): continue
+                line = y in (0, 3) or x % 15 == 0
+                o.putpixel((x, 4 * n + y), ink if line else (a if y == 1 else b) if (x - 1) * STEPS < 179 * n else empty)
     o.save(OUT + 'health_hud.png', optimize=True)
 if __name__ == '__main__':
     bars('health_head.png', 88, 14, 4, 84, 4, 10, px=2)              # over a player's head, 44 x 7 units
