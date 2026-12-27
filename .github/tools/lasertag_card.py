@@ -72,7 +72,7 @@ STEPS = 40
 def bar(w, h, x0, x1, y0, y1, step, px, heart=False):
     """A health bar with step of STEPS filled, on a dark plate with cut corners. px is one drawn pixel."""
     im = Image.new('RGBA', (w, h)); p = im.load(); full = x0 + (x1 - x0) * step // STEPS; low = step <= STEPS // 4
-    top, main, dark = map(rgb, ('ffb08c', 'ff5a34', 'c42c24') if not low else ('ff8878', 'e02828', '8c1024'))
+    top, main, dark = map(rgb, ('ff8a94', 'f04c60', 'c02c44') if not low else ('ff7070', 'e02828', '8c1024'))
     for y in range(h):
         for x in range(w):
             u, v = x // px, y // px; W2, H2 = w // px, h // px
@@ -95,9 +95,28 @@ def bars(name, w, h, *a, **k):
     o = Image.new('RGBA', (w, h * (STEPS + 1)))
     for n in range(STEPS + 1): o.paste(bar(w, h, *a, n, **k), (0, h * n))
     o.save(OUT + name, optimize=True)
+def own():
+    """The player's own health: flat like the hotbar under it. The plate has to be solid, it covers the hearts and the experience bar."""
+    o = Image.new('RGBA', (182, 16 * (STEPS + 1)))
+    ink, rim, body, empty = map(rgb, ('120a22', '54468a', '2c2350', '1c1236'))
+    for n in range(STEPS + 1):
+        im = Image.new('RGBA', (182, 16), ink); p = im.load(); low = n <= STEPS // 4
+        a, b = map(rgb, ('ff6474', 'e03c54') if not low else ('ff4040', 'b81c30'))
+        for y in range(1, 15):
+            for x in range(1, 181): p[x, y] = rim if x in (1, 180) or y in (1, 14) else body
+        for y in range(4, 12):
+            for x in range(16, 178):
+                if x in (16, 177) or y in (4, 11): p[x, y] = ink; continue
+                k = x - 17; c = empty if k >= 160 * n // STEPS else a if y < 8 else b
+                p[x, y] = mix(c, ink, .6) if k % 16 == 15 and k < 159 else c
+        for y, r in enumerate('.aa.aa. aaaaaaa aaaaaaa bbbbbbb .bbbbb. ..bbb.. ...b...'.split()):
+            for x, v in enumerate(r):
+                if v != '.': p[5 + x, 5 + y] = dict(a=a, b=b)[v] if n else empty
+        o.paste(im, (0, 16 * n))
+    o.save(OUT + 'health_hud.png', optimize=True)
 if __name__ == '__main__':
     bars('health_head.png', 88, 14, 4, 84, 4, 10, px=2)              # over a player's head, 44 x 7 units
-    bars('health_hud.png', 182, 16, 18, 178, 4, 12, px=1, heart=True)   # over the hearts and the experience bar
+    own()
     o = Image.new('RGBA', (300, 600))
     for n in range(4): o.paste(panel(n), (0, 150 * n))
     o.save(OUT + 'cards.png', optimize=True); icons().save(OUT + 'card_icons.png', optimize=True)
