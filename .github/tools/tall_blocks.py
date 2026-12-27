@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Tall glowing blocks, three high: lava lamp, speaker and arrows; and the blue and pink lines, two high and still. Run from the pack root.
+"""Tall glowing blocks, three high: lava lamp, speaker and arrows; and the blue and pink lines, two high and still; purple lines going up, one block. Run from the pack root.
 
     python3 .github/tools/tall_blocks.py
 
@@ -75,12 +75,22 @@ def lines(f, C):
 BLUE=[('9ce8ff','3cc4f4','1c94d8'),('74c4ff','2494f0','1468c4'),('5c9cff','1c64e0','0c40a4'),('4474e4','1a40b4','0c2478')]
 PINK=[('ffd0f4','ff70d0','d83cb0'),('ff9cf0','ec48dc','b028b4'),('d88cff','a848f4','7c28c8'),('a07cf4','6c38d8','4a209c')]
 
+def upright(f, q):
+    """One block and still: two lines straight up in the middle, the same light as lines(). They run on to the block above and below."""
+    im,gl=Image.new('RGB',(W,32)),Image.new('L',(W,32)); p=im.load(); q=[hx(v) for v in q]; dark=mix(hx('0a0818'),hx('110d22'),.6)
+    for x in range(W):
+        k=x-9 if x<16 else x-19; d=mix(dark,hx('17112a'),1 if 13<=x<=18 else .2)
+        c=q[0] if k==0 else q[1] if k in(1,2) else q[2] if k==3 else mix(d,q[1],.30) if k in(-1,4) else mix(d,q[1],.12) if k in(-2,5) else d
+        for y in range(32): p[x,y]=c
+    return im,gl
+
 #        name: (drawing, frames, ticks per frame, blend, note block instrument and notes of bottom, middle, top)
 BLOCKS = {'lava_lamp': (lava, 48, 5, True, 'bit', (9, 10, 11)),
           'speaker': (speaker, 16, 2, False, 'bit', (3, 4, 5)),
           'arrows': (arrows, 16, 3, False, 'bit', (6, 7, 8)),
           'blue_lines': (lambda f: lines(f, BLUE), 1, 1, False, 'bit', (14, 15)),          # two high: bottom and top
-          'pink_lines': (lambda f: lines(f, PINK), 1, 1, False, 'bit', (16, 17))}
+          'pink_lines': (lambda f: lines(f, PINK), 1, 1, False, 'bit', (16, 17)),
+          'purple_lines_up': (lambda f: upright(f, PINK[2]), 1, 1, False, 'bit', (18,))}              # one block, stack as high as you like
 # One block that joins on every side (seamless_blocks.py): side, top, frames, ticks, note block instrument and note.
 SEAMLESS = {'music_bars': ('bars', 'lights', 32, 2, 'bit', 12), 'lava': ('lava', 'lava', 64, 4, 'bit', 13),
             'lava2': ('lava2', 'lava2', 64, 4, 'bit', 13), 'lava3': ('lava3', 'lava3', 64, 4, 'bit', 13), 'lava4': ('lava4', 'lava4', 64, 4, 'bit', 13)}
@@ -119,7 +129,7 @@ def main():
     for name, (fn, n, ticks, blend, inst, notes) in BLOCKS.items():
         pics = [fn(i / n)[0] for i in range(n)]
         h = len(notes)
-        for k, (part, note) in enumerate(zip(('bottom', 'middle', 'top') if h == 3 else ('bottom', 'top'), notes)): write(f'{name}_{part}', [p.crop((0, 32 * (h - 1 - k), 32, 32 * (h - k))) for p in pics], ticks, blend, inst, note, d)
+        for k, (part, note) in enumerate(zip({3: ('_bottom', '_middle', '_top'), 2: ('_bottom', '_top'), 1: ('',)}[h], notes)): write(name + part, [p.crop((0, 32 * (h - 1 - k), 32, 32 * (h - k))) for p in pics], ticks, blend, inst, note, d)
     for name, (fn, up, n, ticks, inst, note) in SEAMLESS.items():
         if up != fn: picture(name + '_top', [getattr(P, up)(i / n) for i in range(n)], ticks, False)
         write(name, [getattr(P, fn)(i / n) for i in range(n)], ticks, False, inst, note, d, f'clubtopia:block/{name}' + ('_top' if up != fn else ''))
