@@ -89,6 +89,18 @@ def pillar(f, edges=False):
         for y in range(32): p[x,y]=(row+row[::-1])[x]
     return im,gl
 
+PAD = ('nw', 'n', 'ne', 'w', 'c', 'e', 'sw', 's', 'se'); PAD_FRAMES = 32
+def pad(f):
+    """The teleport pad, 3 x 3 blocks from above: three squares with the profile, spacing and colours of the blue lines. Light runs out from the
+    middle and makes each line glow. Kept this simple on purpose: the owner turned down a pad with a portal, metal and arrows."""
+    n, h = 96, 48; im = Image.new('RGB', (n, n)); p = im.load(); R = f * (h + 14) - 6; line = lines(0, BLUE)[0].load(); off = line[0, 0]
+    for y in range(n):
+        for x in range(n):
+            e = max(x - h if x >= h else h - 1 - x, y - h if y >= h else h - 1 - y); i, k = divmod(e, 16); k = 15 - k; w = int(max(0, 1 - abs(e - R) / 12) * 5 + .5) / 5; c = line[0, i * 16 + k]
+            if 4 <= k <= 11: c = mix(off, c, .45 + .55 * w)
+            p[x, y] = mix(c, hx(BLUE[i][0]), .45 * w) if 6 <= k <= 9 else mix(c, hx(BLUE[i][1]), .30 * w)
+    return im
+
 #        name: (drawing, frames, ticks per frame, blend, note block instrument and notes of bottom, middle, top)
 BLOCKS = {'lava_lamp': (lava, 48, 5, True, 'bit', (9, 10, 11)),
           'speaker': (speaker, 16, 2, False, 'bit', (3, 4, 5)),
@@ -114,6 +126,16 @@ def write(q, tiles, ticks, blend, inst, note, d, top=None):
                'elements': [{'from': [0, 0, 0], 'to': [16, 16, 16], 'shade': False, 'light_emission': 15, 'faces': side}, {'from': [0, 0, 0], 'to': [16, 16, 16], **lit, 'faces': end}]}, open(f'{A}models/block/{q}.json', 'w'), indent=2)
     json.dump({'model': {'type': 'minecraft:model', 'model': f'clubtopia:block/{q}'}}, open(f'{A}items/{q}.json', 'w'), indent=2)
     d['variants'][f'instrument={inst},note={note},powered=true'] = {'model': f'clubtopia:block/{q}'}
+def teleport_pad(d):
+    pics = [pad(i / PAD_FRAMES) for i in range(PAD_FRAMES)]; black = 'minecraft:block/black_concrete'
+    for i, part in enumerate(PAD):
+        q, x, y = f'teleport_pad_{part}', i % 3 * 32, i // 3 * 32; picture(q, [o.crop((x, y, x + 32, y + 32)) for o in pics], 2, False)
+        face = lambda s, t: {'uv': [0, 0, 16, 16], 'texture': t, 'cullface': s}
+        json.dump({'parent': 'minecraft:block/block', 'ambientocclusion': False, 'textures': {'particle': f'clubtopia:block/{q}', 'top': f'clubtopia:block/{q}', 'side': black},
+                   'elements': [{'from': [0, 0, 0], 'to': [16, 16, 16], 'shade': False, 'light_emission': 15, 'faces': {'up': face('up', '#top')}},
+                                {'from': [0, 0, 0], 'to': [16, 16, 16], 'faces': {s: face(s, '#side') for s in ('north', 'south', 'east', 'west', 'down')}}]}, open(f'{A}models/block/{q}.json', 'w'), indent=2)
+        json.dump({'model': {'type': 'minecraft:model', 'model': f'clubtopia:block/{q}'}}, open(f'{A}items/{q}.json', 'w'), indent=2)
+        d['variants'][f'instrument=didgeridoo,note={14 + i},powered=true'] = {'model': f'clubtopia:block/{q}'}
 def party(P, d, n=64, ticks=3):
     """Party lights: one picture over 4 x 4 blocks, cut in 16. There is a block for every place (x, y, z counted to 4), 64 in all; the plugin
     sets the right one (pattern: 4 in blocks.yml, CustomBlock.patternIndex must count the same way). On the walls the picture runs along x - z:
@@ -141,6 +163,6 @@ def main():
         if up != fn: picture(name + '_top', [getattr(P, up)(i / n) for i in range(n)], ticks, False)
         write(name, [getattr(P, fn)(i / n) for i in range(n)], ticks, False, inst, note, d, f'clubtopia:block/{name}' + ('_top' if up != fn else ''))
     d['variants']['instrument=bit,note=13,powered=true'] = [{'model': f'clubtopia:block/{q}'} for q in ('lava', 'lava2', 'lava3', 'lava4')]   # the game picks one by place
-    party(P, d)
+    party(P, d); teleport_pad(d)
     json.dump(d, open(bs, 'w'), separators=(',', ':'))
 if __name__ == '__main__': main()
