@@ -473,11 +473,11 @@ def bare_head(im, x, y, who):
     q = LOOKS[who]; h, skin = q['hair'], SKINS[q['skin']]; L = W.Layer()
     L.rows(x, y, HEADS[who], dict(s=h[0], S=h[1], h=h[2], H=h[3], L=W.mix(h[3], W.c('ffffff'), .4), d=skin[1], f=skin[2], g=skin[1], K=INKY)); W.put(im, L.ink(INKY))
 def friends_scene(h):
-    """Two friends jump towards each other and wave. 87 wide, 84 or 66 high."""
-    im = sky(87, h, 130); low = h < 84
-    if low: ringed(im, 7, 19, 3.6, FIRE); ringed(im, 80, 17, 3.6, OCEAN); ringed(im, 43, 19, 2.6, MINTY, False)
+    """Two friends jump towards each other and wave. 87 wide, 84 or 69 high."""
+    low = h < 84; h += 3 * low; im = sky(87, h, 130)
+    if low: ringed(im, 7, 20, 3.6, FIRE); ringed(im, 80, 18, 3.6, OCEAN); ringed(im, 43, 20, 2.6, MINTY, False)
     else: ringed(im, 14, 23, 6, FIRE); ringed(im, 72, 25, 7, OCEAN); ringed(im, 43, 30, 3, MINTY, False)
-    floor = 54 if low else 71
+    floor = 56 if low else 71
     platform(im, 4, 82, floor, BERRY, 5, (18, 68), h)
     player(im, 1, floor - 1, 'phones', ((17, 27), (12, 28), (10, 31)), ((27, 27), (32, 23), (35, 16)), STRIDE)
     player(im, 38, floor - 1, 'astro', ((17, 27), (12, 29), (11, 32)), ((27, 27), (32, 23), (35, 16)), STRIDE, True)
@@ -485,7 +485,8 @@ def friends_scene(h):
 # phone.png is for servers whose plugin has no server menu yet; remove it when none is left
 for name, h in (('phone', 84), ('phone_servers', 66)):
     im, d = window('PHONE')
-    tile(im, 8, 24, 96, h + 28, ORBIT); im.paste(friends_scene(h), (9, 26))
+    if h < 84: rect(d, 8, 24, 96, h + 28, BLACK); im.paste(friends_scene(h), (9, 25))    # the scene fills the frame, no coloured edges
+    else: tile(im, 8, 24, 96, h + 28, ORBIT); im.paste(friends_scene(h), (9, 26))
     text(im, 53 - width('FRIENDS') // 2, 29, 'FRIENDS', WHITE, '#0c1a48')
     if h < 84: button(im, 8, 96, 96, 112, SKYBLUE, 'SERVERS'); ringed(im, 19, 103, 3.6, FIRE); ringed(im, 86, 103, 3.6, BERRY)
     button(im, 8, 114, 96, 129, GREY, 'SETTINGS')
