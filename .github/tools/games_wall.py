@@ -135,7 +135,7 @@ def scene(full=False):
 # --- the shape of the wall: how deep (z) every block of the round niche stands, from the left (x -3) to the right (x -13), y 14 down to 8; None = wood of the arch
 DEEP = [[int(v) if v != '.' else None for v in r.split()] for r in ('. . . . 42 42 42 . . . .', '. . . 43 43 43 43 43 . . .', '42 42 43 43 44 44 44 43 43 42 42',
         '42 43 43 44 44 44 44 44 43 43 42', '42 43 43 44 44 44 44 44 43 43 42', '42 43 43 44 44 44 44 44 43 43 42', '42 43 43 43 44 44 44 43 43 43 42')]
-# Three versions with the same place and size, so the display on the server only needs another item: the deep middle (5 x 6 blocks), only the innermost round, the whole wall
+# Three versions with the same place and size, so the display on the server only needs another item: the deep middle (5 x 6 blocks), only the flat back wall in the shape of the round (the owner's choice), the whole wall
 KEEPS = {'games_wall': {(k, r) for r in range(1, 7) for k in range(3, 8)}, 'games_wall_round': {(k, r) for r in range(7) for k in range(11) if DEEP[r][k] == 44}, 'games_wall_full': {(k, r) for r in range(7) for k in range(11) if DEEP[r][k]}}
 def sides(KEEP):
     """The faces between two blocks of different depth: (column, row of the deep block, towards which side the other one stands out)."""
@@ -148,7 +148,8 @@ def sides(KEEP):
     return out
 def layout(name):
     """What to show: the blocks, the faces of the steps, their pieces in the sheet, and the cut-out of the picture."""
-    keep = KEEPS[name]; side = sides(keep); tiles = sorted({q[:2] for q in side}); xs, ys = [k for k, _ in keep], [r for _, r in keep]
+    keep = KEEPS[name]; side = [] if name.endswith('round') else sides(keep);   # round: only the flat back wall, nothing on the steps around it
+    tiles = sorted({q[:2] for q in side}); xs, ys = [k for k, _ in keep], [r for _, r in keep]
     x0, y0, w, h = min(xs) * 32, min(ys) * 32, (max(xs) - min(xs) + 1) * 32, (max(ys) - min(ys) + 1) * 32; n = w // 32
     return keep, side, tiles, x0, y0, w, h, h + 32 * -(-len(tiles) // n), n
 def sheet(a):
