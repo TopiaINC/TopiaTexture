@@ -95,17 +95,21 @@ def bars(name, w, h, *a, **k):
     o = Image.new('RGBA', (w, h * (STEPS + 1)))
     for n in range(STEPS + 1): o.paste(bar(w, h, *a, n, **k), (0, h * n))
     o.save(OUT + name, optimize=True)
+HEART = '.oo...oo. oaao.oaao owwaoaaao owaaaaaao oaaaaaabo .oaaabbo. ..oabbo.. ...obo... ....o....'.split()
 def own():
-    """The player's own health: a thin line in twelve parts over the hotbar, with the spacing of the owner's picture."""
-    o = Image.new('RGBA', (182, 6 * (STEPS + 1)))
+    """The player's own health: a heart, without a box around it, and a line in twelve parts over the hotbar."""
+    o = Image.new('RGBA', (182, 9 * (STEPS + 1)))
     ink, empty = rgb('3a0818'), rgb('5c2034')
     for n in range(STEPS + 1):
         a, b = map(rgb, ('ff6c7c', 'ee4058') if n > STEPS // 4 else ('ff4848', 'c81c30'))
         for y in range(6):
-            for x in range(181):
-                if x in (0, 180) and y in (0, 5): continue
-                line = y in (0, 5) or x % 15 == 0
-                o.putpixel((x, 6 * n + y), ink if line else (a if y < 3 else b) if (x - 1) * STEPS < 179 * n else empty)
+            for x in range(169):
+                if x in (0, 168) and y in (0, 5): continue
+                line = y in (0, 5) or x % 14 == 0
+                o.putpixel((12 + x, 9 * n + 2 + y), ink if line else (a if y < 3 else b) if (x - 1) * STEPS < 167 * n else empty)
+        for y, r in enumerate(HEART):
+            for x, v in enumerate(r):
+                if v != '.': o.putpixel((x, 9 * n + y), dict(o=ink, a=a if n else empty, b=b if n else empty, w=rgb('ffc4cc') if n else empty)[v])
     o.save(OUT + 'health_hud.png', optimize=True)
 if __name__ == '__main__':
     bars('health_head.png', 88, 14, 4, 84, 4, 10, px=2)              # over a player's head, 44 x 7 units
