@@ -9,7 +9,7 @@ The banners cannot be part of that picture, the game cuts it at the window. They
 crafting grid ("container.crafting" in the language file, at 97, 6 in the window). A crafting table has the same title.
 Only commands that do something when typed alone get a banner.
 """
-import ast, json, math, os, sys
+import json, math, os, sys
 from PIL import Image
 sys.dont_write_bytecode = True
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
@@ -18,9 +18,9 @@ c, cs, mix = W.c, W.cs, W.mix
 INK, WHITE = c('150a2c'), c('ffffff')
 PEOPLE, CALM = I.PEOPLE, I.CALM
 SLOTS = [(8, 8 + 18 * i) for i in range(4)] + [(8 + 18 * i, 84 + 18 * j) for j in range(3) for i in range(9)] + [(8 + 18 * i, 142) for i in range(9)] + [(77, 62)]
-BLACK, WINDOW, SHADE, NAVY, CELL, DEEP, EDGE = c('000000'), c('c6c6c6'), c('7e7e7e'), c('3a4466'), c('262b44'), c('191c30'), c('4c5880')
+BLACK, WINDOW, SHADE, NAVY, CELL, DEEP, EDGE = c('000000'), c('d4d2e4'), c('8c88a8'), c('c4c4dc'), c('9c9ebe'), c('54547c'), c('f0f0fc')
+PLATES = (98, 116)                                                    # the lower two crafting slots, 98 and 116 / 36: the server puts the Discord and Twitter item there
 GUI = 'assets/minecraft/textures/gui/'; IMG = 'assets/minecraft/textures/clubtopia/images/inventory/'
-src = open(os.path.join(HERE, 'shop_art.py')).read(); i = src.index('GLYPHS = {'); GLYPHS = ast.literal_eval(src[i + 9:src.index('\n}', i) + 2])
 
 def blank(w=W.W, h=W.H): return Image.new('RGBA', (w, h))
 def put(im, fn, ink=True):
@@ -71,28 +71,32 @@ def window():
     def slot(x, y):
         for b in range(16):
             for a in range(16):
-                if a in (0, 15) and b in (0, 15): continue
-                p[x + a, y + b] = DEEP if b == 0 or (b == 1 and a in (0, 15)) else EDGE if b == 15 else CELL
+                p[x + a, y + b] = CELL
+        for a in range(-1, 17):                                       # dark above and left, bright below and right
+            p[x + a, y - 1] = p[x - 1, y + a] = DEEP
+        for a in range(0, 17): p[x + a, y + 16] = p[x + 16, y + a] = EDGE
+        p[x + 16, y - 1] = p[x - 1, y + 16] = CELL
     for x, y in SLOTS[:-1]: slot(x, y)
     # the player: a dark night, so every skin stands out
     for y in range(7, 79):
         for x in range(25, 76): p[x, y] = BLACK
-    sky(im, (26, 8, 74, 77), '0a0818 0e0a22 140e30 1c1240', 5, 26)
+    sky(im, (26, 8, 74, 77), '2c1c6c 40288c 5c38b0 8450cc', 5, 22)
     for x in range(26, 75):
-        for y in range(73, 78): p[x, y] = c('4a2a94') if y == 73 else c('2c1864')
+        for y in range(73, 78): p[x, y] = c('f0a0f4') if y == 73 else c('a850cc')
     # our world, where the crafting grid was
     for y in range(7, 79):
         for x in range(77, 170): p[x, y] = BLACK
-    sky(im, (78, 8, 168, 25), '1c1040 2a1660 3a1c80', 3, 10); logo(im, 83, 11)
-    sky(im, (78, 27, 168, 77), '1c1048 34187c 5c28ac 9040d4 d064e4', 9, 18)
+    sky(im, (78, 8, 168, 25), '34207c 482ca0 6440c4', 3, 10); logo(im, 83, 11)
+    sky(im, (78, 27, 168, 77), '34207c 5030a4 7844cc a85ce4 e084f0', 9, 18)
     q = blank()
     W.cloud(q, 92, 29, 0, W.DUSK); W.cloud(q, 128, 36, 1, W.DUSK)
-    stick(q, part(W.island), 80, 28)
     for x in range(78, 169):                                         # hills, like on the signs
         far, near = round(64 + 2.4 * math.sin(x / 9)), round(70 + 1.6 * math.sin(x / 13 + 2))
         for y in range(far, 78): q.putpixel((x, y), c('c878ff') if y == far else c('7a38c8'))
         for y in range(near, 78): q.putpixel((x, y), c('ff9cf0') if y == near else c('b440c4'))
-    who(q, 'dj', 112, 49); who(q, 'star', 139, 49)
+    who(q, 'star', 143, 49); who(q, 'dj', 107, 62, people=CALM)
+    for x in PLATES:                                                 # what the two link items stand on
+        put(q, lambda L: (L.rect(x, 53, x + 15, 53, WHITE), L.rect(x, 54, x + 15, 54, c('b4a8e0'))))
     im.paste(q.crop((78, 27, 169, 78)), (78, 27), q.crop((78, 27, 169, 78)))
     for y in range(60, 79):                                          # the slot of the other hand stands in the corner
         for x in range(76, 95): p[x, y] = BLACK if y == 60 or x == 94 or x == 76 or y == 78 else NAVY
@@ -100,17 +104,23 @@ def window():
     for x in range(77, 94): p[x, 61] = NAVY
     return im.crop((0, 0, 176, 166))
 
-BW, BH, STEP = 104, 30, 34
+BW, BH, STEP = 104, 31, 34
+# lower case, 8 rows: two for the tall letters, five for the body, one below the line
+LOWER = {'/': '...# ...# ..#. ..#. .#.. .#.. #... #...', 'a': '..... ..... .###. ....# .#### #...# .#### .....', 'c': '..... ..... .###. #...# #.... #...# .###. .....', 'd': '....# ....# .##.# #..## #...# #...# .#### .....',
+         'e': '..... ..... .###. #...# ##### #.... .#### .....', 'f': '..## .#.. #### .#.. .#.. .#.. .#.. ....', 'i': '# . # # # # # .', 'k': '#... #... #..# #.#. ##.. #.#. #..# ....', 'l': '#. #. #. #. #. #. .# ..',
+         'm': '..... ..... ##.#. #.#.# #.#.# #...# #...# .....', 'n': '..... ..... ####. #...# #...# #...# #...# .....', 'o': '..... ..... .###. #...# #...# #...# .###. .....', 'p': '..... ..... #.##. ##..# #...# ####. #.... #....',
+         'r': '..... ..... #.##. ##..# #.... #.... #.... .....', 's': '..... ..... .#### #.... .###. ....# ####. .....', 't': '.#. .#. ### .#. .#. .#. ..# ...', 'v': '..... ..... #...# #...# #...# .#.#. ..#.. .....',
+         'w': '..... ..... #...# #...# #.#.# #.#.# .#### .....', 'y': '..... ..... #...# #...# #...# .#### ....# ####.'}
 def word(im, x, y, s, ramp):
-    light, dark = cs(ramp); L = W.Layer()
-    for ch in s:
-        rows = GLYPHS[ch].split()
-        for j, r in enumerate(rows):
-            for i, v in enumerate(r):
-                if v == '#': L.px(x + i, y + j, light if j < 3 else dark)
-        x += len(rows[0]) + 1
-    W.put(im, L.ink(c('0c0a16')))
-def word_width(s): return sum(len(GLYPHS[ch].split()[0]) + 1 for ch in s) - 1
+    """Bright letters with a dark one of the same colour behind them, one pixel down and right, and a black line around both."""
+    light, dark = cs(ramp); dots = []
+    for ch in s.lower():
+        rows = LOWER[ch].split(); dots += [(x + i, y + j) for j, r in enumerate(rows) for i, v in enumerate(r) if v == '#']; x += len(rows[0]) + 1
+    L = W.Layer()
+    for a, b in dots: L.px(a + 1, b + 1, mix(dark, c('30082c'), .55))
+    for a, b in dots: L.px(a, b, light)
+    W.put(im, L.ink(BLACK))
+def word_width(s): return sum(len(LOWER[ch].split()[0]) + 1 for ch in s.lower())
 def small(im, x, y, rows, pal): put(im, lambda L: L.rows(x, y, rows, {k: c(v) for k, v in pal.items()}))
 # 11 x 11 at most, next to the word
 ICONS = {
@@ -130,7 +140,7 @@ def scene(name, im, X):
     elif name == '/MARKET':
         who(im, 'party', X + 20, 13, people=CALM)
         put(im, lambda L: ([L.rect(x, 3, x + 5, 8 + (n % 2 == 0), (c('f4e4e4'), c('ec6cb0'))[n % 2]) for n, x in enumerate(range(X + 8, X + 44, 6))], L.rect(X + 8, 3, X + 43, 4, c('ffc4e4')), L.rect(X + 9, 24, X + 43, 27, c('98483a')), L.rect(X + 8, 23, X + 43, 23, c('f6b878'))))
-    elif name == '/DISCORD': stick(im, I.link().crop((3, 0, 29, 27)), X + 17, 0)
+    elif name == '/DISCORD': stick(im, I.link().crop((3, 0, 29, 27)), X + 17, 2)
     elif name == '/LINK': who(im, 'dj', X + 24, 12, people=CALM); put(im, lambda L: (L.rect(X + 8, 8, X + 16, 25, c('3c3560')), L.rect(X + 9, 10, X + 15, 21, c('5c68f0')), L.rows(X + 10, 13, ['w.w.w', '.....', 'www..'], dict(w=WHITE)), L.rect(X + 11, 23, X + 13, 23, c('a096f4'))))
     elif name == '/COINS': I.put(im, lambda L: L.rows(X + 20, 11, I.PIG, dict(P=c('ff9ccc'), p=c('e0609c'), d=c('983468'), r=c('e0609c'), R=c('ffc4e0'), n=c('983468'), c=c('ff6cac'), t=c('e0609c'), K=INK))); [I.coin(im, X + a, b) for a, b in ((9, 19), (15, 5), (28, 3), (38, 5))]
     elif name == '/PROFILE': who(im, 'astro', X + 15, 11, people=CALM); put(im, lambda L: (L.rect(X + 2, 8, X + 10, 20, c('e8ecff')), L.rect(X + 4, 10, X + 8, 11, c('4fb53c')), L.rect(X + 4, 13, X + 8, 13, c('8b9bb4')), L.rect(X + 4, 15, X + 7, 15, c('8b9bb4')), L.rect(X + 4, 17, X + 8, 17, c('8b9bb4'))))
@@ -148,30 +158,45 @@ RIGHT = [('/PROFILE', 'c4ff9c 7ce060', '0c4c34 1c7c44 40b858 98ec88'), ('/FRIEND
          ('/SERVERS', 'a4d8ff 64b0ff', '10184c 1c3484 3468c8 7cb8f4'), ('/SIT', 'ffd0a0 ff9c5c', '301454 6c2470 c04c78 ff9c70')]
 def banner(name, text, ramp, right):
     """30 high: steel frame, dark plate, the scene at the outer end behind steps, the word and its icon. The right column is the mirror image."""
-    im = blank(); L = W.Layer(); w, h = BW, BH
-    L.rect(1, 1, w - 2, h - 2, c('5a6988')); L.rect(1, 1, w - 2, 1, c('c0cbdc')); L.rect(1, 2, 1, h - 2, c('8b9bb4')); L.rect(2, h - 2, w - 2, h - 2, c('3a4466')); W.put(im, L.ink(BLACK)); p = im.load()
+    im = blank(); w, h, f = BW, BH, 5; iw_, ih_ = w - 2 * f, h - 2 * f; p = im.load()
+    for y in range(h):                                                # the frame: black, three of steel with the light from above, black
+        for x in range(w):
+            d = min(x, y, w - 1 - x, h - 1 - y)
+            if d == 0 or d == 4: p[x, y] = BLACK
+            elif d < 4:
+                top, low = y == d, y == h - 1 - d
+                p[x, y] = c('e4ecfc') if d == 1 and top else c('5c6890') if (d == 1 and low) or (d == 3 and top) else c('b4c0dc') if d == 3 and low else c('8c9cc4')
     for q in ((0, 0), (w - 1, 0), (0, h - 1), (w - 1, h - 1)): p[q] = (0, 0, 0, 0)
-    inner = blank(w - 6, h - 6); pi = inner.load(); s = blank(); sw = 45; X = 0 if right else w - 6 - sw
-    sky(s, (0, 0, w, 27), ramp, len(name), 26); scene(name, s, X)
-    for y in range(h - 6):
-        for x in range(w - 6):
-            d = (sw - 1 - x) if right else x - X                          # how far the scene reaches in: steps of 3 px
-            pi[x, y] = s.getpixel((x, y)) if d >= (h - 7 - y) // 4 * 3 else mix(c('1c1a28'), s.getpixel((x, y)), .0)
-    b = blank(); b.paste(inner, (0, 0)); rows, pal = ICONS[name]; iw = len(rows[0]); ih = len(rows); tw = word_width(name); y = (h - 6 - 5) // 2
-    if right: small(b, w - 6 - 4 - 11 + (11 - iw) // 2, (h - 6 - ih) // 2, rows, pal); word(b, w - 6 - 19 - tw, y + 0, name, text)
-    else: small(b, 4 + (11 - iw) // 2, (h - 6 - ih) // 2, rows, pal); word(b, 19, y, name, text)
-    im.paste(b.crop((0, 0, w - 6, h - 6)), (3, 3)); d = im.load()
-    for x in range(2, w - 2): d[x, 2] = d[x, h - 3] = BLACK
-    for y in range(2, h - 2): d[2, y] = d[w - 3, y] = BLACK
+    inner = blank(iw_, ih_); pi = inner.load(); s = blank(); sw = 45; X = 0 if right else iw_ - sw
+    sky(s, (0, 0, w, 27), ramp, len(name), 26); scene(name, s, X); s = s.crop((0, 3, w, 27))
+    for y in range(ih_):
+        for x in range(iw_):
+            d = (sw - 1 - x) if right else x - X                      # how far the scene reaches in: steps of 3 px
+            k = (ih_ - 1 - y) // 4 * 3; pi[x, y] = s.getpixel((x, y)) if d >= k else BLACK if d == k - 1 else c('4c4878') if y == 0 else c('3c3864')
+    b = blank(); b.paste(inner, (0, 0)); rows, pal = ICONS[name]; iw = len(rows[0]); ih = len(rows); tw = word_width(name); y = (ih_ - 8) // 2
+    if right: small(b, iw_ - 3 - 11 + (11 - iw) // 2, (ih_ - ih) // 2, rows, pal); word(b, iw_ - 17 - tw, y, name, text)
+    else: small(b, 3 + (11 - iw) // 2, (ih_ - ih) // 2, rows, pal); word(b, 17, y, name, text)
+    im.paste(b.crop((0, 0, iw_, ih_)), (f, f))
     return im.crop((0, 0, w, h))
 def column(names, right):
     im = blank(BW, STEP * 4 + BH)
     for n, q in enumerate(names): im.paste(banner(*q, right), (0, n * STEP))
     return im
 # In default.json: \ueba4 goes back to the left column (6 px beside the window), \ueba5 on to the right one, \ueba6 and \ueba7 are the columns.
+def links():
+    """The two items that open a page, 16 x 16: our Discord robot and a small blue bird of our own."""
+    d = blank(); put(d, lambda L: L.rows(1, 1, ROBOT, {k: c(v) for k, v in dict(w='ffffff', v='b4b8e0', b='8c98ff', B='5f6bf5', s='15152c', e='9ff3ff', p='f0418f', P='ff84bc', o='ff8cc8', d='3b43b8').items()}))
+    t = blank(); put(t, lambda L: L.rows(1, 2, BIRD, {k: c(v) for k, v in dict(l='a8ecff', b='38b4ff', B='1c84dc', d='1058a8', w='ffffff', k='150a2c', o='ffb030').items()}))
+    return d.crop((0, 0, 16, 16)), t.crop((0, 0, 16, 16))
+ROBOT = ['...wwwwwwww...', '..wvvvvvvvvw..', '..wbbbbbbbbw..', '.vbbssssssbbv.', 'PPbssssssssbPP', 'PpbseesseesbpP', 'PpbseesseesbpP', 'PpbssssssssbpP', '.pbosseessobp.', '..BbssssssbB..', '..dBBBBBBBBd..', '....BbbbbB....', '...BBbbbbBB...', '...dddddddd...']
+BIRD = ['.......lll....', '......lbbbl...', '.....lbwkbbl..', '.....bbkkbbooo', 'l....bbbbbboo.', 'll...bbbbbbb..', 'blllbbbbbbbb..', '.bblllbbbbwb..', '.bbbbllbbbwwb.', '..Bbbbbbbwwwb.', '..BBbbbbbwwB..', '...BBBBBBBB...', '.....o..o.....']
 def main():
     for d in (GUI + 'container', GUI + 'sprites/recipe_book', IMG): os.makedirs(d, exist_ok=True)
     full = blank(256, 256); full.paste(window(), (0, 0)); full.save(GUI + 'container/inventory.png', optimize=True)
     column(LEFT, False).save(IMG + 'left.png', optimize=True); column(RIGHT, True).save(IMG + 'right.png', optimize=True)
+    for n, im in zip(('discord', 'twitter'), links()):
+        im.save(f'assets/clubtopia/textures/item/link_{n}.png', optimize=True)
+        json.dump(dict(parent='minecraft:item/generated', textures=dict(layer0=f'clubtopia:item/link_{n}')), open(f'assets/clubtopia/models/item/link_{n}.json', 'w'), indent=2)
+        json.dump(dict(model=dict(type='minecraft:model', model=f'clubtopia:item/link_{n}')), open(f'assets/clubtopia/items/link_{n}.json', 'w'), indent=2)
     for n in ('button', 'button_highlighted'): blank(20, 18).save(GUI + f'sprites/recipe_book/{n}.png')    # the recipe book button would lie on our picture
 if __name__ == '__main__': main()
