@@ -729,6 +729,47 @@ for friend in (0, 1):
         button(im, 8, 114, 96, 129, RED if friend else GREEN, 'REMOVE FRIEND' if friend else 'ADD FRIEND')
         im.save(TEX + f'profile_view{"_friend" if friend else ""}{"_party" if party else ""}.png')
 
+# -- party and table games (font shop_social): one empty panel, and what the plugin lays on it. Rows 0 to 3 hold a scene, game
+# cards or eight players with their real heads as items (left column 0, right column 8); rows 4 and 5 hold a plate and buttons.
+def party_scene():
+    """Three friends with a cake and presents. 158 x 69."""
+    im = sky(158, 69, 150); ringed(im, 18, 14, 6, FIRE); ringed(im, 141, 16, 5, OCEAN); ringed(im, 56, 12, 2.6, MINTY, False); ringed(im, 104, 10, 2.6, BERRY, False)
+    platform(im, 8, 149, 57, BERRY, 5, (40, 118), 69)
+    on(im, 'gift', 14, 46); on(im, 'cake', 128, 46)
+    player(im, 18, 56, 'phones', ((17, 27), (12, 28), (10, 31)), ((27, 27), (32, 23), (35, 16)), STRIDE)
+    player(im, 57, 56, 'keeper', ((17, 27), (12, 23), (9, 16)), ((27, 27), (32, 23), (35, 16)), STAND)
+    player(im, 92, 56, 'astro', ((17, 27), (12, 29), (11, 32)), ((27, 27), (32, 23), (35, 16)), STRIDE, True)
+    return im.crop((0, 0, 158, 69))
+def game_card(colours, start, off, goods):
+    """As wide as the panel: a plate for the name on the left, the game on the right."""
+    im, d = new(160, 35); tile(im, 0, 0, 159, 34, colours); s = sky(156, 30, start); goods(s)
+    if off:
+        grey = s.convert('L').point(lambda v: 24 + v * 5 // 12); s = Image.merge('RGBA', (grey, grey, grey.point(lambda v: min(255, v + 14)), s.getchannel('A')))
+    im.paste(s, (2, 2)); d = ImageDraw.Draw(im); rect(d, 5, 5, 89, 28, BLACK); rect(d, 6, 6, 88, 27, PLATE); rect(d, 6, 27, 88, 27, NAVY_D); return im
+def tictactoe_goods(im):
+    mark(im, 96, 9, 'x'); mark(im, 113, 9, 'o'); mark(im, 130, 9, 'x')
+def connect_goods(im):
+    """A blue wall with round holes, four in a row."""
+    L = W.Layer(); L.rect(98, 3, 145, 27, W.c('2c6cd8')); L.rect(98, 3, 145, 3, W.c('8cc8ff')); L.rect(98, 26, 145, 27, W.c('184090')); W.put(im, L.ink(INKY)); d = ImageDraw.Draw(im)
+    for r, row in enumerate(('......', '..yr..', '.yrrry'[:6])):
+        for c, k in enumerate(row):
+            x, y = 100 + 8 * c, 5 + 7 * r; col = {'.': '#122a66', 'r': '#ff5a5e', 'y': '#ffc83c'}[k]; rect(d, x + 1, y, x + 3, y + 4, col); rect(d, x, y + 1, x + 4, y + 3, col)
+im, d = window(''); im.save(TEX + 'social.png')
+im = Image.new('RGBA', (160, 71), BLACK); im.paste(party_scene(), (1, 1)); im.save(TEX + 'social_party.png')
+game_card(SKYBLUE, 130, False, tictactoe_goods).save(TEX + 'social_tictactoe.png'); game_card(GREY, 40, True, connect_goods).save(TEX + 'social_connect.png')
+SOCIAL_COLOURS = {'blue': SKYBLUE, 'amber': AMBER, 'red': RED, 'grey': GREY, 'green': GREEN}
+def player_card(w, colours, right):
+    """A coloured end for the head and a dark plate for the name."""
+    im, d = new(w, 17); tile(im, 0, 0, w - 1, 16, colours); x0, x1 = (2, w - 20) if right else (17, w - 3)
+    rect(d, x0, 2, x1, 13, BLACK); rect(d, x0 + 1, 3, x1 - 1, 12, PLATE); return im
+for n in ('blue', 'amber', 'red', 'grey'):
+    for side, w in (('left', 80), ('right', 79)): player_card(w, SOCIAL_COLOURS[n], side == 'right').save(TEX + f'social_{side}_{n}.png')
+SOCIAL_WIDTHS = {'half': 89, 'rest': 70, 'full': 160}
+for size, w in SOCIAL_WIDTHS.items():
+    for n, colours in SOCIAL_COLOURS.items():
+        for r, h in enumerate((17, 16)): im, d = new(w, h); tile(im, 0, 0, w - 1, h - 1, colours, 3); im.save(TEX + f'social_{size}_{n}_{r}.png')
+im, d = new(160, 17); rect(d, 0, 0, 159, 16, BLACK); rect(d, 1, 1, 158, 15, PLATE); rect(d, 1, 15, 158, 15, NAVY_D); im.save(TEX + 'social_plate.png')
+
 # -- text sheet: white, tinted by the component's colour, with a see-through shadow that suits any tile
 chars = list(GLYPHS); COLS = 8
 while len(chars) % COLS: chars.append('\0')
@@ -764,6 +805,9 @@ write('shop_servers', [bitmap('servers', 0, 133, '\uE100'), bitmap('servers_staf
     + [bitmap('server_tab', y, 35, chr(0xE102 + r)) for r, y in enumerate(SERVER_TOPS)]
     + [bitmap('server_' + n, y, 35, chr(0xE110 + 16 * r + i)) for r, y in enumerate(SERVER_TOPS) for i, n in enumerate(server_cards)])
 print('server cards:', server_cards)
-for y in (30, 48, 66, 82, 84, 102, 118, 119, *(t + o for t in SERVER_TOPS for o in (9, 20))):
+write('shop_social', [bitmap('social', 0, 133, '\uE100'), bitmap('social_party', 24, 71, '\uE101'), bitmap('social_tictactoe', 24, 35, '\uE102'), bitmap('social_connect', 60, 35, '\uE103'), bitmap('social_plate', 96, 17, '\uE104')]
+    + [bitmap(f'social_{side}_{n}', 24 + 18 * r, 17, chr(0xE110 + 8 * r + 4 * s + i)) for r in range(4) for s, side in enumerate(('left', 'right')) for i, n in enumerate(('blue', 'amber', 'red', 'grey'))]
+    + [bitmap(f'social_{size}_{n}_{r}', (96, 114)[r], (17, 16)[r], chr(0xE130 + 16 * r + 5 * s + i)) for r in (0, 1) for s, size in enumerate(SOCIAL_WIDTHS) for i, n in enumerate(SOCIAL_COLOURS)])
+for y in (30, 48, 66, 82, 84, 101, 102, 118, 119, *(t + o for t in SERVER_TOPS for o in (9, 20))):
     write(f'shop_{y}', [bitmap('text', y, 6, *text_rows), bitmap('coin', y - 3, 12, '\uE130'), bitmap('star', y - 3, 12, '\uE131')])
 print('narrow glyphs:', {c: len(g.split()[0]) for c, g in GLYPHS.items() if len(g.split()[0]) != 5})
