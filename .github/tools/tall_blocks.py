@@ -75,14 +75,10 @@ def lines(f, C):
 BLUE=[('9ce8ff','3cc4f4','1c94d8'),('74c4ff','2494f0','1468c4'),('5c9cff','1c64e0','0c40a4'),('4474e4','1a40b4','0c2478')]
 PINK=[('ffd0f4','ff70d0','d83cb0'),('ff9cf0','ec48dc','b028b4'),('d88cff','a848f4','7c28c8'),('a07cf4','6c38d8','4a209c')]
 
-def upright(f, q):
-    """One block and still: two lines straight up in the middle, the same light as lines(). They run on to the block above and below."""
-    im,gl=Image.new('RGB',(W,32)),Image.new('L',(W,32)); p=im.load(); q=[hx(v) for v in q]; dark=mix(hx('0a0818'),hx('110d22'),.6)
-    for x in range(W):
-        k=x-9 if x<16 else x-19; d=mix(dark,hx('17112a'),1 if 13<=x<=18 else .2)
-        c=q[0] if k==0 else q[1] if k in(1,2) else q[2] if k==3 else mix(d,q[1],.30) if k in(-1,4) else mix(d,q[1],.12) if k in(-2,5) else d
-        for y in range(32): p[x,y]=c
-    return im,gl
+def upright(f, C):
+    """One block and still: lines() turned a quarter, so two lines go straight up with the same spacing, glow and dark between them. They run on
+    to the block above and below. The first try had both lines close together in one tone on a flat panel; next to the blue lines that looked wrong."""
+    im,gl=lines(f, C+C); box=(0,0,32,32); return im.crop(box).transpose(Image.Transpose.TRANSPOSE),gl.crop(box).transpose(Image.Transpose.TRANSPOSE)
 
 #        name: (drawing, frames, ticks per frame, blend, note block instrument and notes of bottom, middle, top)
 BLOCKS = {'lava_lamp': (lava, 48, 5, True, 'bit', (9, 10, 11)),
@@ -90,7 +86,7 @@ BLOCKS = {'lava_lamp': (lava, 48, 5, True, 'bit', (9, 10, 11)),
           'arrows': (arrows, 16, 3, False, 'bit', (6, 7, 8)),
           'blue_lines': (lambda f: lines(f, BLUE), 1, 1, False, 'bit', (14, 15)),          # two high: bottom and top
           'pink_lines': (lambda f: lines(f, PINK), 1, 1, False, 'bit', (16, 17)),
-          'purple_lines_up': (lambda f: upright(f, PINK[2]), 1, 1, False, 'bit', (18,))}              # one block, stack as high as you like
+          'purple_lines_up': (lambda f: upright(f, PINK[2:]), 1, 1, False, 'bit', (18,))}              # one block, stack as high as you like
 # One block that joins on every side (seamless_blocks.py): side, top, frames, ticks, note block instrument and note.
 SEAMLESS = {'music_bars': ('bars', 'lights', 32, 2, 'bit', 12), 'lava': ('lava', 'lava', 64, 4, 'bit', 13),
             'lava2': ('lava2', 'lava2', 64, 4, 'bit', 13), 'lava3': ('lava3', 'lava3', 64, 4, 'bit', 13), 'lava4': ('lava4', 'lava4', 64, 4, 'bit', 13)}
