@@ -1,0 +1,142 @@
+{
+  "ui_hover": {
+    "sounds": [
+      "clubtopia:ui_hover"
+    ]
+  },
+  "ui_click": {
+    "sounds": [
+      "clubtopia:ui_click"
+    ]
+  },
+  "ui_open": {
+    "sounds": [
+      "clubtopia:ui_open"
+    ]
+  },
+  "ui_deny": {
+    "sounds": [
+      "clubtopia:ui_deny"
+    ]
+  },
+  "ui_success": {
+    "sounds": [
+      "clubtopia:ui_success"
+    ]
+  },
+  "equip": {
+    "sounds": [
+      "clubtopia:equip"
+    ]
+  },
+  "message": {
+    "sounds": [
+      "clubtopia:message"
+    ]
+  },
+  "coins": {
+    "sounds": [
+      "clubtopia:coins"
+    ]
+  },
+  "notice": {
+    "sounds": [
+      "clubtopia:notice"
+    ]
+  },
+  "teleport": {
+    "sounds": [
+      "clubtopia:teleport"
+    ]
+  },
+  "closed": {
+    "sounds": [
+      "clubtopia:closed"
+    ]
+  },
+  "count": {
+    "sounds": [
+      "clubtopia:count"
+    ]
+  },
+  "count_last": {
+    "sounds": [
+      "clubtopia:count_last"
+    ]
+  },
+  "go": {
+    "sounds": [
+      "clubtopia:go"
+    ]
+  },
+  "turn": {
+    "sounds": [
+      "clubtopia:turn"
+    ]
+  },
+  "mark_x": {
+    "sounds": [
+      "clubtopia:mark_x"
+    ]
+  },
+  "mark_o": {
+    "sounds": [
+      "clubtopia:mark_o"
+    ]
+  },
+  "draw": {
+    "sounds": [
+      "clubtopia:draw"
+    ]
+  },
+  "win": {
+    "sounds": [
+      "clubtopia:win"
+    ]
+  },
+  "lose": {
+    "sounds": [
+      "clubtopia:lose"
+    ]
+  },
+  "laser": {
+    "sounds": [
+      "clubtopia:laser"
+    ]
+  },
+  "laser_hit": {
+    "sounds": [
+      "clubtopia:laser_hit"
+    ]
+  },
+  "laser_hurt": {
+    "sounds": [
+      "clubtopia:laser_hurt"
+    ]
+  },
+  "blade": {
+    "sounds": [
+      "clubtopia:blade"
+    ]
+  },
+  "base_hit": {
+    "sounds": [
+      "clubtopia:base_hit"
+    ]
+  },
+  "base_down": {
+    "sounds": [
+      "clubtopia:base_down"
+    ]
+  },
+  "takedown": {
+    "sounds": [
+      "clubtopia:takedown"
+    ]
+  },
+  "headshot": {
+    "sounds": [
+      "clubtopia:headshot"
+    ]
+  }
+}
