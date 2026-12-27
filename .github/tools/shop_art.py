@@ -46,7 +46,7 @@ GLYPHS = {
  '6':'.#### #.... ####. #...# .###.','7':'##### ....# ...#. ..#.. ..#..','8':'.###. #...# .###. #...# .###.',
  '9':'.###. #...# .#### ....# ####.',',':'.. .. .. .# #.','.':'. . . . #','!':'# # # . #',"'":'# # . . .',
  '-':'... ... ### ... ...','+':'... .#. ### .#. ...','&':'.##.. #..#. .##.# #..#. .##.#','/':'..# ..# .#. #.. #..',
- '?':'####. ....# .###. ..... .#...',':':'. # . # .',
+ '_':'..... ..... ..... ..... #####','?':'####. ....# .###. ..... .#...',':':'. # . # .',
 }
 def width(s): return sum(4 if c == ' ' else len(GLYPHS[c].split()[0]) + 1 for c in s) - 1
 def text(im, x, y, s, col, shadow=None):
@@ -183,8 +183,10 @@ GOODS = {
 W.SPR.update(GOODS)
 SKY = W.cs('17408a 1c2b5e 40296f 7642ba c062dc ffb6f0')
 STARS = W.cs('1f6cb0 2f5490 7442b0 a868e4 ffaef0 ffecfc')          # each a little lighter than its cloud
-def sky(w, h, start):
-    """The one sky of all scenes: six flat cloud layers in long waves with plus-shaped stars. start is where the window begins."""
+def sky(w, h, start, clouds=None):
+    """The one sky of all scenes: six flat cloud layers in long waves with plus-shaped stars. start is where the window begins.
+    clouds are the six colours of another planet's sky."""
+    SKY, STARS = (clouds, [W.mix(q, W.c('ffffff'), .28) for q in clouds]) if clouds else (globals()['SKY'], globals()['STARS'])
     im = Image.new('RGBA', (W.W, W.H), INKY); L = W.Layer()
     waves = ((.10, .10, 21, .3, 9), (.26, .08, 27, 2.1, 12), (.41, .09, 24, 4.4, 10), (.58, .10, 29, 1.2, 13), (.79, .08, 22, 3.3, 11))
     def layer(x, y):
@@ -578,6 +580,155 @@ im.save(TEX + 'servers_staff.png')
 im, d = new(52, 35)                                          # laid over the chosen tab
 rect(d, 0, 0, 51, 34, WHITE); rect(d, 1, 1, 50, 33, BLACK); rect(d, 2, 2, 49, 32, (0, 0, 0, 0)); im.save(TEX + 'server_tab.png')
 
+# -- profiles: your own is one wide scene with your numbers under it, someone else's a tall scene and what you can
+# do together. The scene is one of BACKGROUNDS, rolled by the plugin. The real head is an item, 16 x 16, right above the suit.
+def suit(im, x, y):
+    """A space suit from the front, 16 x 13, without a head: that is the player's own."""
+    L = W.Layer()
+    L.rows(x, y, ['..nmmmmmmmmmmn..', '.wwwwwwwwwwwwww.', 'wwwwwwwwwwwwwwww', 'wwmwwwkkkkwwwmww', 'wwmwwwkgrkwwwmww', 'mwmwwwwwwwwwwmwm', 'OOmOOOOyyOOOOmOO', 'oO.mwwwwwwwwm.Oo',
+                  '...wwwwmmwwww...', '...wwwm..mwww...', '...mwwm..mwwm...', '...OOOo..oOOO...', '...oOOo..oOOo...'],
+           pal(n='7c80a4', m='b0b4cc', w='eef0fa', k='2c3450', g='5cf07c', r='ff5a6e', O='f08428', o='b04c1c', y='ffe070'))
+    W.put(im, L.ink(INKY))
+def ground(im, w, h, top, ramp, wave=3, seed=0, spots=True):
+    """Rolling land up to the lower edge: a light rim, the soil, darker patches."""
+    L = W.Layer()
+    for x in range(w):
+        t = round(top + wave * math.sin(x / 19 + seed) + wave * .5 * math.sin(x / 8 + seed * 2))
+        for y in range(t, h): L.px(x, y, ramp[3] if y < t + 2 else ramp[2] if y < t + 7 + 2 * math.sin(x / 6 + seed) else ramp[1])
+    if spots:
+        for i in range(w // 13):
+            x, y, r = int(W.h(i, 7, seed) * w), top + 9 + int(W.h(i, 8, seed) * max(1, h - top - 11)), 2 + int(W.h(i, 9, seed) * 3)
+            L.rect(x - r, y, x + r, y + 1, ramp[0]); L.rect(x - r + 1, y - 1, x + r - 1, y - 1, ramp[0]); L.rect(x - r + 1, y + 2, x + r - 1, y + 2, ramp[2])
+    W.put(im, L)
+def cone_hill(im, cx, base, half, high, ramp, glow=None):
+    """A stepped mountain, its right side in shade. glow makes it a volcano."""
+    L = W.Layer()
+    for j in range(high):
+        a = round(half * (1 - j / high * .72) / 2) * 2
+        L.rect(cx - a, base - j, cx + a, base - j, ramp[2]); L.rect(cx + a // 3, base - j, cx + a, base - j, ramp[1]); L.rect(cx - a, base - j, cx - a + 1, base - j, ramp[3])
+    if glow:
+        a = round(half * .28 / 2) * 2
+        L.rect(cx - a, base - high + 1, cx + a, base - high + 2, glow[3])
+        for k, n in ((-a + 1, high // 2), (0, high * 2 // 3), (a - 2, high // 3)): L.rect(cx + k, base - high + 2, cx + k + 1, base - high + n, glow[2])
+    W.put(im, L.ink(INKY))
+def crystal(im, x, base, high, ramp):
+    L = W.Layer()
+    for j in range(high):
+        a = 0 if j > high - 2 else 1 if j > high - 4 else 2 if j > high - 6 or j < 2 else 3
+        L.rect(x - a, base - j, x + a, base - j, ramp[2]); L.rect(x + 1, base - j, x + max(a, 1), base - j, ramp[1]); L.px(x - a, base - j, ramp[3])
+    W.put(im, L.ink(INKY))
+def mushroom(im, x, base, high, ramp):
+    L = W.Layer(); L.rect(x - 1, base - high, x + 1, base, W.CREAM[2]); L.rect(x + 1, base - high, x + 1, base, W.CREAM[1])
+    for j, a in enumerate((7, 7, 6, 5, 3)): L.rect(x - a, base - high - j, x + a, base - high - j, ramp[2] if j else ramp[1]); L.rect(x + a - 2, base - high - j, x + a, base - high - j, ramp[1])
+    for a, b in ((-4, 2), (1, 3), (3, 1)): L.rect(x + a, base - high - b, x + a + 1, base - high - b, W.CREAM[3])
+    W.put(im, L.ink(INKY))
+def cactus(im, x, base, high):
+    L = W.Layer(); g = MINTY
+    for a, b, c, e in ((-1, 1, high, 0), (-6, -4, high * 3 // 4, high // 3), (4, 6, high - 3, high // 2)): L.rect(x + a, base - c, x + b, base - e, g[2]); L.rect(x + b, base - c, x + b, base - e, g[1]); L.rect(x + a, base - c, x + a, base - e, g[3])
+    L.rect(x - 6, base - high // 3 - 1, x, base - high // 3 + 1, g[2]); L.rect(x, base - high // 2 - 1, x + 6, base - high // 2 + 1, g[2])
+    W.put(im, L.ink(INKY))
+def bg_orbit(im, w, h, cx, f):
+    a = w // 2 - (12 if w < 100 else 18)
+    ringed(im, cx - a, f - (36 if w < 100 else 31), 6, FIRE); ringed(im, cx + a, f - 30, 7, OCEAN); ringed(im, cx - a + 8, f - 12, 3, MINTY, False)
+    if w > 100: ringed(im, cx + a - 12, f - 12, 4, BERRY)
+    platform(im, cx - 36, cx + 36, f, BERRY, 5, (cx - 22, cx + 22), h)
+def bg_moon(im, w, h, cx, f):
+    r = 10 if w > 100 else 8; ex = cx + (50 if w > 100 else 29); L = W.Layer(); L.ball(ex, f - 32, r, r, OCEAN)
+    for a, b, n in ((-5, -4, 5), (-6, -3, 6), (-4, -2, 4), (1, 1, 5), (2, 2, 4), (-3, 5, 4)): L.rect(ex + a, f - 32 + b, ex + a + n, f - 32 + b, MINTY[2])
+    W.put(im, L.ink(INKY)); ground(im, w, h, f, W.cs('6c7298 93a4c0 c0cbdc eef2fc'), 2, 1.2)
+    x = cx - (44 if w > 100 else 28); L = W.Layer(); L.rect(x, f - 22, x + 1, f + 3, W.c('c4c8dc')); L.rect(x + 2, f - 22, x + 12, f - 15, W.PINK[2]); L.rect(x + 2, f - 22, x + 12, f - 22, W.PINK[3]); L.rect(x + 2, f - 15, x + 12, f - 15, W.PINK[1])
+    L.dots(W.c('ffffff'), (x + 7, f - 20), (x + 6, f - 19), (x + 7, f - 19), (x + 8, f - 19), (x + 5, f - 18), (x + 6, f - 18), (x + 7, f - 18), (x + 8, f - 18), (x + 9, f - 18), (x + 6, f - 17), (x + 8, f - 17)); W.put(im, L.ink(INKY))
+def bg_lava(im, w, h, cx, f):
+    rock = W.cs('2c1828 44243a 643450 8c4c64')
+    cone_hill(im, cx - (46 if w > 100 else 30), f + 6, 24, 36, rock, FIRE); cone_hill(im, cx + (54 if w > 100 else 34), f + 6, 18, 24, rock, FIRE)
+    ground(im, w, h, f, rock, 2, .4, False); L = W.Layer()
+    for i, (a, n) in enumerate(((-w // 2 + 4, 20), (14, 26), (-26, 18), (w // 2 - 34, 28))):
+        y = f + 9 + i % 2 * 6
+        L.rect(cx + a, y, cx + a + n, y + 2, FIRE[2]); L.rect(cx + a + 2, y - 1, cx + a + n - 2, y - 1, FIRE[1]); L.rect(cx + a + 3, y + 1, cx + a + n - 6, y + 1, FIRE[3])
+    W.put(im, L)
+def bg_ice(im, w, h, cx, f):
+    ice = W.cs('2c5ca8 4c94dc 8cd0f8 e8fcff')
+    for a, n in ((-34, 22), (-27, 14), (30, 17), (36, 26)) if w < 100 else ((-66, 16), (-58, 28), (-50, 18), (-34, 11), (36, 13), (52, 24), (60, 15), (70, 20)): crystal(im, cx + a, f + 5, n, ice)
+    ground(im, w, h, f, W.cs('84b4e8 b0d8f8 dcf4ff ffffff'), 2, 2.2)
+def bg_station(im, w, h, cx, f):
+    F = im.copy(); d = ImageDraw.Draw(im); rect(d, 0, 0, w, h, NAVY); 
+    for x in range(-2, w, 20): rect(d, x, 0, x, f, NAVY_D); rect(d, x + 1, 0, x + 1, f, STEEL_D)
+    for x0, x1 in ((cx - 34, cx + 33),) if w < 100 else ((cx - 74, cx - 38), (cx - 32, cx + 31), (cx + 37, cx + 73)):
+        y0, y1 = f - 47, f - 11
+        rect(d, x0 + 2, y0, x1 - 2, y1, BLACK); rect(d, x0, y0 + 2, x1, y1 - 2, BLACK); rect(d, x0 + 2, y0 + 1, x1 - 2, y1 - 1, STEEL); rect(d, x0 + 1, y0 + 2, x1 - 1, y1 - 2, STEEL); rect(d, x0 + 2, y0 + 1, x1 - 2, y0 + 1, STEEL_XL)
+        rect(d, x0 + 3, y0 + 3, x1 - 3, y1 - 3, BLACK); im.paste(F.crop((x0 + 4, y0 + 4, x1 - 3, y1 - 3)), (x0 + 4, y0 + 4))
+    if w > 100: ringed(im, cx - 56, f - 30, 6, FIRE); ringed(im, cx + 55, f - 27, 7, MINTY); ringed(im, cx + 21, f - 34, 3, BERRY, False); ringed(im, cx - 22, f - 22, 3, OCEAN, False)
+    else: ringed(im, cx - 23, f - 30, 4, FIRE); ringed(im, cx + 22, f - 26, 4, MINTY)
+    d = ImageDraw.Draw(im); rect(d, 0, f - 6, w, f - 1, STEEL_D); rect(d, 0, f - 6, w, f - 6, STEEL_L)
+    for x in range(cx % 12, w, 12): rect(d, x, f - 4, x + 5, f - 3, SKYBLUE[6])
+    rect(d, 0, f, w, h, SLATE_[1]); rect(d, 0, f, w, f, SLATE_[3])
+    for j, y in enumerate(range(f + 1, h, 7)):
+        rect(d, 0, y + 6, w, y + 6, SLATE_[0])
+        for x in range(j % 2 * 9 - 4, w, 18): rect(d, x, y, x, y + 6, SLATE_[0]); rect(d, x + 1, y, x + 16, y, SLATE_[2])
+def bg_garden(im, w, h, cx, f):
+    ringed(im, cx + (46 if w > 100 else 28), f - 36, 5, BERRY)
+    for a, n, q in ((-32, 20, BERRY), (31, 14, FIRE)) if w < 100 else ((-64, 24, BERRY), (-42, 13, FIRE), (40, 17, OCEAN), (63, 26, BERRY)): mushroom(im, cx + a, f + 4, n, q)
+    ground(im, w, h, f, W.cs('14645c 1c8a5c 48b854 a4e464'), 2, 3.1)
+def bg_party(im, w, h, cx, f):
+    F = Image.new('RGBA', im.size); d = ImageDraw.Draw(F)
+    for a, col in ((-60, W.AQUA[2]), (-32, W.PINK[2]), (32, W.GOLD[2]), (60, W.AQUA[2])) if w > 100 else ((-34, W.AQUA[2]), (34, W.GOLD[2])):
+        for y in range(0, f):
+            c, r = cx + a - round(a * y / f * .55), 1 + y // 2 * 2 // 9; d.line((c - r, y, c + r, y), tuple(col[:3]) + (90,))
+    im.alpha_composite(F); L = W.Layer()
+    for i in range(w // 10 + 1):                                 # tiles in four colours, wider towards the viewer
+        for j in range((h - f) // 6 + 1):
+            q = (W.PINK, W.AQUA, W.GOLD, W.VIOLET)[(i + j * 2) % 4]; L.rect(i * 10, f + j * 6, i * 10 + 9, f + j * 6 + 5, q[1]); L.rect(i * 10, f + j * 6, i * 10 + 8, f + j * 6 + 4, q[2]); L.rect(i * 10, f + j * 6, i * 10 + 8, f + j * 6, q[3])
+    W.put(im, L); d = ImageDraw.Draw(im); rect(d, 0, f - 1, w, f - 1, BLACK)
+    for a in (-1, 1):
+        x = cx + a * (62 if w > 100 else 33); L = W.Layer(); L.rect(x - 7, f - 24, x + 7, f - 2, SLATE[0]); L.rect(x - 7, f - 24, x + 7, f - 24, SLATE[2]); L.ball(x, f - 9, 5, 5, SLATE); L.ball(x, f - 9, 2, 2, W.PINK); L.ball(x, f - 19, 3, 3, SLATE); W.put(im, L.ink(INKY))
+def bg_desert(im, w, h, cx, f):
+    L = W.Layer(); a = 44 if w > 100 else 26
+    L.ball(cx + a, f - 33, 8, 8, W.cs('f8a040 ffc858 ffe890 fff8d0')); L.ball(cx + a - 17, f - 41, 3, 3, W.cs('f8a040 ffc858 ffe890 fff8d0')); W.put(im, L)
+    ground(im, w, h, f - 8, W.cs('b0502c d0743c e8984c f8b868'), 4, 5.3, False)
+    for a, n in ((-31, 24),) if w < 100 else ((-56, 26), (62, 19)): cactus(im, cx + a, f + 5, n)
+    ground(im, w, h, f, W.cs('c87038 e89848 f8c068 ffe49c'), 2, .9)
+SLATE_ = ('#35355c', '#53557e', '#6c7298', '#93a4c0')
+BACKGROUNDS = ((bg_orbit, 130, None), (bg_moon, 60, '0a1030 101a48 182a68 24408c 3460b0 5c90d8'), (bg_lava, 20, '30103c 581848 8c2448 c83c40 f07038 ffb050'),
+    (bg_ice, 170, '101c50 143c78 1c6c94 28a49c 58d0a4 b4f4c0'), (bg_station, 95, None), (bg_garden, 210, '14406c 1c6890 2c94ac 58bcc0 98dccc dcf8dc'),
+    (bg_party, 150, '180c38 24104c 341464 4a1c80 64289c 8038b8'), (bg_desert, 40, '5c2c78 943c84 d05480 f47c6c ffa860 ffd880'))
+def scene(n, w, h, cx, floor):
+    draw, start, clouds = BACKGROUNDS[n]; im = sky(w, h, start, W.cs(clouds) if clouds else None); draw(im, w, h, cx, floor)
+    suit(im, cx - 8, floor - 13); return im.crop((0, 0, w, h))
+for n in range(len(BACKGROUNDS)):
+    im = Image.new('RGBA', (160, 71), BLACK); im.paste(scene(n, 158, 69, 79, 46), (1, 1)); im.save(TEX + f'profile_own_{n}.png')
+    im = Image.new('RGBA', (89, 89), BLACK); im.paste(scene(n, 87, 87, 43, 64), (1, 1)); im.save(TEX + f'profile_view_{n}.png')
+def number_card(im, x0, y0, x1, y1, pal, icon):
+    """An icon in the colour of the card and a dark plate for the number."""
+    d = ImageDraw.Draw(im); rect(d, x0, y0, x1, y1, BLACK)
+    for y in range(y0 + 1, y1):
+        for x in range(x0 + 1, x0 + 19):
+            r = ((x - x0) // 2 * 2 - 9) ** 2 + ((y - y0) // 2 * 2 - 8) ** 2; d.point((x, y), pal[6] if r < 24 else pal[5] if r < 62 else pal[1])
+    rect(d, x0 + 1, y0 + 1, x0 + 18, y0 + 1, pal[0]); rect(d, x0 + 1, y1 - 1, x0 + 18, y1 - 1, pal[3])
+    rect(d, x0 + 20, y0 + 1, x1 - 1, y1 - 1, pal[3]); rect(d, x0 + 20, y0 + 1, x1 - 1, y0 + 1, pal[1]); rect(d, x0 + 21, y0 + 2, x1 - 2, y1 - 2, PLATE)
+    im.alpha_composite(icon, (x0 + 4, y0 + (y1 - y0 - 11) // 2))
+clock, d = new(12, 12); L = W.Layer(); L.ball(5.5, 5.5, 4.6, 4.6, W.cs('c4d4e4 ffffff ffffff ffffff')); W.put(clock, L.ink(INKY)); d = ImageDraw.Draw(clock); d.line((5, 3, 5, 6), BLACK); d.line((5, 6, 8, 6), BLACK)
+heart, _ = new(12, 12); sprite(heart, 1, 1, ['.ooo..ooo.', 'orrrooRrro', 'orwrrrrrRo', 'orrrrrrrRo', 'orrrrrrrRo', '.orrrrrRo.', '..orrrRo..', '...orRo...', '....oo....'], {'o': BLACK, 'r': '#ff5a6e', 'R': '#c83058', 'w': '#ffd0d6'})
+im, d = window('MY PROFILE')
+number_card(im, 8, 96, 87, 112, AMBER, hud_icon('coin')); number_card(im, 89, 96, 167, 112, LILAC, hud_icon('star'))
+number_card(im, 8, 114, 87, 129, SKYBLUE, clock); number_card(im, 89, 114, 167, 129, LIME, heart)
+im.save(TEX + 'profile_own.png')
+def swap(im, x, y):
+    d = ImageDraw.Draw(im)
+    for a, col in ((1, PINK[3]), (0, WHITE)):
+        for s, yy in ((1, y), (-1, y + 5)):
+            x0 = x if s > 0 else x + 9; d.line((x0, yy + a, x0 + 9 * s, yy + a), col); d.line((x0 + 7 * s, yy - 1 + a, x0 + 7 * s, yy + 1 + a), col); d.line((x0 + 6 * s, yy - 2 + a, x0 + 6 * s, yy + 2 + a), col)
+for friend in (0, 1):
+    for party in (0, 1):
+        im, d = window('')
+        y = goods_tile(im, 24, 58, LIME if party else PINK, 'IN PARTY' if party else 'PARTY')
+        on(im, 'gift', 103, y - 11); on(im, 'cone', 125, y - 13); on(im, 'cake', 144, y - 11)
+        y = goods_tile(im, 60, 94, SKYBLUE, 'GAMES')
+        mark(im, 103, y - 13, 'x'); on(im, 'pad', 121, y - 11); mark(im, 149, y - 13, 'o')
+        y = goods_tile(im, 96, 129, AMBER, 'TRADE')
+        on(im, 'plush', 104, y - 13); swap(im, 126, y - 9); on(im, 'king', 146, y - 10)
+        button(im, 8, 114, 96, 129, RED if friend else GREEN, 'REMOVE FRIEND' if friend else 'ADD FRIEND')
+        im.save(TEX + f'profile_view{"_friend" if friend else ""}{"_party" if party else ""}.png')
+
 # -- text sheet: white, tinted by the component's colour, with a see-through shadow that suits any tile
 chars = list(GLYPHS); COLS = 8
 while len(chars) % COLS: chars.append('\0')
@@ -585,6 +736,10 @@ sheet, _ = new(COLS * 6, len(chars) // COLS * 6)
 for i, c in enumerate(chars):
     if c != '\0': text(sheet, i % COLS * 6, i // COLS * 6, c, WHITE, (0, 0, 0, 130))
 sheet.save(TEX + 'text.png')
+plain, _ = new(*sheet.size)                                     # for dark text on the title plate
+for i, c in enumerate(chars):
+    if c != '\0': text(plain, i % COLS * 6, i // COLS * 6, c, WHITE)
+plain.save(TEX + 'text_plain.png')
 for name in ('coin', 'star'): hud_icon(name).save(TEX + name + '.png')
 text_rows = [''.join(chars[i:i + COLS]) for i in range(0, len(chars), COLS)]
 
@@ -599,12 +754,15 @@ write('shop', [bitmap('list_hats', 0, 133, '\uE100'), bitmap('list_items', 0, 13
     *(bitmap('handle', 35 + round(i * 57 / 14), 9, chr(0xE170 + i)) for i in range(15)),
     bitmap('back', 114, 15, '\uE102'), bitmap('buy_off', 95, 16, '\uE104'),
     bitmap('market', 0, 133, '\uE140'), bitmap('phone', 0, 133, '\uE143'), bitmap('phone_servers', 0, 133, '\uE144'), bitmap('sell', 0, 133, '\uE141'), bitmap('sell_off', 113, 17, '\uE145')])
+write('shop_profile', [bitmap('profile_own', 0, 133, '\uE100'), *(bitmap('profile_view' + n, 0, 133, chr(0xE101 + i)) for i, n in enumerate(('', '_party', '_friend', '_friend_party'))),
+    *(bitmap(f'profile_own_{n}', 24, 71, chr(0xE110 + n)) for n in range(len(BACKGROUNDS))), *(bitmap(f'profile_view_{n}', 24, 89, chr(0xE120 + n)) for n in range(len(BACKGROUNDS)))])
+write('shop_title', [bitmap('text_plain', 6, 6, *text_rows)])
 SERVER_TOPS = (24, 60, 96)
 server_cards = [f'{size}_{n}' for size in ('wide', 'narrow') for n in [f'{k}_{t}' for k in SERVER_KINDS if size == 'narrow' or k == 'lobby' for t in ('on', 'here', 'off')] + ['more']]
 write('shop_servers', [bitmap('servers', 0, 133, '\uE100'), bitmap('servers_staff', 0, 133, '\uE101')]
     + [bitmap('server_tab', y, 35, chr(0xE102 + r)) for r, y in enumerate(SERVER_TOPS)]
     + [bitmap('server_' + n, y, 35, chr(0xE110 + 16 * r + i)) for r, y in enumerate(SERVER_TOPS) for i, n in enumerate(server_cards)])
 print('server cards:', server_cards)
-for y in (30, 48, 66, 82, 84, 102, 118, *(t + o for t in SERVER_TOPS for o in (9, 20))):
+for y in (30, 48, 66, 82, 84, 102, 118, 119, *(t + o for t in SERVER_TOPS for o in (9, 20))):
     write(f'shop_{y}', [bitmap('text', y, 6, *text_rows), bitmap('coin', y - 3, 12, '\uE130'), bitmap('star', y - 3, 12, '\uE131')])
 print('narrow glyphs:', {c: len(g.split()[0]) for c, g in GLYPHS.items() if len(g.split()[0]) != 5})

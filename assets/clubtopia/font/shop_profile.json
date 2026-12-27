@@ -1,0 +1,217 @@
+{
+  "providers": [
+    {
+      "type": "space",
+      "advances": {
+        "\ue000": 1,
+        "\ue001": 2,
+        "\ue002": 4,
+        "\ue003": 8,
+        "\ue004": 16,
+        "\ue005": 32,
+        "\ue006": 64,
+        "\ue007": 128,
+        "\ue008": 256,
+        "\ue010": -1,
+        "\ue011": -2,
+        "\ue012": -4,
+        "\ue013": -8,
+        "\ue014": -16,
+        "\ue015": -32,
+        "\ue016": -64,
+        "\ue017": -128,
+        "\ue018": -256,
+        " ": 4
+      }
+    },
+    {
+      "type": "bitmap",
+      "file": "clubtopia:ui/shop/profile_own.png",
+      "ascent": 19,
+      "height": 133,
+      "chars": [
+        "\ue100"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "clubtopia:ui/shop/profile_view.png",
+      "ascent": 19,
+      "height": 133,
+      "chars": [
+        "\ue101"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "clubtopia:ui/shop/profile_view_party.png",
+      "ascent": 19,
+      "height": 133,
+      "chars": [
+        "\ue102"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "clubtopia:ui/shop/profile_view_friend.png",
+      "ascent": 19,
+      "height": 133,
+      "chars": [
+        "\ue103"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "clubtopia:ui/shop/profile_view_friend_party.png",
+      "ascent": 19,
+      "height": 133,
+      "chars": [
+        "\ue104"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "clubtopia:ui/shop/profile_own_0.png",
+      "ascent": -5,
+      "height": 71,
+      "chars": [
+        "\ue110"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "clubtopia:ui/shop/profile_own_1.png",
+      "ascent": -5,
+      "height": 71,
+      "chars": [
+        "\ue111"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "clubtopia:ui/shop/profile_own_2.png",
+      "ascent": -5,
+      "height": 71,
+      "chars": [
+        "\ue112"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "clubtopia:ui/shop/profile_own_3.png",
+      "ascent": -5,
+      "height": 71,
+      "chars": [
+        "\ue113"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "clubtopia:ui/shop/profile_own_4.png",
+      "ascent": -5,
+      "height": 71,
+      "chars": [
+        "\ue114"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "clubtopia:ui/shop/profile_own_5.png",
+      "ascent": -5,
+      "height": 71,
+      "chars": [
+        "\ue115"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "clubtopia:ui/shop/profile_own_6.png",
+      "ascent": -5,
+      "height": 71,
+      "chars": [
+        "\ue116"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "clubtopia:ui/shop/profile_own_7.png",
+      "ascent": -5,
+      "height": 71,
+      "chars": [
+        "\ue117"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "clubtopia:ui/shop/profile_view_0.png",
+      "ascent": -5,
+      "height": 89,
+      "chars": [
+        "\ue120"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "clubtopia:ui/shop/profile_view_1.png",
+      "ascent": -5,
+      "height": 89,
+      "chars": [
+        "\ue121"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "clubtopia:ui/shop/profile_view_2.png",
+      "ascent": -5,
+      "height": 89,
+      "chars": [
+        "\ue122"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "clubtopia:ui/shop/profile_view_3.png",
+      "ascent": -5,
+      "height": 89,
+      "chars": [
+        "\ue123"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "clubtopia:ui/shop/profile_view_4.png",
+      "ascent": -5,
+      "height": 89,
+      "chars": [
+        "\ue124"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "clubtopia:ui/shop/profile_view_5.png",
+      "ascent": -5,
+      "height": 89,
+      "chars": [
+        "\ue125"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "clubtopia:ui/shop/profile_view_6.png",
+      "ascent": -5,
+      "height": 89,
+      "chars": [
+        "\ue126"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "clubtopia:ui/shop/profile_view_7.png",
+      "ascent": -5,
+      "height": 89,
+      "chars": [
+        "\ue127"
+      ]
+    }
+  ]
+}
