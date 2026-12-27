@@ -170,8 +170,9 @@ def model(name):
             add((x - g(1, 0), y - g(0, 1), d - GAP), (x + 1 + g(-1, 0), y + 1 + g(0, -1), d - GAP), 'north', uv(k * 32 - X0, r * 32 - Y0, k * 32 + 32 - X0, r * 32 + 32 - Y0))
     for k, r, (a, b) in SIDES:
         n = TILES.index((k, r)); u, v = n % N * 32, PH + n // N * 32; q = uv(u + 32, v, u, v + 32); x, y, d = -3 - k, 14 - r, DEEP[r][k] - GAP
-        if a: X = x + 1 - GAP if a < 0 else x + GAP; add((X, y, d - 1), (X, y + 1, d), 'west' if a < 0 else 'east', q)
-        else: Y = y + 1 - GAP if b < 0 else y + GAP; add((x, Y, d - 1), (x + 1, Y, d), 'down' if b < 0 else 'up', q)
+        e = lambda i, j: 0 if (k + i, r + j, (a, b)) in {(*p[:2], p[2]) for p in SIDES} else GAP   # a bit longer at its ends, or a dark line shows where two steps meet
+        if a: X = x + 1 - GAP if a < 0 else x + GAP; add((X, y - e(0, 1), d - 1), (X, y + 1 + e(0, -1), d), 'west' if a < 0 else 'east', q)
+        else: Y = y + 1 - GAP if b < 0 else y + GAP; add((x - e(1, 0), Y, d - 1), (x + 1 + e(-1, 0), Y, d), 'down' if b < 0 else 'up', q)
     return {'textures': {'0': f'clubtopia:item/{name}', 'particle': f'clubtopia:item/{name}'}, 'elements': el}
 def main():
     """Writes the moving picture, the model in the shape of the niche and the item; the tint gives full light, see lobby_corners.py."""
