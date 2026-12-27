@@ -736,9 +736,10 @@ sheet, _ = new(COLS * 6, len(chars) // COLS * 6)
 for i, c in enumerate(chars):
     if c != '\0': text(sheet, i % COLS * 6, i // COLS * 6, c, WHITE, (0, 0, 0, 130))
 sheet.save(TEX + 'text.png')
-plain, _ = new(*sheet.size)                                     # for dark text on the title plate
+TALL = 13                                                        # a font may not reach higher than its cells are tall
+plain, _ = new(sheet.width, len(chars) // COLS * TALL)              # for dark text on the title plate
 for i, c in enumerate(chars):
-    if c != '\0': text(plain, i % COLS * 6, i // COLS * 6, c, WHITE)
+    if c != '\0': text(plain, i % COLS * 6, i // COLS * TALL, c, WHITE)
 plain.save(TEX + 'text_plain.png')
 for name in ('coin', 'star'): hud_icon(name).save(TEX + name + '.png')
 text_rows = [''.join(chars[i:i + COLS]) for i in range(0, len(chars), COLS)]
@@ -756,7 +757,7 @@ write('shop', [bitmap('list_hats', 0, 133, '\uE100'), bitmap('list_items', 0, 13
     bitmap('market', 0, 133, '\uE140'), bitmap('phone', 0, 133, '\uE143'), bitmap('phone_servers', 0, 133, '\uE144'), bitmap('sell', 0, 133, '\uE141'), bitmap('sell_off', 113, 17, '\uE145')])
 write('shop_profile', [bitmap('profile_own', 0, 133, '\uE100'), *(bitmap('profile_view' + n, 0, 133, chr(0xE101 + i)) for i, n in enumerate(('', '_party', '_friend', '_friend_party'))),
     *(bitmap(f'profile_own_{n}', 24, 71, chr(0xE110 + n)) for n in range(len(BACKGROUNDS))), *(bitmap(f'profile_view_{n}', 24, 89, chr(0xE120 + n)) for n in range(len(BACKGROUNDS)))])
-write('shop_title', [bitmap('text_plain', 6, 6, *text_rows)])
+write('shop_title', [bitmap('text_plain', 6, TALL, *text_rows)])
 SERVER_TOPS = (24, 60, 96)
 server_cards = [f'{size}_{n}' for size in ('wide', 'narrow') for n in [f'{k}_{t}' for k in SERVER_KINDS if size == 'narrow' or k == 'lobby' for t in ('on', 'here', 'off')] + ['more']]
 write('shop_servers', [bitmap('servers', 0, 133, '\uE100'), bitmap('servers_staff', 0, 133, '\uE101')]
