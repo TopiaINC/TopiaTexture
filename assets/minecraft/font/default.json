@@ -663,6 +663,42 @@
     },
     {
       "type": "bitmap",
+      "file": "minecraft:clubtopia/titles/tag_back.png",
+      "ascent": 7,
+      "height": 7,
+      "chars": [
+        "\ueb95",
+        "\ueb96",
+        "\ueb97",
+        "\ueb98",
+        "\ueb99"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:clubtopia/titles/tag_text.png",
+      "ascent": 7,
+      "height": 7,
+      "chars": [
+        "\ueb9a",
+        "\ueb9b",
+        "\ueb9c",
+        "\ueb9d",
+        "\ueb9e"
+      ]
+    },
+    {
+      "type": "space",
+      "advances": {
+        "\ueb9f": -36,
+        "\ueba0": -48,
+        "\ueba1": -60,
+        "\ueba2": -42,
+        "\ueba3": -48
+      }
+    },
+    {
+      "type": "bitmap",
       "file": "minecraft:clubtopia/font/bubble/chat_1_left.png",
       "ascent": 9,
       "height": 13,
