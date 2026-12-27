@@ -108,7 +108,7 @@ def confetti(im):
         if C.F is not None: x, y = x + sway(2, 2, x * .13), int(y + 196 * C.F) % 196
         k = c(r.choice(col)); im.putpixel((max(0, min(BW - 1, x)), y), k)
         if n % 3 == 0: im.putpixel((max(0, min(BW - 1, x + 1)), y), k)
-def scene(full=False):
+def scene(full=False, things=True):
     """The picture, and the same without the trophy and things. Only x 96 to 256 is shown; nothing important crosses the folds at 128 and 224 in the lowest row."""
     C.BW, C.BH = S.BW, S.BH = W.W, W.H = BW, BH
     im = sky()
@@ -128,7 +128,7 @@ def scene(full=False):
         C.who(im, 'froggy', 272, 214 - hop(8)); C.who(im, 'star', 304, 213 - hop(6, .3), True); C.who(im, 'king', 336, 213 - hop(8, .5), True)
         for n, x in enumerate((262, 274, 286, 298, 310)): S.coin(im, x, 166 - round(6 * math.sin(math.pi * n / 4)) + sway(1, 4, n / 5))
     trophy(im, 72 + sway(1, 2, .25))
-    dice(im, 105, 206 - hop(4), 'ff4c78', 'b02c50', 5); S.box(im, 231, 207, 'ffc838', 'dd8f1e', 'ff4c98')
+    if things: dice(im, 105, 206 - hop(4), 'ff4c78', 'b02c50', 5); S.box(im, 231, 207, 'ffc838', 'dd8f1e', 'ff4c98')
     confetti(im)
     return im.convert('RGB'), back.convert('RGB')
 
@@ -136,7 +136,7 @@ def scene(full=False):
 DEEP = [[int(v) if v != '.' else None for v in r.split()] for r in ('. . . . 42 42 42 . . . .', '. . . 43 43 43 43 43 . . .', '42 42 43 43 44 44 44 43 43 42 42',
         '42 43 43 44 44 44 44 44 43 43 42', '42 43 43 44 44 44 44 44 43 43 42', '42 43 43 44 44 44 44 44 43 43 42', '42 43 43 43 44 44 44 43 43 43 42')]
 # Three versions with the same place and size, so the display on the server only needs another item: the deep middle (5 x 6 blocks), only the flat back wall in the shape of the round (the owner's choice), the whole wall
-KEEPS = {'games_wall': {(k, r) for r in range(1, 7) for k in range(3, 8)}, 'games_wall_round': {(k, r) for r in range(7) for k in range(11) if DEEP[r][k] == 44}, 'games_wall_full': {(k, r) for r in range(7) for k in range(11) if DEEP[r][k]}}
+KEEPS = {'games_wall': {(k, r) for r in range(1, 7) for k in range(3, 8)}, 'games_wall_round': {(k, r) for r in range(2, 7) for k in range(3, 8)}, 'games_wall_full': {(k, r) for r in range(7) for k in range(11) if DEEP[r][k]}}
 def sides(KEEP):
     """The faces between two blocks of different depth: (column, row of the deep block, towards which side the other one stands out)."""
     out = []
@@ -154,7 +154,7 @@ def layout(name):
     return keep, side, tiles, x0, y0, w, h, h + 32 * -(-len(tiles) // n), n
 def sheet(a):
     """The picture; below it the pieces for the sides of the steps: what is next to them, without the trophy and a bit darker."""
-    name, C.F = a; _, _, TILES, X0, Y0, SW, PH, SH, N = layout(name); im, back = scene(name.endswith('full')); o = Image.new('RGB', (SW, SH)); o.paste(im.crop((X0, Y0, X0 + SW, Y0 + PH)), (0, 0)); back = back.point(lambda v: round(v * .74))
+    name, C.F = a; _, _, TILES, X0, Y0, SW, PH, SH, N = layout(name); im, back = scene(name.endswith('full'), not name.endswith('round')); o = Image.new('RGB', (SW, SH)); o.paste(im.crop((X0, Y0, X0 + SW, Y0 + PH)), (0, 0)); back = back.point(lambda v: round(v * .74))
     for n, (k, r) in enumerate(TILES): o.paste(back.crop((k * 32, r * 32, k * 32 + 32, r * 32 + 32)), (n % N * 32, PH + n // N * 32))
     return o
 GAP, SCALE, POS = .02, 4, (-7.5, 11.5, 42.5)                       # in front of the blocks; the item display: size and place, yaw 180
@@ -165,7 +165,7 @@ def model(name):
     el = []; add = lambda lo, hi, face, q: el.append({'from': m(lo), 'to': m(hi), 'shade': False, 'light_emission': 15, 'faces': {face: {'uv': q, 'texture': '#0', 'tintindex': 0}}})
     for r in range(7):
         for k in range(11):
-            d = DEEP[r][k]
+            d = 44 if name.endswith('round') else DEEP[r][k]             # the corners of the round are stairs: the back wall shows through their steps
             if (k, r) not in KEEP: continue
             x, y = -3 - k, 14 - r; g = lambda a, b: GAP if (k + a, r + b) in {(i, j) for i, j, (p, q) in SIDES if (i + p, j + q) == (k, r)} else 0
             add((x - g(1, 0), y - g(0, 1), d - GAP), (x + 1 + g(-1, 0), y + 1 + g(0, -1), d - GAP), 'north', uv(k * 32 - X0, r * 32 - Y0, k * 32 + 32 - X0, r * 32 + 32 - Y0))
