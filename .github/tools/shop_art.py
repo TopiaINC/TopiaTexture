@@ -140,7 +140,7 @@ def list_panel(title):
         d.line((160 - i, 27 + i, 161 + i, 27 + i), WHITE); d.line((160 - i, 108 - i, 161 + i, 108 - i), WHITE)
     d.line((157, 31, 164, 31), NAVY); d.line((160, 109, 161, 109), NAVY)
     return im, d
-for name, title in (('hats', 'HATS'), ('items', 'ITEMS'), ('titles', 'TITLES')):
+for name, title in (('hats', 'HATS'), ('items', 'ITEMS'), ('titles', 'BADGES')):
     im, d = list_panel(title); flat_plate(d, 27, 86); flat_plate(d, 89, 148); im.save(TEX + f'list_{name}.png')
 im, d = list_panel('MY LISTINGS'); flat_plate(d, 27, 148); im.save(TEX + 'listings.png')
 
@@ -419,7 +419,7 @@ y = goods_tile(im, 24, 58, LIME, 'HATS')
 on(im, 'felt', 102, y - 11); on(im, 'king', 126, y - 10); on(im, 'cone', 148, y - 13)
 y = goods_tile(im, 60, 94, LILAC, 'ITEMS')
 on(im, 'plush', 104, y - 13); saber(im, 123, y - 1); on(im, 'mug', 149, y - 12)
-y = goods_tile(im, 96, 129, AMBER, 'TITLES')
+y = goods_tile(im, 96, 129, AMBER, 'BADGES')
 banner(im, 106, y - 11, 'heart', W.BLUE); banner(im, 128, y - 11, 'bolt', W.VIOLET); banner(im, 149, y - 11, 'clover', W.RED)
 im.save(TEX + 'market.png')
 
