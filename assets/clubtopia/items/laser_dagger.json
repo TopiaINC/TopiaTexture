@@ -1,6 +1,12 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "clubtopia:item/saber_blue"
+    "model": "clubtopia:item/laser_dagger",
+    "tints": [
+      {
+        "type": "minecraft:constant",
+        "value": 16645885
+      }
+    ]
   }
 }
