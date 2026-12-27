@@ -64,13 +64,13 @@ BADGES = [
 # The Laser Tag teams, the last four places of badges.png (\uEC5C-\uEC5F, LaserTagTeam in TopiaCore). Chat and tab list only: nobody owns one, so no item.
 TEAMS = [
  ('ruby', dict(w='ffffff', a='ffc8c0', b='ff8494', c='f83c5c', d='c81c4c', e='8c1044', f='500c34'), """
-  ..babbbccc.. .awbbaaccdd. awbbaaaaccdd aabaaaaaacdd ccccwbcceeee .cccwbccede. ..ccabccee.. ...cbbcee... ...ccbcee... ....cbce.... .....ce..... ............"""),
+  ............ ..bbbaaccc.. .awbaaaaccd. awbaaaaaacdd bbbbbbbccccd cccwbbcccdee .ccwbbcccde. ..cbbbccde.. ...cbbcce... ....bbce.... .....ce..... ............"""),
  ('lapis', dict(w='ffffff', a='b8ecff', b='6cb0ff', c='3c74f4', d='2448c4', e='1c2c8c', f='141c58', y='ffd048'), """
   .....bc..... ...aaabcc... .aaaabbcccc. baaawwbccccd bbbbwbbccydd bbbbbbbcyydd bbbbbccyyddd bbbcccyycddd beecccyccffd .eeeecccfff. ...eeefff... .....ef....."""),
  ('emerald', dict(w='ffffff', a='dcffb8', b='84f088', c='34c868', d='149058', e='0c6050', f='0c3c3c'), """
   .abbbbbbbbc. abbbbbbbbccd bbccccccccdd bbcaaaaabcdd bbcawwabbcdd bbcawabbbcdd bbcaabbbbcdd bbcabbbbwcdd bbcbbbbbbcdd bccdddddddde cdddddddddee .deeeeeeeee."""),
  ('amethyst', dict(w='ffffff', a='ffd4fc', b='e09cff', c='b064f8', d='7c38d0', e='50209c', f='2c1460'), """
-  .....wa..... ....wabd.... ....abcd.... .a..wbcd..b. wab.wbcd.bcd abddwbcebcde abcdwbcebcde abcdabcebcde abcdabcebcde .bcdabcebcd. .ccdbccecde. ..eeffffee.."""),
+  .....aa..... ....aabb.... ...aabbcc... ..waabbccd.. .waaabbcccd. waaaabbccccd wbaaabbcccde bbbaabbccdde .bbbabbcdde. ..bbbbbdde.. ...cccdde... ....ccde...."""),
 ]
 TITLES = 'assets/minecraft/textures/clubtopia/titles/'
 def disco():
