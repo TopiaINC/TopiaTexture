@@ -681,6 +681,33 @@
     },
     {
       "type": "bitmap",
+      "file": "minecraft:clubtopia/titles/badges.png",
+      "ascent": 7,
+      "height": 7,
+      "chars": [
+        "\uec40\uec41\uec42\uec43\uec44\uec45\uec46\uec47\uec48\uec49\uec4a\uec4b\uec4c\uec4d\uec4e\uec4f"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:clubtopia/titles/title_cells.png",
+      "ascent": 7,
+      "height": 7,
+      "chars": [
+        "\ueba8\ueba9\uebaa\uebab\uebac\uebad\uebae\uebaf\uebb0\uebb1\uebb2\uebb3\uebb4\uebb5\uebb6\uebb7\uebb8\uebb9\uebba\uebbb\uebbc\uebbd\uebbe\uebbf\uebc0\uebc1\uebc2\uebc3\uebc4"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:clubtopia/titles/title_letters.png",
+      "ascent": 7,
+      "height": 7,
+      "chars": [
+        "\uebc5\uebc6\uebc7\uebc8\uebc9\uebca\uebcb\uebcc\uebcd\uebce\uebcf\uebd0\uebd1\uebd2\uebd3\uebd4\uebd5\uebd6\uebd7\uebd8\uebd9\uebda\uebdb\uebdc\uebdd\uebde"
+      ]
+    },
+    {
+      "type": "bitmap",
       "file": "minecraft:clubtopia/titles/tag_back.png",
       "ascent": 7,
       "height": 7,
@@ -714,7 +741,10 @@
         "\ueba2": -42,
         "\ueba3": -48,
         "\ueba4": -207,
-        "\ueba5": 187
+        "\ueba5": 187,
+        "\uebdf": 6,
+        "\uebe0": -6,
+        "\uebe1": -3
       }
     },
     {
