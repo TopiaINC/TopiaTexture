@@ -472,26 +472,31 @@ def bare_head(im, x, y, who):
     """Only the head, 17 x 14."""
     q = LOOKS[who]; h, skin = q['hair'], SKINS[q['skin']]; L = W.Layer()
     L.rows(x, y, HEADS[who], dict(s=h[0], S=h[1], h=h[2], H=h[3], L=W.mix(h[3], W.c('ffffff'), .4), d=skin[1], f=skin[2], g=skin[1], K=INKY)); W.put(im, L.ink(INKY))
-def friends_scene():
-    """Two friends jump towards each other and wave. 87 x 84."""
-    im = sky(87, 84, 130)
-    ringed(im, 14, 23, 6, FIRE); ringed(im, 72, 25, 7, OCEAN); ringed(im, 43, 30, 3, MINTY, False)
-    platform(im, 4, 82, 71, BERRY, 5, (18, 68), 84)
-    player(im, 1, 70, 'phones', ((17, 27), (12, 28), (10, 31)), ((27, 27), (32, 23), (35, 16)), STRIDE)
-    player(im, 38, 70, 'astro', ((17, 27), (12, 29), (11, 32)), ((27, 27), (32, 23), (35, 16)), STRIDE, True)
-    return im.crop((0, 0, 87, 84))
-im, d = window('PHONE')
-tile(im, 8, 24, 96, 112, ORBIT); im.paste(friends_scene(), (9, 26))
-text(im, 53 - width('FRIENDS') // 2, 29, 'FRIENDS', WHITE, '#0c1a48')
-button(im, 8, 114, 96, 129, GREY, 'SETTINGS')
-y = goods_tile(im, 24, 58, PINK, 'PARTY')
-on(im, 'gift', 103, y - 11); on(im, 'cone', 125, y - 13); on(im, 'cake', 144, y - 11)
-y = goods_tile(im, 60, 94, SKYBLUE, 'GAMES')
-mark(im, 103, y - 13, 'x'); on(im, 'pad', 121, y - 11); mark(im, 149, y - 13, 'o')
-y = goods_tile(im, 96, 129, LIME, 'PROFILE')
-bare_head(im, 104, y - 10, 'keeper'); plate(im, 125, y - 14, 162, y - 1); d = ImageDraw.Draw(im)
-rect(d, 129, y - 10, 147, y - 9, WHITE); rect(d, 129, y - 7, 141, y - 6, STEEL); sprite(im, 151, y - 11, ICONS['heart'][0], {'o': BLACK, **ICONS['heart'][1]})
-im.save(TEX + 'phone.png')
+def friends_scene(h):
+    """Two friends jump towards each other and wave. 87 wide, 84 or 66 high."""
+    im = sky(87, h, 130); low = h < 84
+    if low: ringed(im, 7, 19, 3.6, FIRE); ringed(im, 80, 17, 3.6, OCEAN); ringed(im, 43, 19, 2.6, MINTY, False)
+    else: ringed(im, 14, 23, 6, FIRE); ringed(im, 72, 25, 7, OCEAN); ringed(im, 43, 30, 3, MINTY, False)
+    floor = 54 if low else 71
+    platform(im, 4, 82, floor, BERRY, 5, (18, 68), h)
+    player(im, 1, floor - 1, 'phones', ((17, 27), (12, 28), (10, 31)), ((27, 27), (32, 23), (35, 16)), STRIDE)
+    player(im, 38, floor - 1, 'astro', ((17, 27), (12, 29), (11, 32)), ((27, 27), (32, 23), (35, 16)), STRIDE, True)
+    return im.crop((0, 0, 87, h))
+# phone.png is for servers whose plugin has no server menu yet; remove it when none is left
+for name, h in (('phone', 84), ('phone_servers', 66)):
+    im, d = window('PHONE')
+    tile(im, 8, 24, 96, h + 28, ORBIT); im.paste(friends_scene(h), (9, 26))
+    text(im, 53 - width('FRIENDS') // 2, 29, 'FRIENDS', WHITE, '#0c1a48')
+    if h < 84: button(im, 8, 96, 96, 112, SKYBLUE, 'SERVERS'); ringed(im, 19, 103, 3.6, FIRE); ringed(im, 86, 103, 3.6, BERRY)
+    button(im, 8, 114, 96, 129, GREY, 'SETTINGS')
+    y = goods_tile(im, 24, 58, PINK, 'PARTY')
+    on(im, 'gift', 103, y - 11); on(im, 'cone', 125, y - 13); on(im, 'cake', 144, y - 11)
+    y = goods_tile(im, 60, 94, SKYBLUE, 'GAMES')
+    mark(im, 103, y - 13, 'x'); on(im, 'pad', 121, y - 11); mark(im, 149, y - 13, 'o')
+    y = goods_tile(im, 96, 129, LIME, 'PROFILE')
+    bare_head(im, 104, y - 10, 'keeper'); plate(im, 125, y - 14, 162, y - 1); d = ImageDraw.Draw(im)
+    rect(d, 129, y - 10, 147, y - 9, WHITE); rect(d, 129, y - 7, 141, y - 6, STEEL); sprite(im, 151, y - 11, ICONS['heart'][0], {'o': BLACK, **ICONS['heart'][1]})
+    im.save(TEX + f'{name}.png')
 
 # -- trade: both faces and the scene in the first two rows, 4 x 4 slots each, accept and cancel between them
 def trade_scene():
@@ -592,7 +597,7 @@ write('shop', [bitmap('list_hats', 0, 133, '\uE100'), bitmap('list_items', 0, 13
     *(bitmap(f'card_{name}', 23 + 18 * r, 19, chr(0xE110 + 4 * r + n)) for n, name in enumerate(('hats', 'items', 'titles', 'own')) for r in range(ROWS)),
     *(bitmap('handle', 35 + round(i * 57 / 14), 9, chr(0xE170 + i)) for i in range(15)),
     bitmap('back', 114, 15, '\uE102'), bitmap('buy_off', 95, 16, '\uE104'),
-    bitmap('market', 0, 133, '\uE140'), bitmap('phone', 0, 133, '\uE143'), bitmap('sell', 0, 133, '\uE141'), bitmap('sell_off', 113, 17, '\uE145')])
+    bitmap('market', 0, 133, '\uE140'), bitmap('phone', 0, 133, '\uE143'), bitmap('phone_servers', 0, 133, '\uE144'), bitmap('sell', 0, 133, '\uE141'), bitmap('sell_off', 113, 17, '\uE145')])
 SERVER_TOPS = (24, 60, 96)
 server_cards = [f'{size}_{n}' for size in ('wide', 'narrow') for n in [f'{k}_{t}' for k in SERVER_KINDS if size == 'narrow' or k == 'lobby' for t in ('on', 'here', 'off')] + ['more']]
 write('shop_servers', [bitmap('servers', 0, 133, '\uE100'), bitmap('servers_staff', 0, 133, '\uE101')]
