@@ -663,6 +663,24 @@
     },
     {
       "type": "bitmap",
+      "file": "minecraft:clubtopia/images/inventory/left.png",
+      "ascent": 13,
+      "height": 166,
+      "chars": [
+        "\ueba6"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:clubtopia/images/inventory/right.png",
+      "ascent": 13,
+      "height": 166,
+      "chars": [
+        "\ueba7"
+      ]
+    },
+    {
+      "type": "bitmap",
       "file": "minecraft:clubtopia/titles/tag_back.png",
       "ascent": 7,
       "height": 7,
@@ -694,7 +712,9 @@
         "\ueba0": -48,
         "\ueba1": -60,
         "\ueba2": -42,
-        "\ueba3": -48
+        "\ueba3": -48,
+        "\ueba4": -207,
+        "\ueba5": 187
       }
     },
     {
