@@ -26,6 +26,7 @@ add('mage', E.SIDE, '9ca4d0 c4ccec e8ecff ffffff', 'tan', '2c1870 5030b8 8060f0 
 add('winter', E.SPIKES, '3c1c14 6c3420 a05430 d08850', 'brown', '0c5470 1890b0 48d0e4 ffffff 28204c 483c80', '0c5470 1890b0 48d0e4', '28204c 483c80 6858a8', 'b83040 f05060 ff9890', beanie, ('wave', 'smile'))
 ISLAND, HOT = S.part(W.island), S.part(W.hot_air, 60, 60, 11)
 W.W, W.H = BW, BH
+LOW = 50                                       # fireworks stay above this row
 F = None                                       # moment in the loop, 0..1; None is the still picture
 def wave(k=1, at=0): return 0 if F is None else math.sin(2 * math.pi * (k * F + at))
 def sway(n, k=1, at=0): return round(n * wave(k, at))
@@ -101,7 +102,7 @@ def city(im, y, seed, ramp, lit, lo=14, hi=30, x0=0, x1=BW, dens=.6):
             for i in range(1, w // 2): L.rect(x + i, t - i, e - i, t - i, q[2 if i % 2 else 1])
         for yy in range(t + 3, y - 2, 5):
             for xx in range(x + 2, e - 3, 4):
-                lamp = r.random() < dens; L.rect(xx, yy, xx + 1, yy + 2, c(r.choice(lit)) if lamp and (W.h(xx, yy, seed) < .85 or on(1, W.h(yy, xx, seed), .6)) else q[0])
+                lamp = r.choice(lit) if r.random() < dens else None; L.rect(xx, yy, xx + 1, yy + 2, c(lamp) if lamp and (W.h(xx, yy, seed) < .85 or on(1, W.h(yy, xx, seed), .6)) else q[0])   # draw the colour first, or the towers change with the moment
         x += w
     W.put(im, L)
 def planet(im, x, y, r, rows, ring=None):
@@ -117,7 +118,7 @@ def fireworks(im, x, y, r, col, at=0, k=2):
     """Goes up, bursts, falls and fades, k times in the loop; the still picture shows it open."""
     p = im.load(); col = c(col); t = None if F is None else (k * F + at) % 1
     def dot(i, j, q, a=1):
-        if 4 <= i < BW - 4 and 4 <= j < 50: p[i, j] = mix(p[i, j], q, a)
+        if 4 <= i < BW - 4 and 4 <= j < LOW: p[i, j] = mix(p[i, j], q, a)
     if t is not None and t < .22:
         j = round(y + 30 * (1 - t / .22) ** 1.6)
         for n in range(6): dot(x + (n % 2 if n > 2 else 0), j + n, mix(WHITE, col, n / 6), 1 - n * .15)

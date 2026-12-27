@@ -14,7 +14,7 @@ import random
 import sys
 from pathlib import Path
 
-from PIL import Image, ImageDraw
+from PIL import Image, ImageChops, ImageDraw
 
 W, H = 252, 180
 OUT_FILE = Path(__file__).resolve().parents[2] / "assets/minecraft/textures/clubtopia/images/signs/shop_backdrop.png"
@@ -111,12 +111,14 @@ class Layer:
                     self.px(x, y, ramp[sum(s > k for k in cut)])
 
     def ink(self, col=INK):
-        src = self.im.copy().load()
-        for y in range(H):
-            for x in range(W):
-                if not src[x, y][3] and any(0 <= i < W and 0 <= j < H and src[i, j][3]
-                                            for i, j in ((x + 1, y), (x - 1, y), (x, y + 1), (x, y - 1))):
-                    self.p[x, y] = col
+        """An outline: every clear pixel beside a drawn one (not diagonally)."""
+        solid = self.im.getchannel("A").point(lambda v: 255 if v else 0)
+        near = Image.new("L", (W, H))
+        for d in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+            t = Image.new("L", (W, H))
+            t.paste(solid, d)
+            near = ImageChops.lighter(near, t)
+        self.im.paste(col, (0, 0, W, H), ImageChops.subtract(near, solid))
         return self
 
 
