@@ -742,7 +742,7 @@ def party_scene():
     return im.crop((0, 0, 158, 69))
 def game_card(colours, start, off, goods):
     """As wide as the panel: a plate for the name on the left, the game on the right."""
-    im, d = new(160, 35); tile(im, 0, 0, 159, 34, colours); s = sky(156, 30, start); goods(s)
+    im, d = new(160, 35); tile(im, 0, 0, 159, 34, colours); s = sky(156, 30, start); goods(s); s = s.crop((0, 0, 156, 30))
     if off:
         grey = s.convert('L').point(lambda v: 24 + v * 5 // 12); s = Image.merge('RGBA', (grey, grey, grey.point(lambda v: min(255, v + 14)), s.getchannel('A')))
     im.paste(s, (2, 2)); d = ImageDraw.Draw(im); rect(d, 5, 5, 89, 28, BLACK); rect(d, 6, 6, 88, 27, PLATE); rect(d, 6, 27, 88, 27, NAVY_D); return im
