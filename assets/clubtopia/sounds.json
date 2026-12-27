@@ -89,11 +89,6 @@
       "clubtopia:draw"
     ]
   },
-  "win": {
-    "sounds": [
-      "clubtopia:win"
-    ]
-  },
   "lose": {
     "sounds": [
       "clubtopia:lose"
