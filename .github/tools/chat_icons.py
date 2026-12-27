@@ -46,24 +46,27 @@ def bubble(im, x, y, w, h, tail):
 
 def welcome():                                                       # the star with the balloon, in front of the evening sky
     im = sky('24104c 3c1878 6428a8 9c3cd0 dc64dc', ((3, 4), (9, 2), (2, 11), (14, 6))); who(im, 'star', 5, 11); return im
-RING = ['..llllllllll..', '.lmmmmmmmmmmo.', 'lmmmoooooommmo', 'lmmo......lmmo', 'lmmo......lmmo', 'lmmo......lmmo', 'lmmo......lmmo', 'lmmo......lmmo', 'lmmmllllllmmmo', '.lmmmmmmmmmmo.', '..oooooooooo..']
-def link():                                                          # two links of a chain in a speech bubble
-    im = sky('20247c 3038a8 444cd0 5c68f0 7c8cff', ((2, 28), (29, 28), (25, 30))); bubble(im, 2, 2, 28, 22, 6)
-    def ring(x, y, o, m, l):
-        L = W.Layer(); L.rows(x, y, RING, dict(o=c(o), m=c(m), l=c(l))); L.ink(INK); return L.im
-    a, b = ring(4, 3, '3c44c0', '5c68f0', '9cacff'), ring(14, 11, 'b02478', 'f04ca8', 'ff9cd8')
-    im.alpha_composite(a); im.alpha_composite(b); q = (12, 11, 17, 16); im.alpha_composite(a.crop(q), q[:2])     # there the blue one lies on top
+def link():                                                          # our Discord robot with its headset, the same one as on the website
+    im = sky('140c48 28187c 4c2cb4 8050e0 c090ff', ((3, 5), (9, 9), (5, 14), (28, 14)))
+    col = dict(b=c('5f6bf5'), B=c('8c98ff'), d=c('3b43b8'), s=c('15152c'), S=c('2c2c58'), e=c('9ff3ff'), o=c('ff8cc8'), w=c('ffffff'), v=c('b4b8e0'), p=c('f0418f'), P=c('ff84bc'), q=c('a82060'), g=c('ffc83c'), G=c('d98a1e'))
+    put(im, lambda L: (L.rect(9, 28, 22, 31, col['b']), L.rect(9, 28, 22, 28, col['d']), L.rect(5, 29, 7, 31, col['b']), L.rect(24, 29, 26, 31, col['b']), L.rows(14, 29, ['.gg.', 'gggg', '.gg.'], col)))
+    put(im, lambda L: (L.rect(15, 8, 16, 10, col['d']), L.rows(12, 1, ['...gg...', '...gg...', 'gggggggg', '.ggggGG.', '..gggG..', '.ggGGgG.', '.gG..GG.'], col)))
+    put(im, lambda L: (L.rect(6, 10, 25, 11, col['w']), L.rect(6, 12, 25, 12, col['v']), L.rect(5, 11, 6, 16, col['v']), L.rect(25, 11, 26, 16, col['v'])))
+    put(im, lambda L: L.rows(7, 13, ['.BBBBBBBBBBBBBBBB.', 'BbbbbbbbbbbbbbbbbB', 'bbssssssssssssssbb', 'bsSSSSSSSSSSSSSSsb', 'bssssssssssssss' + 'ssb', 'bssseesssssseesssb', 'bssseesssssseesssb', 'bssseesssssseesssb', 'bsssssssssssss' + 'sssb', 'bssosssessesssossb', 'bsssssseeeessssssb', 'bbssssssssssssssbb', 'dbbbbbbbbbbbbbbbbd', '.dddddddddddddddd.'], col))
+    cup = ['.PP.', 'PwwP', 'PwwP', 'pwwp', 'pwwp', 'pppp', '.qq.']
+    put(im, lambda L: (L.rows(3, 16, cup, col), L.rows(25, 16, cup, col)))
+    put(im, lambda L: (L.rect(4, 24, 4, 26, col['v']), L.rect(5, 26, 8, 26, col['v']), L.rect(9, 25, 11, 27, col['p']), L.px(9, 25, col['P'])))
     return im
 def earn():                                                          # two players side by side, coins raining on them
     im = sky('0c3c50 0c6470 109488 30c898 90f0a8'); who(im, 'climber', 1, 17, people=CALM); who(im, 'dj', 17, 17, True, CALM)
     for x, y in ((3, 2), (13, 5), (24, 1)): coin(im, x, y)
     return im
-def balance():                                                       # a wallet with our coin sticking out
-    im = sky('501c0c 84300c b8500c e87c14 ffb03c', ((3, 4), (28, 3), (26, 9))); coin(im, 9, 3, COIN)
-    def wallet(L):
-        L.rect(4, 13, 27, 28, c('7c40d0')); L.rect(3, 14, 28, 27, c('7c40d0')); L.rect(4, 13, 27, 13, c('b888ff')); L.rect(3, 14, 28, 14, c('9c60ec')); L.rect(3, 27, 28, 27, c('5428a0')); L.rect(4, 28, 27, 28, c('5428a0'))
-        for x in range(5, 27, 3): L.rect(x, 16, x + 1, 16, c('c8a0ff')); L.rect(x, 25, x + 1, 25, c('c8a0ff'))
-    put(im, wallet); put(im, lambda L: (L.rect(20, 18, 28, 23, c('5428a0')), L.rect(20, 18, 28, 18, c('9c60ec')), L.rect(22, 20, 23, 21, c('ffc838')), L.px(22, 20, c('fff09a')))); return im
+PIG = ['....PP.......PP......', '...PppP.....PppP.....', '...PppPPPPPPPppP.....', '...PpPPPPPPPPPpPP....', '..PPPPPPPPPPPPPPPPP..', '.PPPPPPPPPPPPPPPPPPP.', '.PPKPPPPPPKPPPPPPPPPt', '.PPKPPPPPPKPPPPPPPPPt', '.cPPrrrrrrPPcPPPPPPt.', '.cPrRRRRRRrPcPPPPPPP.', '.PPrRnRRnRrPPPPPPPPP.', '.PPrRnRRnRrPPPPPPPPp.', '.pPPrrrrrrPPPPPPPPPp.', '..pPPPPPPPPPPPPPPPp..', '..ppppppppppppppppp..', '...ppp..ppp..ppp.....', '...ddd..ddd..ddd.....']
+def balance():                                                       # a piggy bank, our coin on its way in
+    im = sky('10205c 183c94 2468c8 48a0ec a0dcff', ((3, 4), (28, 6), (4, 12), (25, 12)))
+    coin(im, 11, 1, COIN)
+    put(im, lambda L: L.rows(5, 13, PIG, dict(P=c('ff9ccc'), p=c('e0609c'), d=c('983468'), r=c('e0609c'), R=c('ffc4e0'), n=c('983468'), c=c('ff6cac'), t=c('e0609c'), K=INK)))
+    return im
 HEART = ['.rr.rr.', 'rwrrrrr', 'rrrrrrd', '.rrrrd.', '..rrd..', '...d...']
 def heart(im, x, y): put(im, lambda L: L.rows(x, y, HEART, dict(r=c('ff4c78'), w=c('ffd0dc'), d=c('c02450'))))
 def friend():                                                        # two friends and a heart
