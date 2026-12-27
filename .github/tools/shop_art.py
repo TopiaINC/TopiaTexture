@@ -633,7 +633,7 @@ def bg_orbit(im, w, h, cx, f):
     if w > 100: ringed(im, cx + a - 12, f - 12, 4, BERRY)
     platform(im, cx - 36, cx + 36, f, BERRY, 5, (cx - 22, cx + 22), h)
 def bg_moon(im, w, h, cx, f):
-    r = 10 if w > 100 else 8; ex = cx + (50 if w > 100 else 29); L = W.Layer(); L.ball(ex, f - 32, r, r, OCEAN)
+    r = 10 if w > 100 else 8; ex = cx + (62 if w > 100 else 29); L = W.Layer(); L.ball(ex, f - 32, r, r, OCEAN)
     for a, b, n in ((-5, -4, 5), (-6, -3, 6), (-4, -2, 4), (1, 1, 5), (2, 2, 4), (-3, 5, 4)): L.rect(ex + a, f - 32 + b, ex + a + n, f - 32 + b, MINTY[2])
     W.put(im, L.ink(INKY)); ground(im, w, h, f, W.cs('6c7298 93a4c0 c0cbdc eef2fc'), 2, 1.2)
     x = cx - (44 if w > 100 else 28); L = W.Layer(); L.rect(x, f - 22, x + 1, f + 3, W.c('c4c8dc')); L.rect(x + 2, f - 22, x + 12, f - 15, W.PINK[2]); L.rect(x + 2, f - 22, x + 12, f - 22, W.PINK[3]); L.rect(x + 2, f - 15, x + 12, f - 15, W.PINK[1])
@@ -666,7 +666,7 @@ def bg_station(im, w, h, cx, f):
         rect(d, 0, y + 6, w, y + 6, SLATE_[0])
         for x in range(j % 2 * 9 - 4, w, 18): rect(d, x, y, x, y + 6, SLATE_[0]); rect(d, x + 1, y, x + 16, y, SLATE_[2])
 def bg_garden(im, w, h, cx, f):
-    ringed(im, cx + (46 if w > 100 else 28), f - 36, 5, BERRY)
+    ringed(im, cx + (60 if w > 100 else 28), f - 36, 5, BERRY)
     for a, n, q in ((-32, 20, BERRY), (31, 14, FIRE)) if w < 100 else ((-64, 24, BERRY), (-42, 13, FIRE), (40, 17, OCEAN), (63, 26, BERRY)): mushroom(im, cx + a, f + 4, n, q)
     ground(im, w, h, f, W.cs('14645c 1c8a5c 48b854 a4e464'), 2, 3.1)
 def bg_party(im, w, h, cx, f):
@@ -682,8 +682,8 @@ def bg_party(im, w, h, cx, f):
     for a in (-1, 1):
         x = cx + a * (62 if w > 100 else 33); L = W.Layer(); L.rect(x - 7, f - 24, x + 7, f - 2, SLATE[0]); L.rect(x - 7, f - 24, x + 7, f - 24, SLATE[2]); L.ball(x, f - 9, 5, 5, SLATE); L.ball(x, f - 9, 2, 2, W.PINK); L.ball(x, f - 19, 3, 3, SLATE); W.put(im, L.ink(INKY))
 def bg_desert(im, w, h, cx, f):
-    L = W.Layer(); a = 44 if w > 100 else 26
-    L.ball(cx + a, f - 33, 8, 8, W.cs('f8a040 ffc858 ffe890 fff8d0')); L.ball(cx + a - 17, f - 41, 3, 3, W.cs('f8a040 ffc858 ffe890 fff8d0')); W.put(im, L)
+    L = W.Layer(); a, b, e = (64, 46, 24) if w > 100 else (26, 9, 41)
+    L.ball(cx + a, f - 33, 8, 8, W.cs('f8a040 ffc858 ffe890 fff8d0')); L.ball(cx + b, f - e, 3, 3, W.cs('f8a040 ffc858 ffe890 fff8d0')); W.put(im, L)
     ground(im, w, h, f - 8, W.cs('b0502c d0743c e8984c f8b868'), 4, 5.3, False)
     for a, n in ((-31, 24),) if w < 100 else ((-56, 26), (62, 19)): cactus(im, cx + a, f + 5, n)
     ground(im, w, h, f, W.cs('c87038 e89848 f8c068 ffe49c'), 2, .9)
