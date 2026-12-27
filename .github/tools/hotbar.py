@@ -10,7 +10,7 @@ import os
 from PIL import Image
 OUT = 'assets/minecraft/textures/gui/sprites/hud/'
 rgb = lambda s, a=255: tuple(bytes.fromhex(s)) + (a,)
-INK, RIM, UPPER, LOWER, SHADE, ACCENT = map(rgb, ('150c28', '5f4f9c', '43377a', '352a64', '251c48', 'a68cf0'))
+INK, RIM, UPPER, LOWER, SHADE, ACCENT = map(rgb, ('150c28', '5f4f9c', '43377a', '352a64', '251c48', '7867b8'))
 ROUND = (1,)                                          # how far each row is cut in at a rounded corner
 def cut(x, y, w, h, steps):
     """Outside of a w x h box whose corners are cut in by steps."""
@@ -28,7 +28,7 @@ def bar(slots):
             elif u in (1, 19) or y in (1, 18): c = RIM
             else: c = UPPER if y < 10 else LOWER
             p[x, y + 1] = c
-    for x, y in [(3, 1), (4, 1), (5, 1), (6, 1), (2, 2), (1, 3), (1, 4), (1, 5), (1, 6), (3, 18), (4, 18), (5, 18), (6, 18), (2, 17), (1, 16), (1, 15), (1, 14), (1, 13)]:
+    for x, y in [(3, 1), (4, 1), (2, 2), (1, 3), (1, 4), (3, 18), (4, 18), (2, 17), (1, 16), (1, 15)]:
         p[x, y + 1] = p[w - 1 - x, y + 1] = ACCENT     # the corners at both ends
     return im
 def offhand(left):
