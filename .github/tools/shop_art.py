@@ -535,6 +535,43 @@ def trade_state(name, ready, title=None):
 trade_state('trade', ()); trade_state('trade_left', FACE_X[:1]); trade_state('trade_right', FACE_X[1:])
 for n in (1, 2, 3): trade_state(f'trade_in_{n}', FACE_X, f'TRADING IN {n}')
 
+# -- server selector: cards of two rows, a player beside the plate the plugin writes on.
+# Players see wide cards with the lobbies; staff see narrower ones and three tabs.
+def server_card(w, who, start, ramp, colours, off=False):
+    im, d = new(w, 35); tile(im, 0, 0, w - 1, 34, colours); wide = w > 120; right = 66 if wide else 27
+    scene = sky(w - 4, 30, start)
+    if wide: ringed(scene, w - 60, 12, 5, OCEAN if ramp is not OCEAN else FIRE); ringed(scene, w - 13, 21, 3, MINTY, False)
+    # down to the waist, so the head fits
+    player(scene, w - 57 if wide else 66, 37, who, ((17, 27), (12, 28), (10, 31)), ((27, 27), (32, 23), (35, 16)) if wide else ((27, 27), (30, 30), (30, 33)), STAND)
+    scene = scene.crop((0, 0, w - 4, 30))
+    if off:
+        grey = scene.convert('L').point(lambda v: 24 + v * 5 // 12); scene = Image.merge('RGBA', (grey, grey, grey.point(lambda v: min(255, v + 14)), scene.getchannel('A')))
+    im.paste(scene, (2, 2)); d = ImageDraw.Draw(im); e = w - right - 5
+    rect(d, 5, 5, e, 28, BLACK); rect(d, 6, 6, e - 1, 27, PLATE); rect(d, 6, 27, e - 1, 27, NAVY_D)
+    return im
+SERVER_KINDS = {'lobby': ('phones', 130, OCEAN, SKYBLUE), 'game': ('astro', 40, BERRY, PINK), 'dev': ('keeper', 90, FIRE, AMBER)}
+for size, w in (('wide', 160), ('narrow', 106)):
+    for kind, (who, start, ramp, colours) in SERVER_KINDS.items():
+        if size == 'wide' and kind != 'lobby': continue
+        for state, c in (('on', colours), ('here', GREEN), ('off', GREY)): server_card(w, who, start, ramp, c, state == 'off').save(TEX + f'server_{size}_{kind}_{state}.png')
+    im, d = new(w, 35); tile(im, 0, 0, w - 1, 34, GREY); rect(d, 5, 5, w - 6, 28, BLACK); rect(d, 6, 6, w - 7, 27, PLATE); im.save(TEX + f'server_{size}_more.png')
+def server_tab(im, y0, y1, colours, label):
+    tile(im, 116, y0, 167, y1, colours); d = ImageDraw.Draw(im)
+    for y in range(y0 + 9, y1 - 2):
+        for x in range(119, 166):
+            r = abs(x // 2 * 2 - 142) ** 2 * .4 + ((y - y0) // 2 * 2 - 22) ** 2
+            if r < 70: d.point((x, y), colours[6])
+            elif r < 190: d.point((x, y), colours[5])
+    shelf(d, 119, 164, y1 - 7); text(im, 142 - width(label) // 2, y0 + 4, label, WHITE, colours[3]); return y1 - 7
+im, d = window('SERVERS'); im.save(TEX + 'servers.png')
+im, d = window('SERVERS')
+y = server_tab(im, 24, 58, SKYBLUE, 'LOBBIES'); ringed(im, 142, y - 7, 5, FIRE)
+y = server_tab(im, 60, 94, PINK, 'GAMES'); on(im, 'pad', 131, y - 11)
+y = server_tab(im, 96, 129, AMBER, 'DEV'); cargo(im, 123, y - 9, 20, 9, SLATE); cargo(im, 146, y - 11, 13, 11, OCEAN)
+im.save(TEX + 'servers_staff.png')
+im, d = new(52, 35)                                          # laid over the chosen tab
+rect(d, 0, 0, 51, 34, WHITE); rect(d, 1, 1, 50, 33, BLACK); rect(d, 2, 2, 49, 32, (0, 0, 0, 0)); im.save(TEX + 'server_tab.png')
+
 # -- text sheet: white, tinted by the component's colour, with a see-through shadow that suits any tile
 chars = list(GLYPHS); COLS = 8
 while len(chars) % COLS: chars.append('\0')
@@ -556,6 +593,12 @@ write('shop', [bitmap('list_hats', 0, 133, '\uE100'), bitmap('list_items', 0, 13
     *(bitmap('handle', 35 + round(i * 57 / 14), 9, chr(0xE170 + i)) for i in range(15)),
     bitmap('back', 114, 15, '\uE102'), bitmap('buy_off', 95, 16, '\uE104'),
     bitmap('market', 0, 133, '\uE140'), bitmap('phone', 0, 133, '\uE143'), bitmap('sell', 0, 133, '\uE141'), bitmap('sell_off', 113, 17, '\uE145')])
-for y in (30, 48, 66, 82, 84, 102, 118):
+SERVER_TOPS = (24, 60, 96)
+server_cards = [f'{size}_{n}' for size in ('wide', 'narrow') for n in [f'{k}_{t}' for k in SERVER_KINDS if size == 'narrow' or k == 'lobby' for t in ('on', 'here', 'off')] + ['more']]
+write('shop_servers', [bitmap('servers', 0, 133, '\uE100'), bitmap('servers_staff', 0, 133, '\uE101')]
+    + [bitmap('server_tab', y, 35, chr(0xE102 + r)) for r, y in enumerate(SERVER_TOPS)]
+    + [bitmap('server_' + n, y, 35, chr(0xE110 + 16 * r + i)) for r, y in enumerate(SERVER_TOPS) for i, n in enumerate(server_cards)])
+print('server cards:', server_cards)
+for y in (30, 48, 66, 82, 84, 102, 118, *(t + o for t in SERVER_TOPS for o in (9, 20))):
     write(f'shop_{y}', [bitmap('text', y, 6, *text_rows), bitmap('coin', y - 3, 12, '\uE130'), bitmap('star', y - 3, 12, '\uE131')])
 print('narrow glyphs:', {c: len(g.split()[0]) for c, g in GLYPHS.items() if len(g.split()[0]) != 5})

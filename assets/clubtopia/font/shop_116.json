@@ -1,0 +1,60 @@
+{
+  "providers": [
+    {
+      "type": "space",
+      "advances": {
+        "\ue000": 1,
+        "\ue001": 2,
+        "\ue002": 4,
+        "\ue003": 8,
+        "\ue004": 16,
+        "\ue005": 32,
+        "\ue006": 64,
+        "\ue007": 128,
+        "\ue008": 256,
+        "\ue010": -1,
+        "\ue011": -2,
+        "\ue012": -4,
+        "\ue013": -8,
+        "\ue014": -16,
+        "\ue015": -32,
+        "\ue016": -64,
+        "\ue017": -128,
+        "\ue018": -256,
+        " ": 4
+      }
+    },
+    {
+      "type": "bitmap",
+      "file": "clubtopia:ui/shop/text.png",
+      "ascent": -97,
+      "height": 6,
+      "chars": [
+        "ABCDEFGH",
+        "IJKLMNOP",
+        "QRSTUVWX",
+        "YZ012345",
+        "6789,.!'",
+        "-+&/?:\u0000\u0000"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "clubtopia:ui/shop/coin.png",
+      "ascent": -94,
+      "height": 12,
+      "chars": [
+        "\ue130"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "clubtopia:ui/shop/star.png",
+      "ascent": -94,
+      "height": 12,
+      "chars": [
+        "\ue131"
+      ]
+    }
+  ]
+}
