@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 """The hotbar: nine flat square slots, the selected slot, and the slot for the other hand. Simple on purpose: only the selected slot has a colour.
 
-    python3 .github/tools/hotbar.py [--filled]
+    python3 .github/tools/hotbar.py [--frame]
 
 One pixel per unit, like the game's own. The item of slot n is at x 3 + 20n, y 3 (16 x 16); the selected slot starts one unit left of and above the bar.
---filled makes the selected slot a full pink tile instead of a frame whose colours run around."""
+The selected slot is a full pink tile; --frame makes it a frame whose colours run around."""
 import json, math, os, sys
 from PIL import Image
 OUT = 'assets/minecraft/textures/gui/sprites/hud/'
@@ -40,7 +40,7 @@ def selection(f, filled):
                 p[x, y] = INK if d in (0, 3) else c
     return im
 if __name__ == '__main__':
-    filled = '--filled' in sys.argv; n = 1 if filled else FRAMES
+    filled = '--frame' not in sys.argv; n = 1 if filled else FRAMES
     hotbar().save(OUT + 'hotbar.png', optimize=True)
     for left, name in ((True, 'left'), (False, 'right')): offhand(left).save(OUT + f'hotbar_offhand_{name}.png', optimize=True)
     o = Image.new('RGBA', (24, 23 * n))
