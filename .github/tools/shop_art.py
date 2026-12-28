@@ -768,7 +768,8 @@ def player_card(w, colours, right):
 for n in ('blue', 'amber', 'red', 'grey'):
     for side, w in (('left', 80), ('right', 79)): player_card(w, SOCIAL_COLOURS[n], side == 'right').save(TEX + f'social_{side}_{n}.png')
 SOCIAL_WIDTHS = {'half': 89, 'rest': 70, 'full': 160}
-for size, w in SOCIAL_WIDTHS.items():
+EVEN_WIDTHS = {'even_left': 80, 'even_right': 79}  # two buttons of the same width, in line with the player cards
+for size, w in (SOCIAL_WIDTHS | EVEN_WIDTHS).items():
     for n, colours in SOCIAL_COLOURS.items():
         for r, h in enumerate((17, 16)): im, d = new(w, h); tile(im, 0, 0, w - 1, h - 1, colours, 3); im.save(TEX + f'social_{size}_{n}_{r}.png')
 im, d = new(160, 17); rect(d, 0, 0, 159, 16, BLACK); rect(d, 1, 1, 158, 15, PLATE); rect(d, 1, 15, 158, 15, NAVY_D); im.save(TEX + 'social_plate.png')
@@ -812,7 +813,9 @@ write('shop_social', [bitmap('social', 0, 133, '\uE100'), bitmap('social_party',
     + [bitmap(f'social_{side}_{n}', 24 + 18 * r, 17, chr(0xE110 + 8 * r + 4 * s + i)) for r in range(4) for s, side in enumerate(('left', 'right')) for i, n in enumerate(('blue', 'amber', 'red', 'grey'))]
     + [bitmap(f'social_{size}_{n}_{r}', (96, 114)[r], (17, 16)[r], chr(0xE130 + 16 * r + 5 * s + i)) for r in (0, 1) for s, size in enumerate(SOCIAL_WIDTHS) for i, n in enumerate(SOCIAL_COLOURS)]
     # the staff menu has buttons in every row: E150, E160, E170 and E180 for rows 0 to 3
-    + [bitmap(f'social_{size}_{n}_0', 24 + 18 * r, 17, chr(0xE150 + 16 * r + 5 * s + i)) for r in range(4) for s, size in enumerate(SOCIAL_WIDTHS) for i, n in enumerate(SOCIAL_COLOURS)])
+    + [bitmap(f'social_{size}_{n}_0', 24 + 18 * r, 17, chr(0xE150 + 16 * r + 5 * s + i)) for r in range(4) for s, size in enumerate(SOCIAL_WIDTHS) for i, n in enumerate(SOCIAL_COLOURS)]
+    # E190 to E1E0: the two even halves, rows 0 to 5
+    + [bitmap(f'social_{size}_{n}_{int(r == 5)}', 24 + 18 * r, 17 - (r == 5), chr(0xE190 + 16 * r + 5 * s + i)) for r in range(6) for s, size in enumerate(EVEN_WIDTHS) for i, n in enumerate(SOCIAL_COLOURS)])
 for y in (29, 30, 47, 48, 65, 66, 83, 82, 84, 101, 102, 118, 119, *(t + o for t in SERVER_TOPS for o in (9, 20))):
     write(f'shop_{y}', [bitmap('text', y, 6, *text_rows), bitmap('coin', y - 3, 12, '\uE130'), bitmap('star', y - 3, 12, '\uE131')])
 print('narrow glyphs:', {c: len(g.split()[0]) for c, g in GLYPHS.items() if len(g.split()[0]) != 5})
