@@ -772,6 +772,20 @@ EVEN_WIDTHS = {'even_left': 80, 'even_right': 79}  # two buttons of the same wid
 for size, w in (SOCIAL_WIDTHS | EVEN_WIDTHS).items():
     for n, colours in SOCIAL_COLOURS.items():
         for r, h in enumerate((17, 16)): im, d = new(w, h); tile(im, 0, 0, w - 1, h - 1, colours, 3); im.save(TEX + f'social_{size}_{n}_{r}.png')
+# the settings (font shop_settings): one dark list of four lines, and what stands at the end of a line
+im, d = new(160, 71); rect(d, 0, 0, 159, 70, BLACK); rect(d, 1, 1, 158, 69, PLATE)
+for y in (17, 35, 53): rect(d, 8, y, 151, y, NAVY)
+im.save(TEX + 'settings_list.png')
+for name, x, back, edge in (('on', 11, GREEN[1], GREEN[3]), ('off', 0, STEEL_D, NAVY)):
+    im, d = new(20, 9); rect(d, 1, 0, 18, 8, BLACK); rect(d, 0, 1, 19, 7, BLACK); rect(d, 1, 1, 18, 7, back); rect(d, 1, 1, 18, 1, edge)
+    rect(d, x, 0, x + 8, 8, BLACK); rect(d, x + 1, 1, x + 7, 7, WHITE); rect(d, x + 1, 7, x + 7, 7, STEEL_XL); im.save(TEX + f'settings_{name}.png')
+for name, dot in (('picked', GREEN[1]), ('free', None)):
+    im, d = new(9, 9); rect(d, 2, 0, 6, 8, BLACK); rect(d, 0, 2, 8, 6, BLACK); rect(d, 1, 1, 7, 7, BLACK); rect(d, 2, 1, 6, 7, STEEL); rect(d, 1, 2, 7, 6, STEEL); rect(d, 2, 2, 6, 6, PLATE)
+    if dot: rect(d, 3, 3, 5, 5, dot); rect(d, 3, 2, 5, 6, dot); rect(d, 2, 3, 6, 5, dot)
+    im.save(TEX + f'settings_{name}.png')
+im, d = new(4, 7)
+for i in range(7): d.point((3 - abs(3 - i), i), STEEL_L)
+im.save(TEX + 'settings_more.png')
 im, d = new(160, 17); rect(d, 0, 0, 159, 16, BLACK); rect(d, 1, 1, 158, 15, PLATE); rect(d, 1, 15, 158, 15, NAVY_D); im.save(TEX + 'social_plate.png')
 
 # -- text sheet: white, tinted by the component's colour, with a see-through shadow that suits any tile
@@ -816,6 +830,9 @@ write('shop_social', [bitmap('social', 0, 133, '\uE100'), bitmap('social_party',
     + [bitmap(f'social_{size}_{n}_0', 24 + 18 * r, 17, chr(0xE150 + 16 * r + 5 * s + i)) for r in range(4) for s, size in enumerate(SOCIAL_WIDTHS) for i, n in enumerate(SOCIAL_COLOURS)]
     # E190 to E1E0: the two even halves, rows 0 to 5
     + [bitmap(f'social_{size}_{n}_{int(r == 5)}', 24 + 18 * r, 17 - (r == 5), chr(0xE190 + 16 * r + 5 * s + i)) for r in range(6) for s, size in enumerate(EVEN_WIDTHS) for i, n in enumerate(SOCIAL_COLOURS)])
+SETTINGS_ENDS = (('on', 4, 9), ('off', 4, 9), ('picked', 4, 9), ('free', 4, 9), ('more', 5, 7))
+write('shop_settings', [bitmap('settings_list', 42, 71, '\uE100')]
+    + [bitmap('settings_' + n, 42 + 18 * r + dy, h, chr(0xE110 + 8 * r + i)) for r in range(4) for i, (n, dy, h) in enumerate(SETTINGS_ENDS)])
 for y in (29, 30, 47, 48, 65, 66, 83, 82, 84, 101, 102, 118, 119, *(t + o for t in SERVER_TOPS for o in (9, 20))):
     write(f'shop_{y}', [bitmap('text', y, 6, *text_rows), bitmap('coin', y - 3, 12, '\uE130'), bitmap('star', y - 3, 12, '\uE131')])
 print('narrow glyphs:', {c: len(g.split()[0]) for c, g in GLYPHS.items() if len(g.split()[0]) != 5})
