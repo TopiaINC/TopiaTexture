@@ -626,6 +626,546 @@
       "chars": [
         "\ue14e"
       ]
+    },
+    {
+      "type": "bitmap",
+      "file": "clubtopia:ui/shop/social_half_blue_0.png",
+      "ascent": -5,
+      "height": 17,
+      "chars": [
+        "\ue150"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "clubtopia:ui/shop/social_half_amber_0.png",
+      "ascent": -5,
+      "height": 17,
+      "chars": [
+        "\ue151"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "clubtopia:ui/shop/social_half_red_0.png",
+      "ascent": -5,
+      "height": 17,
+      "chars": [
+        "\ue152"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "clubtopia:ui/shop/social_half_grey_0.png",
+      "ascent": -5,
+      "height": 17,
+      "chars": [
+        "\ue153"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "clubtopia:ui/shop/social_half_green_0.png",
+      "ascent": -5,
+      "height": 17,
+      "chars": [
+        "\ue154"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "clubtopia:ui/shop/social_rest_blue_0.png",
+      "ascent": -5,
+      "height": 17,
+      "chars": [
+        "\ue155"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "clubtopia:ui/shop/social_rest_amber_0.png",
+      "ascent": -5,
+      "height": 17,
+      "chars": [
+        "\ue156"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "clubtopia:ui/shop/social_rest_red_0.png",
+      "ascent": -5,
+      "height": 17,
+      "chars": [
+        "\ue157"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "clubtopia:ui/shop/social_rest_grey_0.png",
+      "ascent": -5,
+      "height": 17,
+      "chars": [
+        "\ue158"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "clubtopia:ui/shop/social_rest_green_0.png",
+      "ascent": -5,
+      "height": 17,
+      "chars": [
+        "\ue159"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "clubtopia:ui/shop/social_full_blue_0.png",
+      "ascent": -5,
+      "height": 17,
+      "chars": [
+        "\ue15a"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "clubtopia:ui/shop/social_full_amber_0.png",
+      "ascent": -5,
+      "height": 17,
+      "chars": [
+        "\ue15b"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "clubtopia:ui/shop/social_full_red_0.png",
+      "ascent": -5,
+      "height": 17,
+      "chars": [
+        "\ue15c"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "clubtopia:ui/shop/social_full_grey_0.png",
+      "ascent": -5,
+      "height": 17,
+      "chars": [
+        "\ue15d"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "clubtopia:ui/shop/social_full_green_0.png",
+      "ascent": -5,
+      "height": 17,
+      "chars": [
+        "\ue15e"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "clubtopia:ui/shop/social_half_blue_0.png",
+      "ascent": -23,
+      "height": 17,
+      "chars": [
+        "\ue160"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "clubtopia:ui/shop/social_half_amber_0.png",
+      "ascent": -23,
+      "height": 17,
+      "chars": [
+        "\ue161"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "clubtopia:ui/shop/social_half_red_0.png",
+      "ascent": -23,
+      "height": 17,
+      "chars": [
+        "\ue162"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "clubtopia:ui/shop/social_half_grey_0.png",
+      "ascent": -23,
+      "height": 17,
+      "chars": [
+        "\ue163"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "clubtopia:ui/shop/social_half_green_0.png",
+      "ascent": -23,
+      "height": 17,
+      "chars": [
+        "\ue164"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "clubtopia:ui/shop/social_rest_blue_0.png",
+      "ascent": -23,
+      "height": 17,
+      "chars": [
+        "\ue165"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "clubtopia:ui/shop/social_rest_amber_0.png",
+      "ascent": -23,
+      "height": 17,
+      "chars": [
+        "\ue166"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "clubtopia:ui/shop/social_rest_red_0.png",
+      "ascent": -23,
+      "height": 17,
+      "chars": [
+        "\ue167"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "clubtopia:ui/shop/social_rest_grey_0.png",
+      "ascent": -23,
+      "height": 17,
+      "chars": [
+        "\ue168"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "clubtopia:ui/shop/social_rest_green_0.png",
+      "ascent": -23,
+      "height": 17,
+      "chars": [
+        "\ue169"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "clubtopia:ui/shop/social_full_blue_0.png",
+      "ascent": -23,
+      "height": 17,
+      "chars": [
+        "\ue16a"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "clubtopia:ui/shop/social_full_amber_0.png",
+      "ascent": -23,
+      "height": 17,
+      "chars": [
+        "\ue16b"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "clubtopia:ui/shop/social_full_red_0.png",
+      "ascent": -23,
+      "height": 17,
+      "chars": [
+        "\ue16c"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "clubtopia:ui/shop/social_full_grey_0.png",
+      "ascent": -23,
+      "height": 17,
+      "chars": [
+        "\ue16d"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "clubtopia:ui/shop/social_full_green_0.png",
+      "ascent": -23,
+      "height": 17,
+      "chars": [
+        "\ue16e"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "clubtopia:ui/shop/social_half_blue_0.png",
+      "ascent": -41,
+      "height": 17,
+      "chars": [
+        "\ue170"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "clubtopia:ui/shop/social_half_amber_0.png",
+      "ascent": -41,
+      "height": 17,
+      "chars": [
+        "\ue171"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "clubtopia:ui/shop/social_half_red_0.png",
+      "ascent": -41,
+      "height": 17,
+      "chars": [
+        "\ue172"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "clubtopia:ui/shop/social_half_grey_0.png",
+      "ascent": -41,
+      "height": 17,
+      "chars": [
+        "\ue173"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "clubtopia:ui/shop/social_half_green_0.png",
+      "ascent": -41,
+      "height": 17,
+      "chars": [
+        "\ue174"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "clubtopia:ui/shop/social_rest_blue_0.png",
+      "ascent": -41,
+      "height": 17,
+      "chars": [
+        "\ue175"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "clubtopia:ui/shop/social_rest_amber_0.png",
+      "ascent": -41,
+      "height": 17,
+      "chars": [
+        "\ue176"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "clubtopia:ui/shop/social_rest_red_0.png",
+      "ascent": -41,
+      "height": 17,
+      "chars": [
+        "\ue177"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "clubtopia:ui/shop/social_rest_grey_0.png",
+      "ascent": -41,
+      "height": 17,
+      "chars": [
+        "\ue178"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "clubtopia:ui/shop/social_rest_green_0.png",
+      "ascent": -41,
+      "height": 17,
+      "chars": [
+        "\ue179"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "clubtopia:ui/shop/social_full_blue_0.png",
+      "ascent": -41,
+      "height": 17,
+      "chars": [
+        "\ue17a"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "clubtopia:ui/shop/social_full_amber_0.png",
+      "ascent": -41,
+      "height": 17,
+      "chars": [
+        "\ue17b"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "clubtopia:ui/shop/social_full_red_0.png",
+      "ascent": -41,
+      "height": 17,
+      "chars": [
+        "\ue17c"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "clubtopia:ui/shop/social_full_grey_0.png",
+      "ascent": -41,
+      "height": 17,
+      "chars": [
+        "\ue17d"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "clubtopia:ui/shop/social_full_green_0.png",
+      "ascent": -41,
+      "height": 17,
+      "chars": [
+        "\ue17e"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "clubtopia:ui/shop/social_half_blue_0.png",
+      "ascent": -59,
+      "height": 17,
+      "chars": [
+        "\ue180"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "clubtopia:ui/shop/social_half_amber_0.png",
+      "ascent": -59,
+      "height": 17,
+      "chars": [
+        "\ue181"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "clubtopia:ui/shop/social_half_red_0.png",
+      "ascent": -59,
+      "height": 17,
+      "chars": [
+        "\ue182"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "clubtopia:ui/shop/social_half_grey_0.png",
+      "ascent": -59,
+      "height": 17,
+      "chars": [
+        "\ue183"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "clubtopia:ui/shop/social_half_green_0.png",
+      "ascent": -59,
+      "height": 17,
+      "chars": [
+        "\ue184"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "clubtopia:ui/shop/social_rest_blue_0.png",
+      "ascent": -59,
+      "height": 17,
+      "chars": [
+        "\ue185"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "clubtopia:ui/shop/social_rest_amber_0.png",
+      "ascent": -59,
+      "height": 17,
+      "chars": [
+        "\ue186"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "clubtopia:ui/shop/social_rest_red_0.png",
+      "ascent": -59,
+      "height": 17,
+      "chars": [
+        "\ue187"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "clubtopia:ui/shop/social_rest_grey_0.png",
+      "ascent": -59,
+      "height": 17,
+      "chars": [
+        "\ue188"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "clubtopia:ui/shop/social_rest_green_0.png",
+      "ascent": -59,
+      "height": 17,
+      "chars": [
+        "\ue189"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "clubtopia:ui/shop/social_full_blue_0.png",
+      "ascent": -59,
+      "height": 17,
+      "chars": [
+        "\ue18a"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "clubtopia:ui/shop/social_full_amber_0.png",
+      "ascent": -59,
+      "height": 17,
+      "chars": [
+        "\ue18b"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "clubtopia:ui/shop/social_full_red_0.png",
+      "ascent": -59,
+      "height": 17,
+      "chars": [
+        "\ue18c"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "clubtopia:ui/shop/social_full_grey_0.png",
+      "ascent": -59,
+      "height": 17,
+      "chars": [
+        "\ue18d"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "clubtopia:ui/shop/social_full_green_0.png",
+      "ascent": -59,
+      "height": 17,
+      "chars": [
+        "\ue18e"
+      ]
     }
   ]
 }

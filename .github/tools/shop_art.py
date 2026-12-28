@@ -475,22 +475,25 @@ def bare_head(im, x, y, who):
     q = LOOKS[who]; h, skin = q['hair'], SKINS[q['skin']]; L = W.Layer()
     L.rows(x, y, HEADS[who], dict(s=h[0], S=h[1], h=h[2], H=h[3], L=W.mix(h[3], W.c('ffffff'), .4), d=skin[1], f=skin[2], g=skin[1], K=INKY)); W.put(im, L.ink(INKY))
 def friends_scene(h):
-    """Two friends jump towards each other and wave. 87 wide, 84 or 69 high."""
+    """Two friends jump towards each other and wave. 87 wide; the planets are left out where there is no room for them."""
     low = h < 84; h += 3 * low; im = sky(87, h, 130)
-    if low: ringed(im, 7, 20, 3.6, FIRE); ringed(im, 80, 18, 3.6, OCEAN); ringed(im, 43, 20, 2.6, MINTY, False)
+    if h < 60: ringed(im, 43, 16, 2.6, MINTY, False)
+    elif low: ringed(im, 7, 20, 3.6, FIRE); ringed(im, 80, 18, 3.6, OCEAN); ringed(im, 43, 20, 2.6, MINTY, False)
     else: ringed(im, 14, 23, 6, FIRE); ringed(im, 72, 25, 7, OCEAN); ringed(im, 43, 30, 3, MINTY, False)
-    floor = 56 if low else 71
+    floor = 45 if h < 60 else 56 if low else 71
     platform(im, 4, 82, floor, BERRY, 5, (18, 68), h)
     player(im, 1, floor - 1, 'phones', ((17, 27), (12, 28), (10, 31)), ((27, 27), (32, 23), (35, 16)), STRIDE)
     player(im, 38, floor - 1, 'astro', ((17, 27), (12, 29), (11, 32)), ((27, 27), (32, 23), (35, 16)), STRIDE, True)
     return im.crop((0, 0, 87, h))
 # phone.png is for servers whose plugin has no server menu yet; remove it when none is left
-for name, h in (('phone', 84), ('phone_servers', 66)):
+# phone_staff.png is what staff see: the same phone with one button more
+for name, h in (('phone', 84), ('phone_servers', 66), ('phone_staff', 48)):
     im, d = window('PHONE')
     if h < 84: rect(d, 8, 24, 96, h + 28, BLACK); im.paste(friends_scene(h), (9, 25))    # the scene fills the frame, no coloured edges
     else: tile(im, 8, 24, 96, h + 28, ORBIT); im.paste(friends_scene(h), (9, 26))
     text(im, 53 - width('FRIENDS') // 2, 29, 'FRIENDS', WHITE, '#0c1a48')
     if h < 84: button(im, 8, 96, 96, 112, SKYBLUE, 'SERVERS'); ringed(im, 19, 103, 3.6, FIRE); ringed(im, 86, 103, 3.6, BERRY)
+    if h < 60: button(im, 8, 78, 96, 94, LILAC, 'STAFF')
     button(im, 8, 114, 96, 129, GREY, 'SETTINGS')
     y = goods_tile(im, 24, 58, PINK, 'PARTY')
     on(im, 'gift', 103, y - 11); on(im, 'cone', 125, y - 13); on(im, 'cake', 144, y - 11)
@@ -795,7 +798,7 @@ write('shop', [bitmap('list_hats', 0, 133, '\uE100'), bitmap('list_items', 0, 13
     *(bitmap(f'card_{name}', 23 + 18 * r, 19, chr(0xE110 + 4 * r + n)) for n, name in enumerate(('hats', 'items', 'titles', 'own')) for r in range(ROWS)),
     *(bitmap('handle', 35 + round(i * 57 / 14), 9, chr(0xE170 + i)) for i in range(15)),
     bitmap('back', 114, 15, '\uE102'), bitmap('buy_off', 95, 16, '\uE104'),
-    bitmap('market', 0, 133, '\uE140'), bitmap('phone', 0, 133, '\uE143'), bitmap('phone_servers', 0, 133, '\uE144'), bitmap('sell', 0, 133, '\uE141'), bitmap('sell_off', 113, 17, '\uE145')])
+    bitmap('market', 0, 133, '\uE140'), bitmap('phone', 0, 133, '\uE143'), bitmap('phone_servers', 0, 133, '\uE144'), bitmap('phone_staff', 0, 133, '\uE146'), bitmap('sell', 0, 133, '\uE141'), bitmap('sell_off', 113, 17, '\uE145')])
 write('shop_profile', [bitmap('profile_own', 0, 133, '\uE100'), *(bitmap('profile_view' + n, 0, 133, chr(0xE101 + i)) for i, n in enumerate(('', '_party', '_friend', '_friend_party'))),
     *(bitmap(f'profile_own_{n}', 24, 71, chr(0xE110 + n)) for n in range(len(BACKGROUNDS))), *(bitmap(f'profile_view_{n}', 24, 89, chr(0xE120 + n)) for n in range(len(BACKGROUNDS)))])
 write('shop_title', [bitmap('text_plain', 6, TALL, *text_rows)])
@@ -807,7 +810,9 @@ write('shop_servers', [bitmap('servers', 0, 133, '\uE100'), bitmap('servers_staf
 print('server cards:', server_cards)
 write('shop_social', [bitmap('social', 0, 133, '\uE100'), bitmap('social_party', 24, 71, '\uE101'), bitmap('social_tictactoe', 24, 35, '\uE102'), bitmap('social_connect', 60, 35, '\uE103'), bitmap('social_plate', 96, 17, '\uE104')]
     + [bitmap(f'social_{side}_{n}', 24 + 18 * r, 17, chr(0xE110 + 8 * r + 4 * s + i)) for r in range(4) for s, side in enumerate(('left', 'right')) for i, n in enumerate(('blue', 'amber', 'red', 'grey'))]
-    + [bitmap(f'social_{size}_{n}_{r}', (96, 114)[r], (17, 16)[r], chr(0xE130 + 16 * r + 5 * s + i)) for r in (0, 1) for s, size in enumerate(SOCIAL_WIDTHS) for i, n in enumerate(SOCIAL_COLOURS)])
-for y in (30, 48, 66, 82, 84, 101, 102, 118, 119, *(t + o for t in SERVER_TOPS for o in (9, 20))):
+    + [bitmap(f'social_{size}_{n}_{r}', (96, 114)[r], (17, 16)[r], chr(0xE130 + 16 * r + 5 * s + i)) for r in (0, 1) for s, size in enumerate(SOCIAL_WIDTHS) for i, n in enumerate(SOCIAL_COLOURS)]
+    # the staff menu has buttons in every row: E150, E160, E170 and E180 for rows 0 to 3
+    + [bitmap(f'social_{size}_{n}_0', 24 + 18 * r, 17, chr(0xE150 + 16 * r + 5 * s + i)) for r in range(4) for s, size in enumerate(SOCIAL_WIDTHS) for i, n in enumerate(SOCIAL_COLOURS)])
+for y in (29, 30, 47, 48, 65, 66, 83, 82, 84, 101, 102, 118, 119, *(t + o for t in SERVER_TOPS for o in (9, 20))):
     write(f'shop_{y}', [bitmap('text', y, 6, *text_rows), bitmap('coin', y - 3, 12, '\uE130'), bitmap('star', y - 3, 12, '\uE131')])
 print('narrow glyphs:', {c: len(g.split()[0]) for c, g in GLYPHS.items() if len(g.split()[0]) != 5})
