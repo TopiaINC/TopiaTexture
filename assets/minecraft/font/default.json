@@ -698,6 +698,13 @@
     },
     {
       "type": "bitmap",
+      "file": "minecraft:clubtopia/titles/vanish_banner.png",
+      "ascent": 8,
+      "height": 15,
+      "chars": ["\uE152"]
+    },
+    {
+      "type": "bitmap",
       "file": "minecraft:clubtopia/titles/title_cells.png",
       "ascent": 7,
       "height": 7,
