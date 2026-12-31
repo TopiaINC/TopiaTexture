@@ -61,6 +61,9 @@ BADGES = [
  ('console', dict(L='d0a8ff', u='9a5cf4', U='5c34b0', k='000000', g='3e8948', G='63c74d', w='ffffff', r='ff4c78', p='feae34'), """
   .LLLLLLLLLu. LuuuuuuuuuuU LukkkkkkkkuU LukGGGGGGkuU LukGwGGGGkuU LukGGGwGGkuU LukggggggkuU LukkkkkkkkuU LuuuuuuuurrU LukuuuuuurrU LkkkuuppuuUU .UkUUUppUUU."""),
 ]
+# The beta badge is older than this list: icon 84 of title_ico_tab.png, and at the same place in item/title_ico_model.png. Number and colours stay, players wear it.
+BETA = (168, 56, dict(SKIN, h='8a4ce0', i='b888ff', H='5428a0', g='4c5878', c='2ce8f5', C='c8fcff', W='ffffff', v='b4bce0', P='ff84cc', p='f0418f'), """
+  ...hhhhhh... ..hiihhhhH.. .hihhhhhhHH. .gggggggggg. ggCccggCccgg .gcccggcccg. ..skssssks.. ..skssssks.. ..sssmmsSS.. .WWWsssSvvv. WWWWWPpvvvvv WWvWWPpvvWvv""")
 # The Laser Tag teams, the last four places of badges.png (\uEC5C-\uEC5F, LaserTagTeam in TopiaCore). Chat and tab list only: nobody owns one, so no item.
 TEAMS = [
  ('ruby', dict(w='ffffff', a='ffc8c0', b='ff8494', c='f83c5c', d='c81c4c', e='8c1044', f='500c34'), """
@@ -120,6 +123,8 @@ def main():
     for n, (name, pal, rows) in enumerate(BAR):
         im = icon(pal, rows); assert im.getbbox()[2] == 14, name; bar.paste(im, (n * 14, 0))
     bar.save(TITLES + 'lasertag_bar.png', optimize=True)
+    for sheet in (TITLES + 'title_ico_tab.png', 'assets/clubtopia/textures/item/title_ico_model.png'):
+        im = Image.open(sheet).convert('RGBA'); im.paste(icon(*BETA[2:]), BETA[:2]); im.save(sheet, optimize=True)
     tab.save(TITLES + 'badges.png', optimize=True); item.save('assets/clubtopia/textures/item/badges.png', optimize=True)
     letters, cells = Image.new('RGBA', (26 * 5, 7)), Image.new('RGBA', (29 * 6, 7))
     for n, ch in enumerate(sorted(FONT)):

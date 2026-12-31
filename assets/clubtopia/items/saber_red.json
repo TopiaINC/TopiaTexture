@@ -1,6 +1,25 @@
 {
   "model": {
-    "type": "minecraft:model",
-    "model": "clubtopia:item/saber_red"
+    "type": "minecraft:select",
+    "property": "minecraft:display_context",
+    "cases": [
+      {
+        "when": "gui",
+        "model": {
+          "type": "minecraft:model",
+          "model": "clubtopia:item/saber_red_icon"
+        }
+      }
+    ],
+    "fallback": {
+      "type": "minecraft:model",
+      "model": "clubtopia:item/saber_red",
+      "tints": [
+        {
+          "type": "minecraft:constant",
+          "value": 16645885
+        }
+      ]
+    }
   }
 }
