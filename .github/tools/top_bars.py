@@ -80,6 +80,12 @@ def main():
         im = box(9 + 11 * n); d = ImageDraw.Draw(im)
         for k in range(n): d.rectangle((5 + 11 * k, 3, 14 + 11 * k, 12), ORANGE if k == 0 else INK)
         save(im, f'party_{n}', [chr(0xe010 + n)], 8, H)
+    # The same with PARTY in front. The plates above stay for servers with a plugin from before 2027
+    text = 'PARTY'; at = 7 + size(text) + 5
+    for n in range(1, PARTY + 1):
+        im = box(at + 4 + 11 * n); d = ImageDraw.Draw(im); words(im, 7, 5, text, WHITE, INK)
+        for k in range(n): d.rectangle((at + 11 * k, 3, at + 9 + 11 * k, 12), ORANGE if k == 0 else INK)
+        save(im, f'party_text_{n}', [chr(0xe020 + n)], 8, H)
     json.dump({'providers': providers}, open(JSON, 'w'), indent=2); open(JSON, 'a').write('\n')
-    print('countdown', w, 'time at', time, '| spectating', a.width, '| back', b.width, 'number at', number, '| party 9 + 11 n, heads at 6 + 11 k')
+    print('countdown', w, 'time at', time, '| spectating', a.width, '| back', b.width, 'number at', number, f'| party {at + 4} + 11 n, heads at {at + 1} + 11 k')
 if __name__ == '__main__': main()

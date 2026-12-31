@@ -165,6 +165,78 @@
       "chars": [
         "\ue018"
       ]
+    },
+    {
+      "type": "bitmap",
+      "file": "clubtopia:font/top_bars/party_text_1.png",
+      "ascent": 8,
+      "height": 15,
+      "chars": [
+        "\ue021"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "clubtopia:font/top_bars/party_text_2.png",
+      "ascent": 8,
+      "height": 15,
+      "chars": [
+        "\ue022"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "clubtopia:font/top_bars/party_text_3.png",
+      "ascent": 8,
+      "height": 15,
+      "chars": [
+        "\ue023"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "clubtopia:font/top_bars/party_text_4.png",
+      "ascent": 8,
+      "height": 15,
+      "chars": [
+        "\ue024"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "clubtopia:font/top_bars/party_text_5.png",
+      "ascent": 8,
+      "height": 15,
+      "chars": [
+        "\ue025"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "clubtopia:font/top_bars/party_text_6.png",
+      "ascent": 8,
+      "height": 15,
+      "chars": [
+        "\ue026"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "clubtopia:font/top_bars/party_text_7.png",
+      "ascent": 8,
+      "height": 15,
+      "chars": [
+        "\ue027"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "clubtopia:font/top_bars/party_text_8.png",
+      "ascent": 8,
+      "height": 15,
+      "chars": [
+        "\ue028"
+      ]
     }
   ]
 }
