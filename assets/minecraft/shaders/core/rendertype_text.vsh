@@ -9,6 +9,7 @@
 //   R = 1   player portrait
 //   R = 2   player portrait with the glow behind it
 //   R = 3   full-screen confetti
+//   R = 4   an ordinary small head, G units (up to 16) further down; B = 1 makes it grey
 //
 //   G       portraits: quad size in GUI units, 1-255
 //           confetti: piece size
@@ -120,6 +121,12 @@ void main() {
             expand *= portraitPop(fade);
         }
         pos.xy += corners2[gl_VertexID % 4] * expand;
+    } else if (mode == 4.0 && channel(Color.g) <= 16.0 && channel(Color.b) <= 1.0) {
+        // The game puts a head 1 unit over the letters of its line; a plate around it needs it lower
+        vertexColor.rgb = vec3(1.0);
+        drawMode = mode;
+        paramB = channel(Color.b);
+        pos.y += channel(Color.g);
     }
 
     sphericalVertexDistance = fog_spherical_distance(pos);
