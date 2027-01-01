@@ -87,8 +87,8 @@ def glow(t):
     """smooth plate that shines: bright on top, light left, dark right, darkest below. t: 1 as drawn, a little less or more for the slow pulse"""
     k = lambda h: tuple(min(255, round(v * t)) for v in c(h)[:3]) + (255,)
     def fn(x, y):
-        if edge(x, y) == 0 or (x in (1, 14) and y in (1, 14)): return c('3c1c74')
-        return k('b488f4') if y == 1 else k('5a2ba0') if y == 14 else k('a672f0') if x == 1 else k('6c38bc') if x == 14 else k('8448d6')
+        if edge(x, y) == 0 or (x in (1, 14) and y in (1, 14)): return c('561a70')
+        return k('e088ea') if y == 1 else k('78248c') if y == 14 else k('d06cde') if x == 1 else k('9030a6') if x == 14 else k('b03cc6')
     return make(fn)
 def glass(col, glint, body, rim): return make(lambda x, y: c(col, rim) if edge(x, y) == 0 else c(glint, 90) if (x, y) in ((2, 2), (3, 2), (2, 3)) else c(col, body))
 def all_():
