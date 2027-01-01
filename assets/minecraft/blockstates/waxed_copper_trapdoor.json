@@ -4,22 +4,20 @@
       "model": "clubtopia:block/trapdoors/carpet_dark_speckle_bottom"
     },
     "facing=north,half=bottom,open=true": {
-      "model": "clubtopia:block/trapdoors/carpet_dark_speckle_open"
+      "model": "clubtopia:block/trapdoors/carpet_dark_speckle_bottom"
     },
     "facing=north,half=top,open=false": {
       "model": "clubtopia:block/trapdoors/carpet_dark_speckle_top"
     },
     "facing=north,half=top,open=true": {
-      "model": "clubtopia:block/trapdoors/carpet_dark_speckle_open",
-      "x": 180,
-      "y": 180
+      "model": "clubtopia:block/trapdoors/carpet_dark_speckle_top"
     },
     "facing=east,half=bottom,open=false": {
       "model": "clubtopia:block/trapdoors/carpet_dark_speckle_bottom",
       "y": 90
     },
     "facing=east,half=bottom,open=true": {
-      "model": "clubtopia:block/trapdoors/carpet_dark_speckle_open",
+      "model": "clubtopia:block/trapdoors/carpet_dark_speckle_bottom",
       "y": 90
     },
     "facing=east,half=top,open=false": {
@@ -27,16 +25,15 @@
       "y": 90
     },
     "facing=east,half=top,open=true": {
-      "model": "clubtopia:block/trapdoors/carpet_dark_speckle_open",
-      "x": 180,
-      "y": 270
+      "model": "clubtopia:block/trapdoors/carpet_dark_speckle_top",
+      "y": 90
     },
     "facing=south,half=bottom,open=false": {
       "model": "clubtopia:block/trapdoors/carpet_purple_knit_bottom",
       "y": 180
     },
     "facing=south,half=bottom,open=true": {
-      "model": "clubtopia:block/trapdoors/carpet_purple_knit_open",
+      "model": "clubtopia:block/trapdoors/carpet_purple_knit_bottom",
       "y": 180
     },
     "facing=south,half=top,open=false": {
@@ -44,15 +41,15 @@
       "y": 180
     },
     "facing=south,half=top,open=true": {
-      "model": "clubtopia:block/trapdoors/carpet_purple_knit_open",
-      "x": 180
+      "model": "clubtopia:block/trapdoors/carpet_purple_knit_top",
+      "y": 180
     },
     "facing=west,half=bottom,open=false": {
       "model": "clubtopia:block/trapdoors/carpet_dark_speckle_bottom",
       "y": 270
     },
     "facing=west,half=bottom,open=true": {
-      "model": "clubtopia:block/trapdoors/carpet_dark_speckle_open",
+      "model": "clubtopia:block/trapdoors/carpet_dark_speckle_bottom",
       "y": 270
     },
     "facing=west,half=top,open=false": {
@@ -60,9 +57,8 @@
       "y": 270
     },
     "facing=west,half=top,open=true": {
-      "model": "clubtopia:block/trapdoors/carpet_dark_speckle_open",
-      "x": 180,
-      "y": 90
+      "model": "clubtopia:block/trapdoors/carpet_dark_speckle_top",
+      "y": 270
     }
   }
 }

@@ -73,14 +73,15 @@ for w, l in STAIRS.items():
     put(f'{V}blockstates/{b}.json', {'variants': v}); item(f'{V}items/{b}.json', f'clubtopia:block/stairs/{l}_stairs'); names['block.minecraft.' + b] = LOOK[l] + ' Stairs'
 for w, (l, name) in TRAPS.items():
     b = f'waxed_{w}copper_trapdoor'; v = {}; m = ('carpet_' if not w else 'trapdoor_') + l
-    for part in ('bottom', 'top', 'open'):
+    for part in ('bottom', 'top', 'open') if w else ('bottom', 'top'):
         put(f'{C}models/block/trapdoors/{m}_{part}.json', {'parent': 'minecraft:block/carpet', 'textures': {'wool': tex(l)}} if not w and part == 'bottom' else {'parent': 'minecraft:block/template_orientable_trapdoor_' + part, 'textures': {'texture': tex(l)}})
     for f, y in (('north', 0), ('east', 90), ('south', 180), ('west', 270)):
         for h in ('bottom', 'top'):
             v[f'facing={f},half={h},open=false'] = turned(f'{m}_{h}', y=y); v[f'facing={f},half={h},open=true'] = turned(m + '_open', 180 * (h == 'top'), y + 180 * (h == 'top'))
     if not w:   # no trapdoor is left: the purple carpet is the dark one facing south. Its item carries that direction (block_state), see the vault
-        for part in ('bottom', 'top', 'open'): put(f'{C}models/block/trapdoors/carpet_purple_knit_{part}.json', {'parent': 'minecraft:block/carpet', 'textures': {'wool': tex('purple_knit')}} if part == 'bottom' else {'parent': 'minecraft:block/template_orientable_trapdoor_' + part, 'textures': {'texture': tex('purple_knit')}})
-        for k in v:
+        for part in ('bottom', 'top'): put(f'{C}models/block/trapdoors/carpet_purple_knit_{part}.json', {'parent': 'minecraft:block/carpet', 'textures': {'wool': tex('purple_knit')}} if part == 'bottom' else {'parent': 'minecraft:block/template_orientable_trapdoor_' + part, 'textures': {'texture': tex('purple_knit')}})
+        for k in v:   # a click opens it on the player's own screen until the server says no (CarpetGuard), so open looks the same as closed
+            if 'open=true' in k: v[k] = dict(v[k.replace('open=true', 'open=false')])
             if 'facing=south' in k: v[k]['model'] = v[k]['model'].replace('carpet_' + l, 'carpet_purple_knit')
         item(f'{C}items/purple_carpet.json', 'clubtopia:block/trapdoors/carpet_purple_knit_bottom')
     put(f'{V}blockstates/{b}.json', {'variants': v}); item(f'{V}items/{b}.json', f'clubtopia:block/trapdoors/{m}_bottom'); names['block.minecraft.' + b] = name
