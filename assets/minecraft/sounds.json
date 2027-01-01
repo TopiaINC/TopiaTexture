@@ -1,0 +1,10 @@
+{
+  "block.copper_trapdoor.open": {
+    "replace": true,
+    "sounds": []
+  },
+  "block.copper_trapdoor.close": {
+    "replace": true,
+    "sounds": []
+  }
+}
