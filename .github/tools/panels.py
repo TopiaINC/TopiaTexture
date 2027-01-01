@@ -83,6 +83,13 @@ def cracks(t):
         if d[1][0] - d[0][0] < 1.5: return mix('5a189c', '7a28cc')
         return '150f33' if d[0][1] > 1 else '1b1440'
     return make(fn)
+def glow(t):
+    """smooth plate that shines: bright on top, light left, dark right, darkest below. t: 1 as drawn, a little less or more for the slow pulse"""
+    k = lambda h: tuple(min(255, round(v * t)) for v in c(h)[:3]) + (255,)
+    def fn(x, y):
+        if edge(x, y) == 0 or (x in (1, 14) and y in (1, 14)): return c('3c1c74')
+        return k('b488f4') if y == 1 else k('5a2ba0') if y == 14 else k('a672f0') if x == 1 else k('6c38bc') if x == 14 else k('8448d6')
+    return make(fn)
 def glass(col, glint, body, rim): return make(lambda x, y: c(col, rim) if edge(x, y) == 0 else c(glint, 90) if (x, y) in ((2, 2), (3, 2), (2, 3)) else c(col, body))
 def all_():
     return {'night_floor': night(), 'dark_weave': grain(17, '0a0b0f', [('07080b', 44), ('0e1014', 56), ('111318', 14)]),
@@ -93,3 +100,5 @@ if __name__ == '__main__':
     for n, im in all_().items(): (im if 'glass' in n else im.convert('RGB')).save(f'{T}{block(n)}.png', optimize=True)
     s = Image.new('RGB', (16, 48)); [s.paste(cracks(t).convert('RGB'), (0, 16 * i)) for i, t in enumerate((.5, 1, 0))]; s.save(f'{T}{block("purple_cracks")}.png', optimize=True)
     json.dump({'animation': {'frametime': 30, 'interpolate': True, 'frames': [0, 1, 0, 2]}}, open(f'{T}{block("purple_cracks")}.png.mcmeta', 'w'))
+    s = Image.new('RGB', (16, 48)); [s.paste(glow(t).convert('RGB'), (0, 16 * i)) for i, t in enumerate((1, .94, 1.06))]; s.save(f'{T}{block("glow_panel")}.png', optimize=True)
+    json.dump({'animation': {'frametime': 30, 'interpolate': True, 'frames': [0, 1, 0, 2]}}, open(f'{T}{block("glow_panel")}.png.mcmeta', 'w'))
