@@ -32,19 +32,19 @@
       "y": 270
     },
     "facing=south,half=bottom,open=false": {
-      "model": "clubtopia:block/trapdoors/carpet_dark_speckle_bottom",
+      "model": "clubtopia:block/trapdoors/carpet_purple_knit_bottom",
       "y": 180
     },
     "facing=south,half=bottom,open=true": {
-      "model": "clubtopia:block/trapdoors/carpet_dark_speckle_open",
+      "model": "clubtopia:block/trapdoors/carpet_purple_knit_open",
       "y": 180
     },
     "facing=south,half=top,open=false": {
-      "model": "clubtopia:block/trapdoors/carpet_dark_speckle_top",
+      "model": "clubtopia:block/trapdoors/carpet_purple_knit_top",
       "y": 180
     },
     "facing=south,half=top,open=true": {
-      "model": "clubtopia:block/trapdoors/carpet_dark_speckle_open",
+      "model": "clubtopia:block/trapdoors/carpet_purple_knit_open",
       "x": 180
     },
     "facing=west,half=bottom,open=false": {

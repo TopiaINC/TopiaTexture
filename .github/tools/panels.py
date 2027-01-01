@@ -45,6 +45,15 @@ def white():
         if edge(x, y) == 0 or (x in (1, 14) and y in (1, 14)): return 'b4b8c0'
         return 'f2f3f5' if y == 1 else 'c6cad1' if y == 14 else 'd6d9de' if y > 10 else 'dfe1e5'
     return make(fn)
+def night():
+    """the floor: fine grain, half of the middle tone goes halfway, so the steps are soft"""
+    g = grain(8, '02050c', [('010409', 30), ('030711', 50), ('040916', 16)]).load(); mid = [(x, y) for x in range(16) for y in range(16) if g[x, y] == c('030711')]
+    t = {c('02050c'): '040813', c('010409'): '02050d', c('030711'): '070d1d', c('040916'): '0c1630'}
+    return make(lambda x, y: '050a18' if (x, y) in mid[1::2] else t[g[x, y]])
+def knit():
+    """purple carpet: a fine even knit, every other pair of columns half a loop lower"""
+    a, b = ('6224a0', '561e90', '4f1a86', '561e90'), ('6828a8', '5c2198', '4f1a86', '5c2198')
+    return make(lambda x, y: (b if x % 2 else a)[(y + x // 2 % 2 * 2) % 4])
 def navy():
     """one plate per block, joint right and below, purple light along the top and left"""
     def fn(x, y):
@@ -76,8 +85,8 @@ def cracks(t):
     return make(fn)
 def glass(col, glint, body, rim): return make(lambda x, y: c(col, rim) if edge(x, y) == 0 else c(glint, 90) if (x, y) in ((2, 2), (3, 2), (2, 3)) else c(col, body))
 def all_():
-    return {'night_floor': grain(8, '02050c', [('010409', 30), ('030711', 50), ('040916', 16)]), 'dark_weave': grain(17, '0a0b0f', [('07080b', 44), ('0e1014', 56), ('111318', 14)]),
-            'dark_speckle': grain(28, '11131b', [('0e1016', 44), ('151821', 52), ('1a1e2a', 16)]), 'carbon': carbon(), 'light_stripes': stripes(), 'white_panel': white(), 'navy_panel': navy(), 'warning': warning(),
+    return {'night_floor': night(), 'dark_weave': grain(17, '0a0b0f', [('07080b', 44), ('0e1014', 56), ('111318', 14)]),
+            'dark_speckle': grain(28, '11131b', [('0e1016', 44), ('151821', 52), ('1a1e2a', 16)]), 'carbon': carbon(), 'light_stripes': stripes(), 'white_panel': white(), 'navy_panel': navy(), 'purple_knit': knit(), 'warning': warning(),
             'glass_black': glass('17171c', '8f93a6', 54, 96), 'glass_purple': glass('4b1f86', 'b79af0', 100, 168)}
 if __name__ == '__main__':
     T = 'assets/clubtopia/textures/'
