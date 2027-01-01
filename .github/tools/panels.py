@@ -83,12 +83,15 @@ def cracks(t):
         if d[1][0] - d[0][0] < 1.5: return mix('5a189c', '7a28cc')
         return '150f33' if d[0][1] > 1 else '1b1440'
     return make(fn)
-def glow(t):
+GLOW = {'glow_panel': ('561a70', 'b03cc6', 'e088ea', 'd06cde', '9030a6', '78248c'), 'glow_panel_purple': ('3c1c74', '8448d6', 'b488f4', 'a672f0', '6c38bc', '5a2ba0'),
+        'glow_panel_violet': ('4a1a78', '9c40d0', 'cc86f0', 'be6ee8', '8030b0', '6a2498'), 'glow_panel_magenta': ('5c1858', 'c03cb4', 'ee8ade', 'de6ccc', '9c2e92', '822478')}
+def glow(name, t):
     """smooth plate that shines: bright on top, light left, dark right, darkest below. t: 1 as drawn, a little less or more for the slow pulse"""
+    frame, face, top, left, right, below = GLOW[name]
     k = lambda h: tuple(min(255, round(v * t)) for v in c(h)[:3]) + (255,)
     def fn(x, y):
-        if edge(x, y) == 0 or (x in (1, 14) and y in (1, 14)): return c('561a70')
-        return k('e088ea') if y == 1 else k('78248c') if y == 14 else k('d06cde') if x == 1 else k('9030a6') if x == 14 else k('b03cc6')
+        if edge(x, y) == 0 or (x in (1, 14) and y in (1, 14)): return c(frame)
+        return k(top if y == 1 else below if y == 14 else left if x == 1 else right if x == 14 else face)
     return make(fn)
 def glass(col, glint, body, rim): return make(lambda x, y: c(col, rim) if edge(x, y) == 0 else c(glint, 90) if (x, y) in ((2, 2), (3, 2), (2, 3)) else c(col, body))
 def all_():
@@ -100,5 +103,6 @@ if __name__ == '__main__':
     for n, im in all_().items(): (im if 'glass' in n else im.convert('RGB')).save(f'{T}{block(n)}.png', optimize=True)
     s = Image.new('RGB', (16, 48)); [s.paste(cracks(t).convert('RGB'), (0, 16 * i)) for i, t in enumerate((.5, 1, 0))]; s.save(f'{T}{block("purple_cracks")}.png', optimize=True)
     json.dump({'animation': {'frametime': 30, 'interpolate': True, 'frames': [0, 1, 0, 2]}}, open(f'{T}{block("purple_cracks")}.png.mcmeta', 'w'))
-    s = Image.new('RGB', (16, 48)); [s.paste(glow(t).convert('RGB'), (0, 16 * i)) for i, t in enumerate((1, .94, 1.06))]; s.save(f'{T}{block("glow_panel")}.png', optimize=True)
-    json.dump({'animation': {'frametime': 30, 'interpolate': True, 'frames': [0, 1, 0, 2]}}, open(f'{T}{block("glow_panel")}.png.mcmeta', 'w'))
+    for n in GLOW:
+        s = Image.new('RGB', (16, 48)); [s.paste(glow(n, t).convert('RGB'), (0, 16 * i)) for i, t in enumerate((1, .94, 1.06))]; s.save(f'{T}{block(n)}.png', optimize=True)
+        json.dump({'animation': {'frametime': 30, 'interpolate': True, 'frames': [0, 1, 0, 2]}}, open(f'{T}{block(n)}.png.mcmeta', 'w'))

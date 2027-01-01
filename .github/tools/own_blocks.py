@@ -33,16 +33,18 @@ def note(id, name, model, y=0, light=False):
     states[f'instrument={ins},note={k},powered=true'] = turned(model, y=y)
     yml.append(f'  {id}:\n    name: "<white><bold>{name}"\n    instrument: {ins.upper()}\n    note: {k}\n    powered: true\n' + ('    light: true\n' if light else ''))
     item(f'{C}items/{id}.json', 'clubtopia:' + block(model))
-for id, name in CUBES:
+def cube(id, name):
     m = {'parent': 'minecraft:block/cube_all', 'textures': {'all': tex(id)}}
-    if id == 'glow_panel': m['elements'] = [{'from': [0, 0, 0], 'to': [16, 16, 16], 'light_emission': 15, 'faces': {f: {'texture': '#all', 'cullface': f} for f in ('down', 'up', 'north', 'south', 'west', 'east')}}]
-    put(f'{C}models/{block(id)}.json', m); note(id, name, id, light=id == 'glow_panel')
+    if 'glow_panel' in id: m['elements'] = [{'from': [0, 0, 0], 'to': [16, 16, 16], 'light_emission': 15, 'faces': {f: {'texture': '#all', 'cullface': f} for f in ('down', 'up', 'north', 'south', 'west', 'east')}}]
+    put(f'{C}models/{block(id)}.json', m); note(id, name, id, light='glow_panel' in id)
+for id, name in CUBES: cube(id, name)
 for c, ways in STARS.items():
     id = 'stars_' + c   # pictures and models: star_blocks.py
     for w in ways:
         note(id + ('_' + w if len(ways) > 1 else ''), f"Stars {c.replace('_', ' ').title()}" + (f' ({w.title()})' if len(ways) > 1 else ''), id, TURN[w])
         k = list(states)[-1]; states[k] = [{**turned(name, y=TURN[w]), 'weight': weight} for weight, name in star_names(c)]   # the game picks one by place
 put(f'{C}models/block/panels/smithing_top.json', {'parent': 'minecraft:block/cube_all', 'textures': {'all': 'minecraft:block/smithing_table_top'}}); note('smithing_top', 'Smithing Top', 'smithing_top')
+for shade in ('purple', 'violet', 'magenta'): cube('glow_panel_' + shade, f'Glow Panel ({shade.title()})')   # last: a new block takes the next free state, the others keep theirs
 for g, border in GLASS.items():   # shown by displays over barriers: only top and bottom where sheets lie in the floor, all sides for single blocks
     f = {s: {'uv': [0, 0, 16, 16], 'texture': '#all'} for s in (('down', 'up', 'north', 'south', 'west', 'east') if border else ('down', 'up'))}
     put(f'{C}models/{block(g)}.json', {'parent': 'minecraft:block/block', 'textures': {'all': tex(g), 'particle': tex(g)}, 'elements': [{'from': [0, 0, 0], 'to': [16, 16, 16], 'faces': f}]}); item(f'{C}items/{g}.json', 'clubtopia:' + block(g))
