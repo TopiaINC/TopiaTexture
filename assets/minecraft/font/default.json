@@ -20,6 +20,15 @@
     },
     {
       "type": "bitmap",
+      "file": "clubtopia:interface/icons/chat_coins.png",
+      "ascent": 8,
+      "height": 9,
+      "chars": [
+        "\ue995\ue996\ue997\ue998\ue999"
+      ]
+    },
+    {
+      "type": "bitmap",
       "file": "clubtopia:interface/icons/error.png",
       "ascent": 7,
       "height": 7,

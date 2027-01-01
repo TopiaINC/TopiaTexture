@@ -22,6 +22,17 @@ osLfmmffffmo
 oosmfffffmoo
 .oosmmmmmoo.
 ..oooooooo..'''.split()
+# the coin for a line of the chat, which is 9 high: one for every value. Characters U+E995 to U+E999, CoinMessages.java
+CHAT = '''..ooooo..
+.oWWLLmo.
+oWeeemfmo
+oLefmmfmo
+oLfmmffmo
+oLfmfffmo
+osfffffmo
+.osmmmmo.
+..ooooo..'''.split()
+CHAT_COLOURS = ('ffec94 ffc448 f4a830 cc7c20 b06420 3c1c14', 'c4dcff 84a8f0 5078cc 38589c 34509c 10183c', 'd8c0ff ac80f0 7c4ccc 5c349c 50308c 20103c', 'ffc8e8 f47cc4 d04898 a03070 8c2860 3c0c28', 'ffffff e8d8ff d88cf0 d838d8 a088d8 2c1850')
 CHARS = '\u2080\u2081\u2082\u2083\u2084\u2085\u2086\u2087\u2088\u2089.\u1d0b\u1d0d\u0299'      # 0 to 9 . K M B
 NUMBERS = ('.##. #..# #..# #..# .##.', '.#. ##. .#. .#. ###', '.##. #..# ..#. .#.. ####', '.##. #..# ..#. #..# .##.', '#..# #..# #### ...# ...#', '#### #... ###. ...# ###.', '.##. #... ###. #..# .##.',
            '#### ...# ..#. .#.. .#..', '.##. #..# .##. #..# .##.', '.##. #..# .### ...# .##.', '. . . . #', '#..# #.#. ##.. #.#. #..#', '#...# ##.## #.#.# #...# #...#', '###. #..# ###. #..# ###.')
@@ -33,6 +44,13 @@ def coin():
     return im
 if __name__ == '__main__':
     c = coin(); bar = Image.open(TEX + 'interface/hud/coin_hud_backdrop.png').convert('RGBA'); bar.paste(c, (33, 0), c); bar.save(TEX + 'interface/hud/coin_hud_backdrop.png', optimize=True); c.save(TEX + 'interface/icons/coin.png', optimize=True)
+    chat = Image.new('RGBA', (9 * len(CHAT_COLOURS), 9))
+    for n, colours in enumerate(CHAT_COLOURS):
+        palette = dict(zip('Lmfeso', colours.split()), W='ffffff')
+        for y, row in enumerate(CHAT):
+            for x, k in enumerate(row):
+                if k != '.': chat.putpixel((n * 9 + x, y), tuple(bytes.fromhex(palette[k])) + (255,))
+    chat.save(TEX + 'interface/icons/chat_coins.png', optimize=True)
     sheet = Image.new('RGBA', (5 * len(CHARS), 5))                       # the game measures every letter itself, so each one starts at the left of its cell
     for n, art in enumerate(NUMBERS):
         for y, row in enumerate(art.split()):
