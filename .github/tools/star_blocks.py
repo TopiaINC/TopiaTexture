@@ -31,18 +31,18 @@ def star(p, x, y, kind, col, glow, t=1.):
 def specks(im, seed, cols, n):
     r = random.Random(seed); p = im.load()
     for _ in range(n): p[r.randrange(16), r.randrange(16)] = r.choice(cols)
-# The chosen mix: B's sky, B's stars and the purple, pink and blue ones of A. Each block has several pictures; the game picks one by place
-# (a list in note_block.json, as for lava), so nothing in the world changes and the pattern does not repeat. (weight, stars)
+# Chosen by the owner: a near-black sky with small, cold white and blue-grey stars. Coloured stars were tried for a moment and were too much.
+# Each block has several pictures; the game picks one by place (a list in note_block.json), so the pattern does not repeat. (weight, stars)
 d_ = lambda x, y, c: (x, y, 'dot', c, '')
-BLUE, PINK, PURPLE = ('small', 'f6fbff', '48b4f0'), ('small', 'fff0fb', 'f06ac8'), ('bloom', 'fff6ff', 'b25cf0'); CROSS, SPARK, WHITE = ('cross', 'ffffff', '5a74c8'), ('spark', 'ffffff', '6e8ae0'), ('bloom', 'ffffff', '5a74c8')
+CROSS, SPARK, WHITE = ('cross', 'ffffff', '5a74c8'), ('spark', 'ffffff', '6e8ae0'), ('bloom', 'ffffff', '5a74c8')
 MIX = {
  'cyan': [(1, [d_(11, 4, 'dfe6ff'), d_(3, 9, '3c4a78'), d_(7, 14, '2a3358')]), (1, [d_(4, 12, 'dfe6ff'), d_(12, 9, '46548c')]), (1, [d_(8, 7, '8c9ad0'), d_(2, 2, '3c4a78'), d_(13, 13, '2a3358')])],
- 'orange': [(1, [(4, 3, 'pair', 'e6ecff', '46548c'), d_(12, 11, '3c4a78')]), (1, [d_(10, 12, 'aebbe8'), d_(5, 6, '3c4a78')]), (1, [(11, 5, 'pair', 'f6ecff', '7a54b8'), d_(3, 12, '2a3358')])],
- 'light_gray': [(3, [(5, 10, *CROSS), d_(12, 6, 'aebbe8')]), (2, [(10, 5, *BLUE), d_(4, 11, '46548c')]), (2, [(11, 11, *SPARK), d_(3, 4, '8c9ad0')])],
- 'light_blue': [(3, [(10, 11, *PINK), d_(4, 5, '46548c')]), (2, [(5, 5, *SPARK), d_(12, 10, '46548c')]), (1, [(4, 9, *PINK), d_(12, 3, 'aebbe8')])],
- 'yellow': [(2, [(8, 6, *PURPLE), d_(3, 13, '46548c')]), (1, [(7, 9, *WHITE), d_(13, 2, '46548c')])],
- 'brown': [(1, [(6, 4, *CROSS), d_(12, 12, '46548c')]), (1, [(11, 9, *BLUE)])], 'lime': [(1, [(11, 10, *BLUE), (4, 4, *CROSS)]), (1, [(4, 11, *PINK), (11, 4, *SPARK)])],
- 'magenta': [(1, [(4, 12, *PINK), d_(11, 4, '8c9ad0')]), (1, [(10, 6, *SPARK)])], 'purple': [(1, [(9, 9, *PURPLE)]), (1, [(12, 12, *CROSS), d_(5, 7, '46548c')])]}
+ 'orange': [(1, [(4, 3, 'pair', 'e6ecff', '46548c'), d_(12, 11, '3c4a78')]), (1, [d_(10, 12, 'aebbe8'), d_(5, 6, '3c4a78')]), (1, [(11, 5, 'pair', 'e6ecff', '46548c'), d_(3, 12, '2a3358')])],
+ 'light_gray': [(2, [(5, 10, *CROSS), d_(12, 6, 'aebbe8')]), (2, [(10, 5, *CROSS), d_(4, 11, '46548c')]), (1, [(11, 11, 'pair', 'ffffff', '5a74c8'), d_(3, 4, '8c9ad0')])],
+ 'light_blue': [(1, [(10, 11, *SPARK), d_(4, 5, '46548c')]), (1, [(5, 5, *SPARK), d_(12, 10, '46548c')]), (1, [(4, 9, *CROSS), d_(12, 3, 'aebbe8')])],
+ 'yellow': [(1, [(8, 6, *WHITE), d_(3, 13, '46548c')]), (1, [(7, 9, *WHITE), d_(13, 2, '46548c')])],
+ 'brown': [(1, [(6, 4, *CROSS), d_(12, 12, '46548c')]), (1, [(11, 9, *SPARK)])], 'lime': [(1, [(11, 10, *SPARK), (4, 4, *CROSS)]), (1, [(4, 11, *CROSS), (11, 4, *SPARK)])],
+ 'magenta': [(1, [(4, 12, *SPARK), d_(11, 4, '8c9ad0')]), (1, [(10, 6, *SPARK)])], 'purple': [(1, [(9, 9, *CROSS)]), (1, [(12, 12, *CROSS), d_(5, 7, '46548c')])]}
 STEPS = [1, 1, 1, .6, .15, .6]      # one twinkle: mostly lit, then it sinks softly to a faint point and comes back; the game blends between the steps
 TICKS = (11, 13, 9, 15, 12, 10, 14)  # every picture has its own speed, so the roof never blinks as one
 def mixed():
