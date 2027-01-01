@@ -38,9 +38,18 @@ for id, name in CUBES:
 for c, ways in STARS.items():
     id = 'stars_' + c; put(f'{C}models/block/{id}.json', {'parent': 'minecraft:block/template_glazed_terracotta', 'textures': {'pattern': tex(id), 'particle': tex(id)}})
     for w in ways: note(id + ('_' + w if len(ways) > 1 else ''), f"Stars {c.replace('_', ' ').title()}" + (f' ({w.title()})' if len(ways) > 1 else ''), id, TURN[w])
+put(f'{C}models/block/smithing_top.json', {'parent': 'minecraft:block/cube_all', 'textures': {'all': 'minecraft:block/smithing_table_top'}}); note('smithing_top', 'Smithing Top', 'smithing_top')
 for g, border in GLASS.items():   # shown by displays over barriers: only top and bottom where sheets lie in the floor, all sides for single blocks
     f = {s: {'uv': [0, 0, 16, 16], 'texture': '#all'} for s in (('down', 'up', 'north', 'south', 'west', 'east') if border else ('down', 'up'))}
     put(f'{C}models/block/{g}.json', {'parent': 'minecraft:block/block', 'textures': {'all': tex(g), 'particle': tex(g)}, 'elements': [{'from': [0, 0, 0], 'to': [16, 16, 16], 'faces': f}]}); item(f'{C}items/{g}.json', 'clubtopia:block/' + g)
+for g, border in GLASS.items():   # sheets of n x m blocks as one picture facing south; the plugin stretches and turns them
+    for n_ in (1, 2, 4, 8, 16) if border else (1,):
+        for m_ in (1, 2, 4, 8, 16) if border else (1,):
+            u, v = 16 / n_, 16 / m_; id = f'{g}_{n_}x{m_}'
+            put(f'{C}models/block/glass/{id}.json', {'parent': 'minecraft:block/block', 'textures': {'all': tex(g), 'particle': tex(g)}, 'elements': [
+                {'from': [a * u, b * v, 8], 'to': [(a + 1) * u, (b + 1) * v, 8], 'faces': {'south': {'uv': [0, 0, 16, 16], 'texture': '#all'}}} for a in range(n_) for b in range(m_)]})
+            item(f'{C}items/{id}.json', 'clubtopia:block/glass/' + id)
+put(f'{C}models/block/glass/glass_cyan_cube.json', {'parent': 'minecraft:block/cube_all', 'textures': {'all': tex('glass_cyan')}}); item(f'{C}items/glass_cyan_cube.json', 'clubtopia:block/glass/glass_cyan_cube')
 put(f'{C}models/item/glass_waves_pane.json', {'parent': 'minecraft:item/generated', 'textures': {'layer0': tex('glass_waves')}}); item(f'{C}items/glass_waves_pane.json', 'clubtopia:item/glass_waves_pane')
 for l in set(SLABS.values()) | set(STAIRS.values()):
     t = {'bottom': tex(l), 'top': tex(l), 'side': tex(l)}
