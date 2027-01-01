@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/stairs",
+  "textures": {
+    "bottom": "clubtopia:block/light_stripes",
+    "top": "clubtopia:block/light_stripes",
+    "side": "clubtopia:block/light_stripes"
+  }
+}

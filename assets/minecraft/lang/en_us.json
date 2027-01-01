@@ -5,5 +5,17 @@
   "container.inventory": " ",
   "container.crafting": "\u00a7f\ueba4\ueba6\ueba5\ueba7",
   "menu.sendFeedback": "\ue145\ue122\ue146Give Feedback",
-  "menu.reportBugs": "\ue147\ue123\ue148Report Bugs"
+  "menu.reportBugs": "\ue147\ue123\ue148Report Bugs",
+  "block.minecraft.waxed_cut_copper_slab": "Night Floor Slab",
+  "block.minecraft.waxed_exposed_cut_copper_slab": "Carbon Slab",
+  "block.minecraft.waxed_weathered_cut_copper_slab": "Light Stripes Slab",
+  "block.minecraft.waxed_oxidized_cut_copper_slab": "Black Slab",
+  "block.minecraft.waxed_cut_copper_stairs": "Night Floor Stairs",
+  "block.minecraft.waxed_exposed_cut_copper_stairs": "Navy Panel Stairs",
+  "block.minecraft.waxed_weathered_cut_copper_stairs": "Light Stripes Stairs",
+  "block.minecraft.waxed_oxidized_cut_copper_stairs": "Black Stairs",
+  "block.minecraft.waxed_copper_trapdoor": "Dark Speckle Carpet",
+  "block.minecraft.waxed_exposed_copper_trapdoor": "Black Trapdoor",
+  "block.minecraft.waxed_weathered_copper_trapdoor": "Pink Trapdoor",
+  "block.minecraft.waxed_oxidized_copper_trapdoor": "White Trapdoor"
 }

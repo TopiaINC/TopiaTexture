@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "clubtopia:block/carbon_slab"
+    },
+    "type=top": {
+      "model": "clubtopia:block/carbon_slab_top"
+    },
+    "type=double": {
+      "model": "clubtopia:block/carbon"
+    }
+  }
+}

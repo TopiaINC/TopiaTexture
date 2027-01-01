@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/slab",
+  "textures": {
+    "bottom": "clubtopia:block/carbon",
+    "top": "clubtopia:block/carbon",
+    "side": "clubtopia:block/carbon"
+  }
+}

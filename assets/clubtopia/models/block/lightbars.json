@@ -6,7 +6,7 @@
     "south": "clubtopia:block/lightbars",
     "east": "clubtopia:block/lightbars",
     "west": "clubtopia:block/lightbars",
-    "up": "minecraft:block/granite",
-    "down": "minecraft:block/granite"
+    "up": "clubtopia:block/night_floor",
+    "down": "clubtopia:block/night_floor"
   }
 }
