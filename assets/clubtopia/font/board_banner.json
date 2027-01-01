@@ -1,0 +1,13 @@
+{
+  "providers": [
+    {
+      "type": "bitmap",
+      "file": "clubtopia:titles/c4_banner.png",
+      "ascent": 20,
+      "height": 40,
+      "chars": [
+        "c"
+      ]
+    }
+  ]
+}
