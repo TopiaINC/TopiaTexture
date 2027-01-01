@@ -55,13 +55,13 @@ def knit():
     a, b = ('6224a0', '561e90', '4f1a86', '561e90'), ('6828a8', '5c2198', '4f1a86', '5c2198')
     return make(lambda x, y: (b if x % 2 else a)[(y + x // 2 % 2 * 2) % 4])
 def navy():
-    """one plate per block, joint right and below, purple light along the top and left"""
+    """one plate per block in the floor's blues, joint right and below, light along the top and left"""
     def fn(x, y):
-        if x == 15 or y == 15: return '06060e'
-        if y == 0: return '1d1658' if 3 <= x <= 11 else '150f42'
-        if x == 0: return '110e33'
-        if y == 14 or x == 14: return '090d1c'
-        return '0e162c' if y < 6 else '0c1327'
+        if x == 15 or y == 15: return '02040a'
+        if y == 0: return '12204a' if 3 <= x <= 11 else '0e1a3c'
+        if x == 0: return '0c1530'
+        if y == 14 or x == 14: return '060b18'
+        return '0a1226' if y < 6 else '080f20'
     return make(fn)
 def warning():
     def fn(x, y):
