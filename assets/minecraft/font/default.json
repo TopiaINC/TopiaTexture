@@ -29,6 +29,20 @@
     },
     {
       "type": "bitmap",
+      "file": "clubtopia:interface/icons/rarity.png",
+      "ascent": 8,
+      "height": 9,
+      "chars": [
+        "\ue99a",
+        "\ue99b",
+        "\ue99c",
+        "\ue99d",
+        "\ue99e",
+        "\ue99f"
+      ]
+    },
+    {
+      "type": "bitmap",
       "file": "clubtopia:interface/icons/error.png",
       "ascent": 7,
       "height": 7,
