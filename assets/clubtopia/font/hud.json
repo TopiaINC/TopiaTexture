@@ -4,8 +4,9 @@
       "type": "space",
       "advances": {
         " ": 2,
-        "\uE801": -49,
-        "\uE803": -49
+        "\ue801": -49,
+        "\ue803": -49,
+        "\ue807": 1
       }
     },
     {
@@ -13,112 +14,27 @@
       "file": "clubtopia:interface/hud/coin_hud_backdrop.png",
       "ascent": -28,
       "height": 12,
-      "chars": ["\uE800"]
+      "chars": [
+        "\ue800"
+      ]
     },
     {
       "type": "bitmap",
       "file": "clubtopia:interface/hud/star_hud_backdrop.png",
       "ascent": -28,
       "height": 12,
-      "chars": ["\uE802"]
+      "chars": [
+        "\ue802"
+      ]
     },
     {
       "type": "bitmap",
-      "file": "clubtopia:fonts/subscript/0.png",
+      "file": "clubtopia:fonts/counter.png",
       "ascent": -32,
       "height": 5,
-      "chars": ["\u2080"]
-    },
-    {
-      "type": "bitmap",
-      "file": "clubtopia:fonts/subscript/1.png",
-      "ascent": -32,
-      "height": 5,
-      "chars": ["\u2081"]
-    },
-    {
-      "type": "bitmap",
-      "file": "clubtopia:fonts/subscript/2.png",
-      "ascent": -32,
-      "height": 5,
-      "chars": ["\u2082"]
-    },
-    {
-      "type": "bitmap",
-      "file": "clubtopia:fonts/subscript/3.png",
-      "ascent": -32,
-      "height": 5,
-      "chars": ["\u2083"]
-    },
-    {
-      "type": "bitmap",
-      "file": "clubtopia:fonts/subscript/4.png",
-      "ascent": -32,
-      "height": 5,
-      "chars": ["\u2084"]
-    },
-    {
-      "type": "bitmap",
-      "file": "clubtopia:fonts/subscript/5.png",
-      "ascent": -32,
-      "height": 5,
-      "chars": ["\u2085"]
-    },
-    {
-      "type": "bitmap",
-      "file": "clubtopia:fonts/subscript/6.png",
-      "ascent": -32,
-      "height": 5,
-      "chars": ["\u2086"]
-    },
-    {
-      "type": "bitmap",
-      "file": "clubtopia:fonts/subscript/7.png",
-      "ascent": -32,
-      "height": 5,
-      "chars": ["\u2087"]
-    },
-    {
-      "type": "bitmap",
-      "file": "clubtopia:fonts/subscript/8.png",
-      "ascent": -32,
-      "height": 5,
-      "chars": ["\u2088"]
-    },
-    {
-      "type": "bitmap",
-      "file": "clubtopia:fonts/subscript/9.png",
-      "ascent": -32,
-      "height": 5,
-      "chars": ["\u2089"]
-    },
-    {
-      "type": "bitmap",
-      "file": "clubtopia:fonts/subscript/dot.png",
-      "ascent": -32,
-      "height": 5,
-      "chars": ["."]
-    },
-    {
-      "type": "bitmap",
-      "file": "clubtopia:fonts/subscript/k.png",
-      "ascent": -32,
-      "height": 5,
-      "chars": ["\u1D0B"]
-    },
-    {
-      "type": "bitmap",
-      "file": "clubtopia:fonts/subscript/m.png",
-      "ascent": -32,
-      "height": 5,
-      "chars": ["\u1D0D"]
-    },
-    {
-      "type": "bitmap",
-      "file": "clubtopia:fonts/subscript/b.png",
-      "ascent": -32,
-      "height": 5,
-      "chars": ["\u0299"]
+      "chars": [
+        "\u2080\u2081\u2082\u2083\u2084\u2085\u2086\u2087\u2088\u2089.\u1d0b\u1d0d\u0299"
+      ]
     }
   ]
 }

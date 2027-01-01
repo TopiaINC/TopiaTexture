@@ -12,8 +12,8 @@
     {
       "type": "bitmap",
       "file": "clubtopia:interface/icons/coin.png",
-      "ascent": 10,
-      "height": 10,
+      "ascent": 9,
+      "height": 12,
       "chars": [
         "\ue804"
       ]
