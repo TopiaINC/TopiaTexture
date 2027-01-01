@@ -1,0 +1,558 @@
+{
+  "providers": [
+    {
+      "type": "space",
+      "advances": {
+        "\ue000": 1,
+        "\ue001": 2,
+        "\ue002": 4,
+        "\ue003": 8,
+        "\ue004": 16,
+        "\ue005": 32,
+        "\ue006": 64,
+        "\ue007": 128,
+        "\ue008": 256,
+        "\ue010": -1,
+        "\ue011": -2,
+        "\ue012": -4,
+        "\ue013": -8,
+        "\ue014": -16,
+        "\ue015": -32,
+        "\ue016": -64,
+        "\ue017": -128,
+        "\ue018": -256
+      }
+    },
+    {
+      "type": "bitmap",
+      "file": "clubtopia:ui/results/wins_ruby.png",
+      "ascent": 16,
+      "height": 16,
+      "chars": [
+        "\ue100"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "clubtopia:ui/results/team_ruby_80.png",
+      "ascent": -5,
+      "height": 17,
+      "chars": [
+        "\ue110"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "clubtopia:ui/results/team_ruby_79.png",
+      "ascent": -5,
+      "height": 17,
+      "chars": [
+        "\ue111"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "clubtopia:ui/results/team_ruby_53.png",
+      "ascent": -5,
+      "height": 17,
+      "chars": [
+        "\ue112"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "clubtopia:ui/results/team_ruby_52.png",
+      "ascent": -5,
+      "height": 17,
+      "chars": [
+        "\ue113"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "clubtopia:ui/results/team_ruby_39.png",
+      "ascent": -5,
+      "height": 17,
+      "chars": [
+        "\ue114"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "clubtopia:ui/results/team_ruby_40.png",
+      "ascent": -5,
+      "height": 17,
+      "chars": [
+        "\ue115"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "clubtopia:ui/results/gem_ruby.png",
+      "ascent": -8,
+      "height": 9,
+      "chars": [
+        "\ue150"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "clubtopia:ui/results/you_ruby.png",
+      "ascent": -23,
+      "height": 53,
+      "chars": [
+        "\ue160"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "clubtopia:ui/results/wins_lapis.png",
+      "ascent": 16,
+      "height": 16,
+      "chars": [
+        "\ue101"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "clubtopia:ui/results/team_lapis_80.png",
+      "ascent": -5,
+      "height": 17,
+      "chars": [
+        "\ue118"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "clubtopia:ui/results/team_lapis_79.png",
+      "ascent": -5,
+      "height": 17,
+      "chars": [
+        "\ue119"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "clubtopia:ui/results/team_lapis_53.png",
+      "ascent": -5,
+      "height": 17,
+      "chars": [
+        "\ue11a"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "clubtopia:ui/results/team_lapis_52.png",
+      "ascent": -5,
+      "height": 17,
+      "chars": [
+        "\ue11b"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "clubtopia:ui/results/team_lapis_39.png",
+      "ascent": -5,
+      "height": 17,
+      "chars": [
+        "\ue11c"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "clubtopia:ui/results/team_lapis_40.png",
+      "ascent": -5,
+      "height": 17,
+      "chars": [
+        "\ue11d"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "clubtopia:ui/results/gem_lapis.png",
+      "ascent": -8,
+      "height": 9,
+      "chars": [
+        "\ue151"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "clubtopia:ui/results/you_lapis.png",
+      "ascent": -23,
+      "height": 53,
+      "chars": [
+        "\ue161"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "clubtopia:ui/results/wins_emerald.png",
+      "ascent": 16,
+      "height": 16,
+      "chars": [
+        "\ue102"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "clubtopia:ui/results/team_emerald_80.png",
+      "ascent": -5,
+      "height": 17,
+      "chars": [
+        "\ue120"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "clubtopia:ui/results/team_emerald_79.png",
+      "ascent": -5,
+      "height": 17,
+      "chars": [
+        "\ue121"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "clubtopia:ui/results/team_emerald_53.png",
+      "ascent": -5,
+      "height": 17,
+      "chars": [
+        "\ue122"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "clubtopia:ui/results/team_emerald_52.png",
+      "ascent": -5,
+      "height": 17,
+      "chars": [
+        "\ue123"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "clubtopia:ui/results/team_emerald_39.png",
+      "ascent": -5,
+      "height": 17,
+      "chars": [
+        "\ue124"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "clubtopia:ui/results/team_emerald_40.png",
+      "ascent": -5,
+      "height": 17,
+      "chars": [
+        "\ue125"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "clubtopia:ui/results/gem_emerald.png",
+      "ascent": -8,
+      "height": 9,
+      "chars": [
+        "\ue152"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "clubtopia:ui/results/you_emerald.png",
+      "ascent": -23,
+      "height": 53,
+      "chars": [
+        "\ue162"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "clubtopia:ui/results/wins_amethyst.png",
+      "ascent": 16,
+      "height": 16,
+      "chars": [
+        "\ue103"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "clubtopia:ui/results/team_amethyst_80.png",
+      "ascent": -5,
+      "height": 17,
+      "chars": [
+        "\ue128"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "clubtopia:ui/results/team_amethyst_79.png",
+      "ascent": -5,
+      "height": 17,
+      "chars": [
+        "\ue129"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "clubtopia:ui/results/team_amethyst_53.png",
+      "ascent": -5,
+      "height": 17,
+      "chars": [
+        "\ue12a"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "clubtopia:ui/results/team_amethyst_52.png",
+      "ascent": -5,
+      "height": 17,
+      "chars": [
+        "\ue12b"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "clubtopia:ui/results/team_amethyst_39.png",
+      "ascent": -5,
+      "height": 17,
+      "chars": [
+        "\ue12c"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "clubtopia:ui/results/team_amethyst_40.png",
+      "ascent": -5,
+      "height": 17,
+      "chars": [
+        "\ue12d"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "clubtopia:ui/results/gem_amethyst.png",
+      "ascent": -8,
+      "height": 9,
+      "chars": [
+        "\ue153"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "clubtopia:ui/results/you_amethyst.png",
+      "ascent": -23,
+      "height": 53,
+      "chars": [
+        "\ue163"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "clubtopia:ui/results/team_80.png",
+      "ascent": -5,
+      "height": 17,
+      "chars": [
+        "\ue130"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "clubtopia:ui/results/team_79.png",
+      "ascent": -5,
+      "height": 17,
+      "chars": [
+        "\ue131"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "clubtopia:ui/results/team_53.png",
+      "ascent": -5,
+      "height": 17,
+      "chars": [
+        "\ue132"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "clubtopia:ui/results/team_52.png",
+      "ascent": -5,
+      "height": 17,
+      "chars": [
+        "\ue133"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "clubtopia:ui/results/team_39.png",
+      "ascent": -5,
+      "height": 17,
+      "chars": [
+        "\ue134"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "clubtopia:ui/results/team_40.png",
+      "ascent": -5,
+      "height": 17,
+      "chars": [
+        "\ue135"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "clubtopia:ui/results/place_1.png",
+      "ascent": -41,
+      "height": 12,
+      "chars": [
+        "\ue170"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "clubtopia:ui/results/place_2.png",
+      "ascent": -41,
+      "height": 12,
+      "chars": [
+        "\ue171"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "clubtopia:ui/results/place_3.png",
+      "ascent": -41,
+      "height": 12,
+      "chars": [
+        "\ue172"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "clubtopia:ui/results/place_4.png",
+      "ascent": -41,
+      "height": 12,
+      "chars": [
+        "\ue173"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "clubtopia:ui/results/place_5.png",
+      "ascent": -41,
+      "height": 12,
+      "chars": [
+        "\ue174"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "clubtopia:ui/results/place_6.png",
+      "ascent": -41,
+      "height": 12,
+      "chars": [
+        "\ue175"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "clubtopia:ui/results/place_7.png",
+      "ascent": -41,
+      "height": 12,
+      "chars": [
+        "\ue176"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "clubtopia:ui/results/place_8.png",
+      "ascent": -41,
+      "height": 12,
+      "chars": [
+        "\ue177"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "clubtopia:ui/results/place_9.png",
+      "ascent": -41,
+      "height": 12,
+      "chars": [
+        "\ue178"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "clubtopia:ui/results/place_10.png",
+      "ascent": -41,
+      "height": 12,
+      "chars": [
+        "\ue179"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "clubtopia:ui/results/place_11.png",
+      "ascent": -41,
+      "height": 12,
+      "chars": [
+        "\ue17a"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "clubtopia:ui/results/place_12.png",
+      "ascent": -41,
+      "height": 12,
+      "chars": [
+        "\ue17b"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "clubtopia:ui/results/place_13.png",
+      "ascent": -41,
+      "height": 12,
+      "chars": [
+        "\ue17c"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "clubtopia:ui/results/place_14.png",
+      "ascent": -41,
+      "height": 12,
+      "chars": [
+        "\ue17d"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "clubtopia:ui/results/place_15.png",
+      "ascent": -41,
+      "height": 12,
+      "chars": [
+        "\ue17e"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "clubtopia:ui/results/place_16.png",
+      "ascent": -41,
+      "height": 12,
+      "chars": [
+        "\ue17f"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "clubtopia:ui/results/best.png",
+      "ascent": -77,
+      "height": 17,
+      "chars": [
+        "\ue180"
+      ]
+    }
+  ]
+}

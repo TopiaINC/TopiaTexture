@@ -833,6 +833,6 @@ write('shop_social', [bitmap('social', 0, 133, '\uE100'), bitmap('social_party',
 SETTINGS_ENDS = (('on', 4, 9), ('off', 4, 9), ('picked', 4, 9), ('free', 4, 9), ('more', 5, 7))
 write('shop_settings', [bitmap('settings_list', 42, 71, '\uE100')]
     + [bitmap('settings_' + n, 42 + 18 * r + dy, h, chr(0xE110 + 8 * r + i)) for r in range(4) for i, (n, dy, h) in enumerate(SETTINGS_ENDS)])
-for y in (29, 30, 47, 48, 65, 66, 83, 82, 84, 101, 102, 118, 119, *(t + o for t in SERVER_TOPS for o in (9, 20))):
+for y in (29, 30, 47, 48, 49, 59, 65, 66, 78, 79, 83, 82, 84, 98, 101, 102, 118, 119, *(t + o for t in SERVER_TOPS for o in (9, 20))):
     write(f'shop_{y}', [bitmap('text', y, 6, *text_rows), bitmap('coin', y - 3, 12, '\uE130'), bitmap('star', y - 3, 12, '\uE131')])
 print('narrow glyphs:', {c: len(g.split()[0]) for c, g in GLYPHS.items() if len(g.split()[0]) != 5})
