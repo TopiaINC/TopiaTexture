@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "clubtopia:block/c4_empty"
+    "model": "clubtopia:block/games/connectfour/c4_empty"
   }
 }

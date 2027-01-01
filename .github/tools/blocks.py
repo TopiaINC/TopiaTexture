@@ -6,11 +6,12 @@
 Run from the pack root; needs Pillow. Bubbles and game boards are 32x32 per block, the rest 16x16. Walls and lights tile
 sideways, bubbles in every direction, and every animation loops.
 """
+from places import block
 import json, math
 from PIL import Image
 
 N = 32
-TEX, MODEL = 'assets/clubtopia/textures/block/', 'assets/clubtopia/models/block/'
+TEX, MODEL = 'assets/clubtopia/textures/', 'assets/clubtopia/models/'
 def rgb(h): return tuple(int(h[i:i + 2], 16) for i in (1, 3, 5)) if isinstance(h, str) else h
 def mix(a, b, t): a, b, t = rgb(a), rgb(b), min(1, max(0, t)); return tuple(round(x + (y - x) * t) for x, y in zip(a, b))
 def ramp(cols, t):
@@ -43,7 +44,7 @@ def line_model(tex, low):
     parts = [box(low, low + 5, '#line', 0)]
     if low: parts.append(box(0, low, '#wall', 16 - low))
     if low + 5 < 16: parts.append(box(low + 5, 16, '#wall', 0))
-    return {'parent': 'minecraft:block/block', 'textures': {'particle': '#wall', 'wall': 'minecraft:block/black_concrete', 'line': f'clubtopia:block/{tex}'}, 'elements': parts}
+    return {'parent': 'minecraft:block/block', 'textures': {'particle': '#wall', 'wall': 'minecraft:block/black_concrete', 'line': f'clubtopia:{block(tex)}'}, 'elements': parts}
 
 # -- light bars: two bars on black that fade between pink, violet and blue, with a soft ripple along them
 GLOW = ('#f01fc0', '#e01fd8', '#a02cf5', '#5a3cff', '#1f7dff', '#1f9dff', '#1f7dff', '#5a3cff', '#a02cf5', '#e01fd8')
@@ -162,12 +163,12 @@ def write():
     for n, (fs, time) in OUT.items():
         w, h = fs[0].size; o = Image.new('RGB', (w, h * len(fs)))
         for i, f in enumerate(fs): o.paste(f, (0, h * i))
-        o.save(TEX + n + '.png', optimize=True)
-        if time: json.dump({'animation': {'frametime': time, 'interpolate': n == 'lightbars'}}, open(TEX + n + '.png.mcmeta', 'w'), indent=2)
+        o.save(TEX + block(n) + '.png', optimize=True)
+        if time: json.dump({'animation': {'frametime': time, 'interpolate': n == 'lightbars'}}, open(TEX + block(n) + '.png.mcmeta', 'w'), indent=2)
         if n[:5] == 'line_': continue
-        side, cap = f'clubtopia:block/{n}', 'minecraft:block/granite' if n in ('equalizer', 'lightbars') else f'clubtopia:block/{n}'
-        json.dump({'parent': 'minecraft:block/cube', 'textures': {'particle': side, **{s: side for s in ('north', 'south', 'east', 'west')}, 'up': cap, 'down': cap}}, open(MODEL + n + '.json', 'w'), indent=2)
-    for n, l in LINES.items(): json.dump(line_model(*l), open(MODEL + n + '.json', 'w'), indent=2)
+        side, cap = f'clubtopia:{block(n)}', 'minecraft:block/granite' if n in ('equalizer', 'lightbars') else f'clubtopia:{block(n)}'
+        json.dump({'parent': 'minecraft:block/cube', 'textures': {'particle': side, **{s: side for s in ('north', 'south', 'east', 'west')}, 'up': cap, 'down': cap}}, open(MODEL + block(n) + '.json', 'w'), indent=2)
+    for n, l in LINES.items(): json.dump(line_model(*l), open(MODEL + block(n) + '.json', 'w'), indent=2)
 if __name__ == '__main__':
     assert bubbles(1.0).tobytes() == OUT['bubbles'][0][0].tobytes() and bars(1.0).tobytes() == OUT['lightbars'][0][0].tobytes() and equal(12).tobytes() == OUT['equalizer'][0][0].tobytes(), 'an animation does not loop'
     write(); print(len(OUT) - 2 + len(LINES), 'blocks')

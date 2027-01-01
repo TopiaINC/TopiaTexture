@@ -6,6 +6,7 @@
 Beside the plants: floating islands without a frame, 4 x 6 blocks. In the middle: the party, 4 x 5 blocks with a frame and half a block of wall round it.
 Writes the pictures, their models and items for item displays; with a file name only a picture of all three.
 """
+from places import item
 import json, os, random, sys
 from PIL import Image
 sys.dont_write_bytecode = True
@@ -80,12 +81,12 @@ def middle():
 def model(name, w, h):
     """One flat piece on the wall. The item display stands in the middle, half a block in front of the wall, scale h, yaw 180."""
     m = lambda v: round(8 + v * 16 / h, 4)
-    return {'textures': {'0': f'clubtopia:item/{name}', 'particle': f'clubtopia:item/{name}'}, 'elements': [{'from': [m(-w / 2), 0, m(-.48)], 'to': [m(w / 2), 16, m(-.48)], 'shade': False, 'light_emission': 15, 'faces': {'south': {'uv': [0, 0, 16, 16], 'texture': '#0', 'tintindex': 0}}}]}
+    return {'textures': {'0': f'clubtopia:{item(name)}', 'particle': f'clubtopia:{item(name)}'}, 'elements': [{'from': [m(-w / 2), 0, m(-.48)], 'to': [m(w / 2), 16, m(-.48)], 'shade': False, 'light_emission': 15, 'faces': {'south': {'uv': [0, 0, 16, 16], 'texture': '#0', 'tintindex': 0}}}]}
 def main():
     pics = {'plant_wall_left': islands(True), 'plant_wall_middle': middle(), 'plant_wall_right': islands(False)}
     if len(sys.argv) > 1:
         o = Image.new('RGBA', (BW * 3 + 32, BH)); [o.paste(q, (i * (BW + 16), (BH - q.height) // 2)) for i, q in enumerate(pics.values())]; o.save(sys.argv[1]); return
     for name, q in pics.items():
-        q.save(f'{C.A}textures/item/{name}.png', optimize=True); json.dump(model(name, q.width // 32, q.height // 32), open(f'{C.A}models/item/{name}.json', 'w'), indent=2)
-        json.dump({'model': {'type': 'minecraft:model', 'model': f'clubtopia:item/{name}', 'tints': [{'type': 'minecraft:constant', 'value': 0xFDFEFD}]}}, open(f'{C.A}items/{name}.json', 'w'), indent=2)   # the tint gives full light, see lobby_corners.py
+        q.save(f'{C.A}textures/{item(name)}.png', optimize=True); json.dump(model(name, q.width // 32, q.height // 32), open(f'{C.A}models/{item(name)}.json', 'w'), indent=2)
+        json.dump({'model': {'type': 'minecraft:model', 'model': f'clubtopia:{item(name)}', 'tints': [{'type': 'minecraft:constant', 'value': 0xFDFEFD}]}}, open(f'{C.A}items/{name}.json', 'w'), indent=2)   # the tint gives full light, see lobby_corners.py
 if __name__ == '__main__': main()

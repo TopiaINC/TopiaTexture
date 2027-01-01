@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:block/cube",
+  "textures": {
+    "particle": "clubtopia:block/games/tictactoe/ttt_tile_tl",
+    "north": "clubtopia:block/games/tictactoe/ttt_tile_tl",
+    "south": "clubtopia:block/games/tictactoe/ttt_tile_tl",
+    "east": "clubtopia:block/games/tictactoe/ttt_tile_tl",
+    "west": "clubtopia:block/games/tictactoe/ttt_tile_tl",
+    "up": "clubtopia:block/games/tictactoe/ttt_tile_tl",
+    "down": "clubtopia:block/games/tictactoe/ttt_tile_tl"
+  }
+}

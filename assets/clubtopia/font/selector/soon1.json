@@ -2,7 +2,7 @@
   "providers": [
     {
       "type": "bitmap",
-      "file": "clubtopia:font/selector/soon1.png",
+      "file": "clubtopia:lobby/selector_wall/soon1.png",
       "ascent": 46,
       "height": 96,
       "chars": [

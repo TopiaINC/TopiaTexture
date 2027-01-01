@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "clubtopia:block/night_floor_stairs"
+    "model": "clubtopia:block/stairs/night_floor_stairs"
   }
 }

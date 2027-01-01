@@ -2,7 +2,7 @@
   "providers": [
     {
       "type": "bitmap",
-      "file": "minecraft:clubtopia/images/signs/spawnsign1.png",
+      "file": "clubtopia:lobby/signs/spawnsign1.png",
       "ascent": 7,
       "height": 20,
       "chars": [
@@ -11,7 +11,7 @@
     },
     {
       "type": "bitmap",
-      "file": "minecraft:clubtopia/icons/coin.png",
+      "file": "clubtopia:interface/icons/coin.png",
       "ascent": 10,
       "height": 10,
       "chars": [
@@ -20,7 +20,7 @@
     },
     {
       "type": "bitmap",
-      "file": "minecraft:clubtopia/icons/error.png",
+      "file": "clubtopia:interface/icons/error.png",
       "ascent": 7,
       "height": 7,
       "chars": [
@@ -29,7 +29,7 @@
     },
     {
       "type": "bitmap",
-      "file": "minecraft:clubtopia/icons/success.png",
+      "file": "clubtopia:interface/icons/success.png",
       "ascent": 7,
       "height": 7,
       "chars": [
@@ -38,7 +38,7 @@
     },
     {
       "type": "bitmap",
-      "file": "minecraft:clubtopia/icons/warn.png",
+      "file": "clubtopia:interface/icons/warn.png",
       "ascent": 7,
       "height": 7,
       "chars": [
@@ -47,7 +47,7 @@
     },
     {
       "type": "bitmap",
-      "file": "minecraft:clubtopia/icons/voice-icon.png",
+      "file": "clubtopia:interface/icons/voice-icon.png",
       "ascent": 7,
       "height": 7,
       "chars": [
@@ -56,7 +56,7 @@
     },
     {
       "type": "bitmap",
-      "file": "minecraft:clubtopia/icons/added.png",
+      "file": "clubtopia:interface/icons/added.png",
       "ascent": 7,
       "height": 7,
       "chars": [
@@ -65,7 +65,7 @@
     },
     {
       "type": "bitmap",
-      "file": "minecraft:clubtopia/images/signs/spawnsign1.png",
+      "file": "clubtopia:lobby/signs/spawnsign1.png",
       "ascent": 40,
       "height": 120,
       "chars": [
@@ -74,7 +74,7 @@
     },
     {
       "type": "bitmap",
-      "file": "minecraft:clubtopia/images/signs/spawnsign1.png",
+      "file": "clubtopia:lobby/signs/spawnsign1.png",
       "ascent": 350,
       "height": 578,
       "chars": [
@@ -83,7 +83,7 @@
     },
     {
       "type": "bitmap",
-      "file": "minecraft:clubtopia/images/logo.png",
+      "file": "clubtopia:interface/logo/logo.png",
       "ascent": 40,
       "height": 120,
       "chars": [
@@ -92,7 +92,7 @@
     },
     {
       "type": "bitmap",
-      "file": "minecraft:clubtopia/images/logo.png",
+      "file": "clubtopia:interface/logo/logo.png",
       "ascent": 20,
       "height": 30,
       "chars": [
@@ -101,7 +101,7 @@
     },
     {
       "type": "bitmap",
-      "file": "minecraft:clubtopia/images/selector/games.png",
+      "file": "clubtopia:interface/game_selector/games.png",
       "ascent": 32,
       "height": 80,
       "chars": [
@@ -110,7 +110,7 @@
     },
     {
       "type": "bitmap",
-      "file": "minecraft:clubtopia/overlay/black.png",
+      "file": "clubtopia:interface/overlay/black.png",
       "ascent": 1200,
       "height": 2048,
       "chars": [
@@ -119,7 +119,7 @@
     },
     {
       "type": "bitmap",
-      "file": "minecraft:clubtopia/images/selector/event.png",
+      "file": "clubtopia:interface/game_selector/event.png",
       "ascent": 40,
       "height": 120,
       "chars": [
@@ -128,7 +128,7 @@
     },
     {
       "type": "bitmap",
-      "file": "minecraft:clubtopia/images/selector/spawn.png",
+      "file": "clubtopia:interface/game_selector/spawn.png",
       "ascent": 32,
       "height": 80,
       "chars": [
@@ -137,7 +137,7 @@
     },
     {
       "type": "bitmap",
-      "file": "minecraft:clubtopia/images/selector/store.png",
+      "file": "clubtopia:interface/game_selector/store.png",
       "ascent": 32,
       "height": 80,
       "chars": [
@@ -146,7 +146,7 @@
     },
     {
       "type": "bitmap",
-      "file": "minecraft:clubtopia/images/selector/game1.png",
+      "file": "clubtopia:interface/game_selector/game1.png",
       "ascent": 32,
       "height": 80,
       "chars": [
@@ -155,7 +155,7 @@
     },
     {
       "type": "bitmap",
-      "file": "minecraft:clubtopia/images/selector/game2.png",
+      "file": "clubtopia:interface/game_selector/game2.png",
       "ascent": 32,
       "height": 80,
       "chars": [
@@ -164,7 +164,7 @@
     },
     {
       "type": "bitmap",
-      "file": "minecraft:clubtopia/images/selector/game3.png",
+      "file": "clubtopia:interface/game_selector/game3.png",
       "ascent": 32,
       "height": 80,
       "chars": [
@@ -173,7 +173,7 @@
     },
     {
       "type": "bitmap",
-      "file": "minecraft:clubtopia/images/signs/lounge_sign.png",
+      "file": "clubtopia:lobby/signs/lounge_sign.png",
       "ascent": 40,
       "height": 120,
       "chars": [
@@ -182,7 +182,7 @@
     },
     {
       "type": "bitmap",
-      "file": "minecraft:clubtopia/images/signs/market_sign.png",
+      "file": "clubtopia:lobby/signs/market_sign.png",
       "ascent": 40,
       "height": 120,
       "chars": [
@@ -191,7 +191,7 @@
     },
     {
       "type": "bitmap",
-      "file": "minecraft:clubtopia/images/signs/sky_lounge_sign.png",
+      "file": "clubtopia:lobby/signs/sky_lounge_sign.png",
       "ascent": 40,
       "height": 120,
       "chars": [
@@ -200,7 +200,7 @@
     },
     {
       "type": "bitmap",
-      "file": "minecraft:clubtopia/images/signs/down_sign.png",
+      "file": "clubtopia:lobby/signs/down_sign.png",
       "ascent": 40,
       "height": 120,
       "chars": [
@@ -209,7 +209,7 @@
     },
     {
       "type": "bitmap",
-      "file": "minecraft:clubtopia/images/signs/shop_backdrop.png",
+      "file": "clubtopia:lobby/signs/shop_backdrop.png",
       "ascent": 64,
       "height": 67,
       "chars": [
@@ -218,7 +218,7 @@
     },
     {
       "type": "bitmap",
-      "file": "minecraft:clubtopia/images/signs/logo_hd.png",
+      "file": "clubtopia:lobby/signs/logo_hd.png",
       "ascent": 350,
       "height": 578,
       "chars": [
@@ -227,7 +227,7 @@
     },
     {
       "type": "bitmap",
-      "file": "minecraft:clubtopia/images/signs/logo_tab.png",
+      "file": "clubtopia:lobby/signs/logo_tab.png",
       "ascent": -4,
       "height": 30,
       "chars": [
@@ -243,7 +243,7 @@
     },
     {
       "type": "bitmap",
-      "file": "minecraft:clubtopia/images/signs/welcome.png",
+      "file": "clubtopia:lobby/signs/welcome.png",
       "ascent": 61,
       "height": 64,
       "chars": [
@@ -252,7 +252,7 @@
     },
     {
       "type": "bitmap",
-      "file": "minecraft:clubtopia/images/signs/lobby_corners.png",
+      "file": "clubtopia:lobby/signs/lobby_corners.png",
       "ascent": 29,
       "height": 32,
       "chars": [
@@ -262,7 +262,7 @@
     },
     {
       "type": "bitmap",
-      "file": "minecraft:clubtopia/images/selector/select.png",
+      "file": "clubtopia:interface/game_selector/select.png",
       "ascent": 32,
       "height": 80,
       "chars": [
@@ -272,7 +272,7 @@
     },
     {
       "type": "bitmap",
-      "file": "minecraft:clubtopia/titles/banners.png",
+      "file": "clubtopia:interface/titles/banners.png",
       "ascent": 7,
       "height": 7,
       "chars": [
@@ -318,7 +318,7 @@
     },
     {
       "type": "bitmap",
-      "file": "minecraft:clubtopia/titles/banner_color.png",
+      "file": "clubtopia:interface/titles/banner_color.png",
       "ascent": 7,
       "height": 7,
       "chars": [
@@ -327,7 +327,7 @@
     },
     {
       "type": "bitmap",
-      "file": "minecraft:clubtopia/titles/title_ico_tab.png",
+      "file": "clubtopia:cosmetics/badges/title_ico_tab.png",
       "ascent": 7,
       "height": 7,
       "chars": [
@@ -353,7 +353,7 @@
     },
     {
       "type": "bitmap",
-      "file": "minecraft:clubtopia/images/notifications/announce_frame.png",
+      "file": "clubtopia:interface/notifications/announce_frame.png",
       "ascent": 20,
       "height": 40,
       "chars": [
@@ -362,7 +362,7 @@
     },
     {
       "type": "bitmap",
-      "file": "minecraft:clubtopia/images/notifications/notifications.png",
+      "file": "clubtopia:interface/notifications/notifications.png",
       "ascent": 20,
       "height": 40,
       "chars": [
@@ -415,7 +415,7 @@
     },
     {
       "type": "bitmap",
-      "file": "minecraft:clubtopia/ui/black_box.png",
+      "file": "clubtopia:interface/menus/black_box.png",
       "ascent": 250,
       "height": 2000,
       "chars": [
@@ -424,7 +424,7 @@
     },
     {
       "type": "bitmap",
-      "file": "minecraft:clubtopia/ui/4slotuis.png",
+      "file": "clubtopia:interface/menus/4slotuis.png",
       "ascent": 19,
       "height": 103,
       "chars": [
@@ -439,7 +439,7 @@
     },
     {
       "type": "bitmap",
-      "file": "minecraft:clubtopia/ui/games_menu.png",
+      "file": "clubtopia:interface/menus/games_menu.png",
       "ascent": 19,
       "height": 103,
       "chars": [
@@ -448,7 +448,7 @@
     },
     {
       "type": "bitmap",
-      "file": "minecraft:clubtopia/ui/phone_settings.png",
+      "file": "clubtopia:interface/phone/phone_settings.png",
       "ascent": 19,
       "height": 103,
       "chars": [
@@ -457,7 +457,7 @@
     },
     {
       "type": "bitmap",
-      "file": "minecraft:clubtopia/ui/phone_settings_states.png",
+      "file": "clubtopia:interface/phone/phone_settings_states.png",
       "ascent": 19,
       "height": 103,
       "chars": [
@@ -469,7 +469,7 @@
     },
     {
       "type": "bitmap",
-      "file": "minecraft:clubtopia/ui/phone_games.png",
+      "file": "clubtopia:interface/phone/phone_games.png",
       "ascent": 19,
       "height": 103,
       "chars": [
@@ -478,7 +478,7 @@
     },
     {
       "type": "bitmap",
-      "file": "minecraft:clubtopia/ui/phone_party.png",
+      "file": "clubtopia:interface/phone/phone_party.png",
       "ascent": 19,
       "height": 103,
       "chars": [
@@ -487,7 +487,7 @@
     },
     {
       "type": "bitmap",
-      "file": "minecraft:clubtopia/ui/view_profile/theme_sprite.png",
+      "file": "clubtopia:interface/profile/theme_sprite.png",
       "ascent": -9,
       "height": 60,
       "chars": [
@@ -499,7 +499,7 @@
     },
     {
       "type": "bitmap",
-      "file": "minecraft:clubtopia/ui/view_profile/profile_ui_overlay.png",
+      "file": "clubtopia:interface/profile/profile_ui_overlay.png",
       "ascent": -4,
       "height": 72,
       "chars": [
@@ -508,7 +508,7 @@
     },
     {
       "type": "bitmap",
-      "file": "minecraft:clubtopia/ui/view_profile/button_icons.png",
+      "file": "clubtopia:interface/profile/button_icons.png",
       "ascent": -6,
       "height": 66,
       "chars": [
@@ -517,7 +517,7 @@
     },
     {
       "type": "bitmap",
-      "file": "clubtopia:ui/shop/trade.png",
+      "file": "clubtopia:interface/shop/trade.png",
       "ascent": 19,
       "height": 133,
       "chars": [
@@ -526,7 +526,7 @@
     },
     {
       "type": "bitmap",
-      "file": "clubtopia:ui/shop/trade_left.png",
+      "file": "clubtopia:interface/shop/trade_left.png",
       "ascent": 19,
       "height": 133,
       "chars": [
@@ -535,7 +535,7 @@
     },
     {
       "type": "bitmap",
-      "file": "clubtopia:ui/shop/trade_right.png",
+      "file": "clubtopia:interface/shop/trade_right.png",
       "ascent": 19,
       "height": 133,
       "chars": [
@@ -544,7 +544,7 @@
     },
     {
       "type": "bitmap",
-      "file": "clubtopia:ui/shop/trade_in_1.png",
+      "file": "clubtopia:interface/shop/trade_in_1.png",
       "ascent": 19,
       "height": 133,
       "chars": [
@@ -553,7 +553,7 @@
     },
     {
       "type": "bitmap",
-      "file": "clubtopia:ui/shop/trade_in_2.png",
+      "file": "clubtopia:interface/shop/trade_in_2.png",
       "ascent": 19,
       "height": 133,
       "chars": [
@@ -562,7 +562,7 @@
     },
     {
       "type": "bitmap",
-      "file": "clubtopia:ui/shop/trade_in_3.png",
+      "file": "clubtopia:interface/shop/trade_in_3.png",
       "ascent": 19,
       "height": 133,
       "chars": [
@@ -571,7 +571,7 @@
     },
     {
       "type": "bitmap",
-      "file": "minecraft:clubtopia/ui/trade/headers.png",
+      "file": "clubtopia:interface/trade/headers.png",
       "ascent": 19,
       "height": 54,
       "chars": [
@@ -580,7 +580,7 @@
     },
     {
       "type": "bitmap",
-      "file": "minecraft:clubtopia/ui/6slotuis.png",
+      "file": "clubtopia:interface/menus/6slotuis.png",
       "ascent": 19,
       "height": 133,
       "chars": [
@@ -597,7 +597,7 @@
     },
     {
       "type": "bitmap",
-      "file": "minecraft:clubtopia/ui/trade/trade_frame_clean.png",
+      "file": "clubtopia:interface/trade/trade_frame_clean.png",
       "ascent": 19,
       "height": 133,
       "chars": [
@@ -606,7 +606,7 @@
     },
     {
       "type": "bitmap",
-      "file": "minecraft:clubtopia/ui/trade/trade_header_bar.png",
+      "file": "clubtopia:interface/trade/trade_header_bar.png",
       "ascent": 16,
       "height": 16,
       "chars": [
@@ -615,7 +615,7 @@
     },
     {
       "type": "bitmap",
-      "file": "minecraft:clubtopia/ui/trade/accept_1_bar.png",
+      "file": "clubtopia:interface/trade/accept_1_bar.png",
       "ascent": 16,
       "height": 16,
       "chars": [
@@ -624,7 +624,7 @@
     },
     {
       "type": "bitmap",
-      "file": "minecraft:clubtopia/ui/trade/accept_2_bar.png",
+      "file": "clubtopia:interface/trade/accept_2_bar.png",
       "ascent": 16,
       "height": 16,
       "chars": [
@@ -633,7 +633,7 @@
     },
     {
       "type": "bitmap",
-      "file": "minecraft:clubtopia/ui/trade/accept_3_bar.png",
+      "file": "clubtopia:interface/trade/accept_3_bar.png",
       "ascent": 16,
       "height": 16,
       "chars": [
@@ -642,7 +642,7 @@
     },
     {
       "type": "bitmap",
-      "file": "minecraft:clubtopia/images/notifications/staffchat.png",
+      "file": "clubtopia:interface/notifications/staffchat.png",
       "ascent": 7,
       "height": 7,
       "chars": [
@@ -651,7 +651,7 @@
     },
     {
       "type": "bitmap",
-      "file": "minecraft:clubtopia/titles/ranktitles.png",
+      "file": "clubtopia:interface/tags/ranktitles.png",
       "ascent": 7,
       "height": 7,
       "chars": [
@@ -663,7 +663,7 @@
     },
     {
       "type": "bitmap",
-      "file": "minecraft:clubtopia/images/inventory/left.png",
+      "file": "clubtopia:interface/inventory/left.png",
       "ascent": 13,
       "height": 167,
       "chars": [
@@ -672,7 +672,7 @@
     },
     {
       "type": "bitmap",
-      "file": "minecraft:clubtopia/images/inventory/right.png",
+      "file": "clubtopia:interface/inventory/right.png",
       "ascent": 13,
       "height": 167,
       "chars": [
@@ -681,7 +681,7 @@
     },
     {
       "type": "bitmap",
-      "file": "minecraft:clubtopia/titles/badges.png",
+      "file": "clubtopia:cosmetics/badges/badges.png",
       "ascent": 7,
       "height": 7,
       "chars": [
@@ -691,28 +691,28 @@
     },
     {
       "type": "bitmap",
-      "file": "minecraft:clubtopia/titles/lasertag_bar.png",
+      "file": "clubtopia:games/lasertag/lasertag_bar.png",
       "ascent": 7,
       "height": 7,
       "chars": ["\uEC64\uEC65\uEC66"]
     },
     {
       "type": "bitmap",
-      "file": "minecraft:clubtopia/titles/vanish_banner.png",
+      "file": "clubtopia:interface/hud/vanish_banner.png",
       "ascent": 8,
       "height": 15,
       "chars": ["\uE152"]
     },
     {
       "type": "bitmap",
-      "file": "minecraft:clubtopia/titles/premium_sign.png",
+      "file": "clubtopia:lobby/signs/premium_sign.png",
       "ascent": 8,
       "height": 9,
       "chars": ["\uE153"]
     },
     {
       "type": "bitmap",
-      "file": "minecraft:clubtopia/titles/title_cells.png",
+      "file": "clubtopia:interface/titles/title_cells.png",
       "ascent": 7,
       "height": 7,
       "chars": [
@@ -721,7 +721,7 @@
     },
     {
       "type": "bitmap",
-      "file": "minecraft:clubtopia/titles/title_letters.png",
+      "file": "clubtopia:interface/titles/title_letters.png",
       "ascent": 7,
       "height": 7,
       "chars": [
@@ -730,7 +730,7 @@
     },
     {
       "type": "bitmap",
-      "file": "minecraft:clubtopia/titles/tag_back.png",
+      "file": "clubtopia:interface/tags/tag_back.png",
       "ascent": 7,
       "height": 7,
       "chars": [
@@ -743,7 +743,7 @@
     },
     {
       "type": "bitmap",
-      "file": "minecraft:clubtopia/titles/tag_text.png",
+      "file": "clubtopia:interface/tags/tag_text.png",
       "ascent": 7,
       "height": 7,
       "chars": [
@@ -771,7 +771,7 @@
     },
     {
       "type": "bitmap",
-      "file": "minecraft:clubtopia/font/bubble/chat_1_left.png",
+      "file": "clubtopia:interface/chat/bubbles/chat_1_left.png",
       "ascent": 9,
       "height": 13,
       "chars": [
@@ -780,7 +780,7 @@
     },
     {
       "type": "bitmap",
-      "file": "minecraft:clubtopia/font/bubble/chat_1_middle.png",
+      "file": "clubtopia:interface/chat/bubbles/chat_1_middle.png",
       "ascent": 9,
       "height": 13,
       "chars": [
@@ -789,7 +789,7 @@
     },
     {
       "type": "bitmap",
-      "file": "minecraft:clubtopia/font/bubble/chat_1_right.png",
+      "file": "clubtopia:interface/chat/bubbles/chat_1_right.png",
       "ascent": 9,
       "height": 13,
       "chars": [
@@ -798,7 +798,7 @@
     },
     {
       "type": "bitmap",
-      "file": "minecraft:clubtopia/font/bubble/chat_1_tail.png",
+      "file": "clubtopia:interface/chat/bubbles/chat_1_tail.png",
       "ascent": 9,
       "height": 13,
       "chars": [
@@ -807,7 +807,7 @@
     },
     {
       "type": "bitmap",
-      "file": "minecraft:clubtopia/font/bubble/chat_2_left.png",
+      "file": "clubtopia:interface/chat/bubbles/chat_2_left.png",
       "ascent": 19,
       "height": 23,
       "chars": [
@@ -816,7 +816,7 @@
     },
     {
       "type": "bitmap",
-      "file": "minecraft:clubtopia/font/bubble/chat_2_middle.png",
+      "file": "clubtopia:interface/chat/bubbles/chat_2_middle.png",
       "ascent": 19,
       "height": 23,
       "chars": [
@@ -825,7 +825,7 @@
     },
     {
       "type": "bitmap",
-      "file": "minecraft:clubtopia/font/bubble/chat_2_right.png",
+      "file": "clubtopia:interface/chat/bubbles/chat_2_right.png",
       "ascent": 19,
       "height": 23,
       "chars": [
@@ -834,7 +834,7 @@
     },
     {
       "type": "bitmap",
-      "file": "minecraft:clubtopia/font/bubble/chat_2_tail.png",
+      "file": "clubtopia:interface/chat/bubbles/chat_2_tail.png",
       "ascent": 19,
       "height": 23,
       "chars": [
@@ -843,7 +843,7 @@
     },
     {
       "type": "bitmap",
-      "file": "minecraft:clubtopia/font/bubble/chat_3_left.png",
+      "file": "clubtopia:interface/chat/bubbles/chat_3_left.png",
       "ascent": 29,
       "height": 33,
       "chars": [
@@ -852,7 +852,7 @@
     },
     {
       "type": "bitmap",
-      "file": "minecraft:clubtopia/font/bubble/chat_3_middle.png",
+      "file": "clubtopia:interface/chat/bubbles/chat_3_middle.png",
       "ascent": 29,
       "height": 33,
       "chars": [
@@ -861,7 +861,7 @@
     },
     {
       "type": "bitmap",
-      "file": "minecraft:clubtopia/font/bubble/chat_3_right.png",
+      "file": "clubtopia:interface/chat/bubbles/chat_3_right.png",
       "ascent": 29,
       "height": 33,
       "chars": [
@@ -870,7 +870,7 @@
     },
     {
       "type": "bitmap",
-      "file": "minecraft:clubtopia/font/bubble/chat_3_tail.png",
+      "file": "clubtopia:interface/chat/bubbles/chat_3_tail.png",
       "ascent": 29,
       "height": 33,
       "chars": [
@@ -879,7 +879,7 @@
     },
     {
       "type": "bitmap",
-      "file": "minecraft:clubtopia/images/esc/logo.png",
+      "file": "clubtopia:interface/pause_menu/scene/logo.png",
       "ascent": 56,
       "height": 56,
       "chars": [
@@ -888,7 +888,7 @@
     },
     {
       "type": "bitmap",
-      "file": "minecraft:clubtopia/images/esc/dj.png",
+      "file": "clubtopia:interface/pause_menu/scene/dj.png",
       "ascent": 20,
       "height": 28,
       "chars": [
@@ -897,7 +897,7 @@
     },
     {
       "type": "bitmap",
-      "file": "minecraft:clubtopia/images/esc/party.png",
+      "file": "clubtopia:interface/pause_menu/scene/party.png",
       "ascent": 22,
       "height": 30,
       "chars": [
@@ -906,7 +906,7 @@
     },
     {
       "type": "bitmap",
-      "file": "minecraft:clubtopia/images/esc/climber.png",
+      "file": "clubtopia:interface/pause_menu/scene/climber.png",
       "ascent": 22,
       "height": 31,
       "chars": [
@@ -915,7 +915,7 @@
     },
     {
       "type": "bitmap",
-      "file": "minecraft:clubtopia/images/esc/astro.png",
+      "file": "clubtopia:interface/pause_menu/scene/astro.png",
       "ascent": 28,
       "height": 37,
       "chars": [
@@ -924,7 +924,7 @@
     },
     {
       "type": "bitmap",
-      "file": "minecraft:clubtopia/images/esc/froggy.png",
+      "file": "clubtopia:interface/pause_menu/scene/froggy.png",
       "ascent": 25,
       "height": 33,
       "chars": [
@@ -933,7 +933,7 @@
     },
     {
       "type": "bitmap",
-      "file": "minecraft:clubtopia/images/esc/star.png",
+      "file": "clubtopia:interface/pause_menu/scene/star.png",
       "ascent": 28,
       "height": 37,
       "chars": [
@@ -942,7 +942,7 @@
     },
     {
       "type": "bitmap",
-      "file": "minecraft:clubtopia/images/esc/box.png",
+      "file": "clubtopia:interface/pause_menu/scene/box.png",
       "ascent": -11,
       "height": 48,
       "chars": [
@@ -981,7 +981,7 @@
     },
     {
       "type": "bitmap",
-      "file": "minecraft:clubtopia/images/esc_logo.png",
+      "file": "clubtopia:interface/pause_menu/esc_logo.png",
       "ascent": -20,
       "height": 35,
       "chars": [
@@ -990,7 +990,7 @@
     },
     {
       "type": "bitmap",
-      "file": "minecraft:clubtopia/images/esc_split.png",
+      "file": "clubtopia:interface/pause_menu/esc_split.png",
       "ascent": -32768,
       "height": -3,
       "chars": [
@@ -999,7 +999,7 @@
     },
     {
       "type": "bitmap",
-      "file": "minecraft:clubtopia/images/esc_portrait.png",
+      "file": "clubtopia:interface/pause_menu/esc_portrait.png",
       "ascent": -12,
       "height": 50,
       "chars": [
@@ -1008,7 +1008,7 @@
     },
     {
       "type": "bitmap",
-      "file": "minecraft:clubtopia/images/esc_text.png",
+      "file": "clubtopia:interface/pause_menu/esc_text.png",
       "ascent": -12,
       "height": 50,
       "chars": [
@@ -1017,7 +1017,7 @@
     },
     {
       "type": "bitmap",
-      "file": "minecraft:clubtopia/ui/inventory_scroll.png",
+      "file": "clubtopia:interface/menus/inventory_scroll.png",
       "ascent": -12,
       "height": 55,
       "chars": [
@@ -1026,7 +1026,7 @@
     },
     {
       "type": "bitmap",
-      "file": "clubtopia:titles/ttt_banner.png",
+      "file": "clubtopia:games/tictactoe/ttt_banner.png",
       "ascent": 20,
       "height": 40,
       "chars": [

@@ -2,7 +2,7 @@
   "providers": [
     {
       "type": "bitmap",
-      "file": "clubtopia:font/signs_banner.png",
+      "file": "clubtopia:lobby/signs/signs_banner.png",
       "ascent": 40,
       "height": 120,
       "chars": [
@@ -50,7 +50,7 @@
     },
     {
       "type": "bitmap",
-      "file": "clubtopia:font/signs_games.png",
+      "file": "clubtopia:lobby/signs/signs_games.png",
       "ascent": 32,
       "height": 80,
       "chars": [

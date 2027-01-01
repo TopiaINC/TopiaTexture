@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "clubtopia:block/grey_rock"
+    "model": "clubtopia:block/panels/grey_rock"
   }
 }

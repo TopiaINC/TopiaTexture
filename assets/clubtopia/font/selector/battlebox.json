@@ -2,7 +2,7 @@
   "providers": [
     {
       "type": "bitmap",
-      "file": "clubtopia:font/selector/battlebox.png",
+      "file": "clubtopia:lobby/selector_wall/battlebox.png",
       "ascent": 46,
       "height": 96,
       "chars": [

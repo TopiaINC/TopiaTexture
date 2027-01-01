@@ -10,7 +10,7 @@ import os, sys
 sys.path.insert(0, os.path.dirname(__file__))
 from badges import TEAMS, icon
 from PIL import Image
-OUT = 'assets/minecraft/textures/clubtopia/lasertag/'
+OUT = 'assets/clubtopia/textures/games/lasertag/'
 rgb = lambda s, a=255: tuple(bytes.fromhex(s)) + (a,)
 mix = lambda a, b, t: tuple(round(x + (y - x) * t) for x, y in zip(a[:3], b[:3])) + (255,)
 INK, BODY, BODY2, SLOT = rgb('0c0618'), rgb('241a3c'), rgb('1a122e'), rgb('0e081c')

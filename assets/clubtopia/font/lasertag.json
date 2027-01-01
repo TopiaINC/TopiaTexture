@@ -3,7 +3,7 @@
     {
       "comment": "LaserTag scoreboard panel background. The 300x150 source is split into two 150x150 cells, because a glyph over 256px on either side renders as a missing-glyph box. U+EC30 is the left half, U+EC35 the right; the server draws them with a -1 spacer between so they meet. Each renders 75x75 units at height 75. ascent puts the top just above the text baseline so the panel hangs down from the boss bar. Emit in WHITE: Minecraft multiplies a bitmap glyph by the text colour.",
       "type": "bitmap",
-      "file": "minecraft:clubtopia/lasertag/panel.png",
+      "file": "clubtopia:games/lasertag/panel.png",
       "ascent": 10,
       "height": 75,
       "chars": [
@@ -13,7 +13,7 @@
     {
       "comment": "TEMPORARY scoreboard icons, borrowed from the title icon sheet until the real ones are drawn: U+EC31 kills (crossed swords), U+EC32 deaths (skull), U+EC33 team points (star). 14px cells at height 10 advance 11; the server hardcodes that as ICON_ADVANCE. ascent matches clubtopia:score so icon and digits share a top edge. Emit in WHITE.",
       "type": "bitmap",
-      "file": "minecraft:clubtopia/titles/title_ico_tab.png",
+      "file": "clubtopia:cosmetics/badges/title_ico_tab.png",
       "ascent": 10,
       "height": 10,
       "chars": [
@@ -40,7 +40,7 @@
     {
       "comment": "The player card, one row per team in the order of LaserTagTeam.Color, each in two halves like the old panel. Drawn by .github/tools/lasertag_card.py.",
       "type": "bitmap",
-      "file": "minecraft:clubtopia/lasertag/cards.png",
+      "file": "clubtopia:games/lasertag/cards.png",
       "ascent": 10,
       "height": 75,
       "chars": ["\uEC40\uEC41", "\uEC42\uEC43", "\uEC44\uEC45", "\uEC46\uEC47"]
@@ -48,7 +48,7 @@
     {
       "comment": "Icons of the card: kills, deaths, team points. 10 wide, advance 11.",
       "type": "bitmap",
-      "file": "minecraft:clubtopia/lasertag/card_icons.png",
+      "file": "clubtopia:games/lasertag/card_icons.png",
       "ascent": 8,
       "height": 10,
       "chars": ["\uEC48\uEC49\uEC4A"]

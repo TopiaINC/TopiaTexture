@@ -68,5 +68,5 @@ def draw():
     for x, y, r, ramp in ((59, 58, 5, W.RED), (68, 66, 5, W.GOLD), (110, 58, 5, W.TEAL)): W.balloon(im, x, y, r, ramp, 7, 1)
     for n, x, g, fl in (('dj', 63, 106, False), ('star', 96, 106, True), ('astro', 128, 107, True), ('party', 50, 119, False), ('climber', 80, 121, False), ('froggy', 110, 120, True)): W.shade(im, x - 7, x + 5, g); S.who(im, n, x, g, fl, False)
     q = Image.new('RGBA', (BW, BH)); q.paste(im.crop((0, 0, BW, BH))); frame(q); return q
-def main(): draw().save(sys.argv[1] if len(sys.argv) > 1 else 'assets/minecraft/textures/clubtopia/images/signs/welcome.png', optimize=True)
+def main(): draw().save(sys.argv[1] if len(sys.argv) > 1 else 'assets/clubtopia/textures/lobby/signs/welcome.png', optimize=True)
 if __name__ == '__main__': main()

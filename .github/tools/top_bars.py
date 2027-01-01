@@ -10,7 +10,7 @@ from PIL import Image, ImageDraw
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from badges import FONT
 from vanish_banner import D_LOW, D_MID, D_TOP, H, INK, SOFT, WHITE, rgb
-OUT, JSON = 'assets/clubtopia/textures/font/top_bars/', 'assets/clubtopia/font/top_bars.json'
+OUT, JSON = 'assets/clubtopia/textures/interface/hud/top_bars/', 'assets/clubtopia/font/top_bars.json'
 STEPS, PARTY = 40, 8
 CYAN, BLUE, BLUE_LOW, NAVY, STEEL, VIOLET, ORANGE = map(rgb, ('7ff0ff', '2f8fe0', '2468b4', '173a78', 'b8d8f4', 'be54fa', 'ff9d2e'))
 KEEP = (0, 0, 0, 1)          # too faint to be drawn, but the game counts it for the width
@@ -56,7 +56,7 @@ def main():
     os.makedirs(OUT, exist_ok=True); providers = []
     def save(im, name, chars, ascent, height):
         im.save(OUT + name + '.png', optimize=True)
-        providers.append(dict(type='bitmap', file=f'clubtopia:font/top_bars/{name}.png', ascent=ascent, height=height, chars=chars))
+        providers.append(dict(type='bitmap', file=f'clubtopia:interface/hud/top_bars/{name}.png', ascent=ascent, height=height, chars=chars))
     text = 'GAME STARTING IN'; time = 7 + size(text) + 9; w = time + 5 * 6 - 5 + 6     # five characters, the colon is 2 wide
     im = box(w); words(im, 7, 5, text, WHITE, INK); save(im, 'countdown', ['\ue000'], 8, H)
     full = w - 8; sheet = Image.new('RGBA', (w, 4 * (STEPS + 1))); d = ImageDraw.Draw(sheet)         # the line hangs under the box, one row of the sheet for each step

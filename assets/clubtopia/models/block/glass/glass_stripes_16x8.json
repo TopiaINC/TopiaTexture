@@ -1,8 +1,8 @@
 {
   "parent": "minecraft:block/block",
   "textures": {
-    "all": "clubtopia:block/glass_stripes",
-    "particle": "clubtopia:block/glass_stripes"
+    "all": "clubtopia:block/glass/glass_stripes",
+    "particle": "clubtopia:block/glass/glass_stripes"
   },
   "elements": [
     {

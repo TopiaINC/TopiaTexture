@@ -16,8 +16,8 @@ import esc_people
 PEOPLE = esc_people.people()
 c, cs, mix = W.c, W.cs, W.mix
 GUI = 'assets/minecraft/textures/gui/sprites/widget/'
-LOGO = 'assets/minecraft/textures/clubtopia/images/esc_logo.png'
-IMG = 'assets/minecraft/textures/clubtopia/images/esc/'
+LOGO = 'assets/clubtopia/textures/interface/pause_menu/esc_logo.png'
+IMG = 'assets/clubtopia/textures/interface/pause_menu/scene/'
 INK = c('150a2c')
 
 # ---- buttons, 200 x 20, stretched by the game with a border of 3 ----
@@ -100,7 +100,7 @@ def main():
     for n, (w, h, b, col) in WIDGETS.items():
         plate(w, h, *col).save(GUI + n + '.png'); json.dump(meta(w, h, b), open(GUI + n + '.png.mcmeta', 'w'), indent=2)
     F = 'assets/minecraft/font/default.json'; font = json.load(open(F)); L = 'assets/minecraft/lang/en_us.json'; lang = json.load(open(L))
-    font['providers'] = [p for p in font['providers'] if not p.get('file', '').startswith('minecraft:clubtopia/images/esc/') and '\ue134' not in ''.join(p.get('chars', [])) and '\ue140' not in p.get('advances', {})]
+    font['providers'] = [p for p in font['providers'] if not p.get('file', '').startswith('clubtopia:interface/pause_menu/scene/') and '\ue134' not in ''.join(p.get('chars', [])) and '\ue140' not in p.get('advances', {})]
     spaces, new, count = {}, [], 0
     def space(n):
         if n not in spaces: spaces[n] = chr(0xE140 + len(spaces))
@@ -110,10 +110,10 @@ def main():
         if key == 'menu.returnToGame':                                                      # the logo, two letters of 98; on the title it would slide behind the button on small screens
             half = [Image.open(LOGO).convert('RGBA').crop((224 * k, 0, 224 * k + 224, 80)) for k in (0, 1)]; chars = [chr(0xE120 + 20 + k) for k in (0, 1)]
             tall = Image.new('RGBA', (448, 128)); tall.paste(Image.open(LOGO).convert('RGBA'), (0, 0)); tall.save(IMG + 'logo.png')     # the game refuses the whole font if a picture sits higher than it is tall, so there is empty space under the logo
-            new.append({'type': 'bitmap', 'file': 'minecraft:clubtopia/images/esc/logo.png', 'ascent': 56, 'height': 56, 'chars': [''.join(chars)]})
+            new.append({'type': 'bitmap', 'file': 'clubtopia:interface/pause_menu/scene/logo.png', 'ascent': 56, 'height': 56, 'chars': [''.join(chars)]})
             for k in (0, 1): x = 4 + 98 * k; out += space(x - at) + chars[k]; at = x + int(.5 + half[k].getbbox()[2] * 35 / 80) + 1
         for name, im, x, y in things:
-            ch = chr(0xE120 + count); count += 1; im.save(IMG + name + '.png'); new.append({'type': 'bitmap', 'file': f'minecraft:clubtopia/images/esc/{name}.png', 'ascent': TEXT_Y + 7 - y, 'height': im.height, 'chars': [ch]})
+            ch = chr(0xE120 + count); count += 1; im.save(IMG + name + '.png'); new.append({'type': 'bitmap', 'file': f'clubtopia:interface/pause_menu/scene/{name}.png', 'ascent': TEXT_Y + 7 - y, 'height': im.height, 'chars': [ch]})
             out += space(x - at) + ch; at = x + advance(im)
         lang[key] = out + space(start - at) + colour + label
     lang['menu.game'] = ' '

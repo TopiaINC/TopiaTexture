@@ -2,7 +2,7 @@
   "providers": [
     {
       "type": "bitmap",
-      "file": "clubtopia:font/selector/place.png",
+      "file": "clubtopia:lobby/selector_wall/place.png",
       "ascent": 46,
       "height": 96,
       "chars": [

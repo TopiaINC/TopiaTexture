@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "clubtopia:block/lightbars"
+    "model": "clubtopia:block/lights/lightbars"
   }
 }

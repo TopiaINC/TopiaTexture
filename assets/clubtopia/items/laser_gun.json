@@ -1,7 +1,7 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "clubtopia:item/laser_gun",
+    "model": "clubtopia:item/games/lasertag/laser_gun",
     "tints": [
       {
         "type": "minecraft:constant",

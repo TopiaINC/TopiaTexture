@@ -25,7 +25,7 @@
     },
     {
       "type": "bitmap",
-      "file": "minecraft:clubtopia/titles/blank.png",
+      "file": "clubtopia:interface/titles/blank.png",
       "ascent": 8,
       "height": 8,
       "chars": [
@@ -34,7 +34,7 @@
     },
     {
       "type": "bitmap",
-      "file": "minecraft:clubtopia/titles/victory.png",
+      "file": "clubtopia:games/results/victory.png",
       "ascent": 8,
       "height": 8,
       "chars": [
@@ -43,7 +43,7 @@
     },
     {
       "type": "bitmap",
-      "file": "minecraft:clubtopia/titles/victory.png",
+      "file": "clubtopia:games/results/victory.png",
       "ascent": 0,
       "height": 8,
       "chars": [
@@ -52,7 +52,7 @@
     },
     {
       "type": "bitmap",
-      "file": "minecraft:clubtopia/titles/victory.png",
+      "file": "clubtopia:games/results/victory.png",
       "ascent": -8,
       "height": 8,
       "chars": [
@@ -61,7 +61,7 @@
     },
     {
       "type": "bitmap",
-      "file": "minecraft:clubtopia/titles/victory.png",
+      "file": "clubtopia:games/results/victory.png",
       "ascent": -16,
       "height": 8,
       "chars": [
@@ -70,7 +70,7 @@
     },
     {
       "type": "bitmap",
-      "file": "minecraft:clubtopia/titles/victory.png",
+      "file": "clubtopia:games/results/victory.png",
       "ascent": -24,
       "height": 8,
       "chars": [
@@ -79,7 +79,7 @@
     },
     {
       "type": "bitmap",
-      "file": "minecraft:clubtopia/titles/victory.png",
+      "file": "clubtopia:games/results/victory.png",
       "ascent": -32,
       "height": 8,
       "chars": [
@@ -88,7 +88,7 @@
     },
     {
       "type": "bitmap",
-      "file": "minecraft:clubtopia/titles/victory.png",
+      "file": "clubtopia:games/results/victory.png",
       "ascent": -40,
       "height": 8,
       "chars": [
@@ -97,7 +97,7 @@
     },
     {
       "type": "bitmap",
-      "file": "minecraft:clubtopia/titles/victory.png",
+      "file": "clubtopia:games/results/victory.png",
       "ascent": 8,
       "height": 16,
       "chars": [
@@ -106,7 +106,7 @@
     },
     {
       "type": "bitmap",
-      "file": "minecraft:clubtopia/titles/victory.png",
+      "file": "clubtopia:games/results/victory.png",
       "ascent": 0,
       "height": 16,
       "chars": [
@@ -115,7 +115,7 @@
     },
     {
       "type": "bitmap",
-      "file": "minecraft:clubtopia/titles/victory.png",
+      "file": "clubtopia:games/results/victory.png",
       "ascent": -8,
       "height": 16,
       "chars": [
@@ -124,7 +124,7 @@
     },
     {
       "type": "bitmap",
-      "file": "minecraft:clubtopia/titles/victory.png",
+      "file": "clubtopia:games/results/victory.png",
       "ascent": -16,
       "height": 16,
       "chars": [
@@ -133,7 +133,7 @@
     },
     {
       "type": "bitmap",
-      "file": "minecraft:clubtopia/titles/victory.png",
+      "file": "clubtopia:games/results/victory.png",
       "ascent": -24,
       "height": 16,
       "chars": [
@@ -142,7 +142,7 @@
     },
     {
       "type": "bitmap",
-      "file": "minecraft:clubtopia/titles/victory.png",
+      "file": "clubtopia:games/results/victory.png",
       "ascent": -32,
       "height": 16,
       "chars": [
@@ -151,7 +151,7 @@
     },
     {
       "type": "bitmap",
-      "file": "minecraft:clubtopia/titles/victory.png",
+      "file": "clubtopia:games/results/victory.png",
       "ascent": -40,
       "height": 16,
       "chars": [
@@ -160,7 +160,7 @@
     },
     {
       "type": "bitmap",
-      "file": "minecraft:clubtopia/titles/victory.png",
+      "file": "clubtopia:games/results/victory.png",
       "ascent": 8,
       "height": 24,
       "chars": [
@@ -169,7 +169,7 @@
     },
     {
       "type": "bitmap",
-      "file": "minecraft:clubtopia/titles/victory.png",
+      "file": "clubtopia:games/results/victory.png",
       "ascent": 0,
       "height": 24,
       "chars": [
@@ -178,7 +178,7 @@
     },
     {
       "type": "bitmap",
-      "file": "minecraft:clubtopia/titles/victory.png",
+      "file": "clubtopia:games/results/victory.png",
       "ascent": -8,
       "height": 24,
       "chars": [
@@ -187,7 +187,7 @@
     },
     {
       "type": "bitmap",
-      "file": "minecraft:clubtopia/titles/victory.png",
+      "file": "clubtopia:games/results/victory.png",
       "ascent": -16,
       "height": 24,
       "chars": [
@@ -196,7 +196,7 @@
     },
     {
       "type": "bitmap",
-      "file": "minecraft:clubtopia/titles/victory.png",
+      "file": "clubtopia:games/results/victory.png",
       "ascent": -24,
       "height": 24,
       "chars": [
@@ -205,7 +205,7 @@
     },
     {
       "type": "bitmap",
-      "file": "minecraft:clubtopia/titles/victory.png",
+      "file": "clubtopia:games/results/victory.png",
       "ascent": -32,
       "height": 24,
       "chars": [
@@ -214,7 +214,7 @@
     },
     {
       "type": "bitmap",
-      "file": "minecraft:clubtopia/titles/victory.png",
+      "file": "clubtopia:games/results/victory.png",
       "ascent": -40,
       "height": 24,
       "chars": [

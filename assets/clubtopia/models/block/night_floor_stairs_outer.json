@@ -1,8 +1,0 @@
-{
-  "parent": "minecraft:block/outer_stairs",
-  "textures": {
-    "bottom": "clubtopia:block/night_floor",
-    "top": "clubtopia:block/night_floor",
-    "side": "clubtopia:block/night_floor"
-  }
-}

@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:block/cube",
+  "textures": {
+    "particle": "clubtopia:block/lights/lightbars",
+    "north": "clubtopia:block/lights/lightbars",
+    "south": "clubtopia:block/lights/lightbars",
+    "east": "clubtopia:block/lights/lightbars",
+    "west": "clubtopia:block/lights/lightbars",
+    "up": "clubtopia:block/panels/night_floor",
+    "down": "clubtopia:block/panels/night_floor"
+  }
+}

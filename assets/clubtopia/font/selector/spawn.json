@@ -2,7 +2,7 @@
   "providers": [
     {
       "type": "bitmap",
-      "file": "clubtopia:font/selector/spawn.png",
+      "file": "clubtopia:lobby/selector_wall/spawn.png",
       "ascent": 46,
       "height": 96,
       "chars": [

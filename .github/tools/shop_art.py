@@ -13,7 +13,7 @@ from PIL import Image, ImageDraw
 sys.dont_write_bytecode = True
 import shop_backdrop as world       # our own characters, houses and clouds, from the wall behind the shopkeeper
 
-TEX = 'assets/clubtopia/textures/ui/shop/'
+TEX = 'assets/clubtopia/textures/interface/shop/'
 FONT = 'assets/clubtopia/font/'
 os.makedirs(TEX, exist_ok=True)
 for old in os.listdir(TEX): os.remove(TEX + old)
@@ -71,7 +71,7 @@ def sprite(im, x, y, rows, pal):
 
 def hud_icon(name):
     """The HUD's own icon: the last 12 columns of its counter bar, without the see-through bar."""
-    im = Image.open(f'assets/minecraft/textures/clubtopia/font/{name}_hud_backdrop.png').convert('RGBA').crop((33, 0, 45, 12))
+    im = Image.open(f'assets/clubtopia/textures/interface/hud/{name}_hud_backdrop.png').convert('RGBA').crop((33, 0, 45, 12))
     im.putalpha(im.getchannel('A').point(lambda a: 255 if a == 255 else 0))
     return im
 
@@ -805,7 +805,7 @@ text_rows = [''.join(chars[i:i + COLS]) for i in range(0, len(chars), COLS)]
 
 # -- fonts. 19 is the ascent that puts a glyph's top edge on the panel's top edge
 SPACES = {chr(0xE000 + i): 2 ** i for i in range(9)} | {chr(0xE010 + i): -2 ** i for i in range(9)}
-def bitmap(f, y, h, *ch): return {'type': 'bitmap', 'file': f'clubtopia:ui/shop/{f}.png', 'ascent': 19 - y, 'height': h, 'chars': list(ch)}
+def bitmap(f, y, h, *ch): return {'type': 'bitmap', 'file': f'clubtopia:interface/shop/{f}.png', 'ascent': 19 - y, 'height': h, 'chars': list(ch)}
 def write(name, providers):
     json.dump({'providers': [{'type': 'space', 'advances': SPACES | {' ': 4}}] + providers}, open(FONT + name + '.json', 'w'), indent=2)
 write('shop', [bitmap('list_hats', 0, 133, '\uE100'), bitmap('list_items', 0, 133, '\uE105'), bitmap('list_titles', 0, 133, '\uE106'),

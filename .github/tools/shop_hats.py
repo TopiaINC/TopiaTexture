@@ -6,6 +6,7 @@
 Run from the pack root; needs Pillow. In these models one unit is one skin pixel on a
 worn hat: the head is x 4-12, z 4-12, its top is y 8, and north (low z) is the face.
 """
+from places import item
 import json, math, sys
 from PIL import Image
 
@@ -56,7 +57,7 @@ def model(name, colours, parts, gui):
         els.append({'from': list(lo), 'to': list(hi), 'faces': {f: {'uv': [u, v, u + 4, v + 4], 'texture': '#particle'}
                     for f in ('north', 'east', 'south', 'west', 'up', 'down')}})
     gx, gy, gs = gui
-    return {'textures': {'particle': f'clubtopia:item/{name}'}, 'elements': els, 'display': {
+    return {'textures': {'particle': f'clubtopia:{item(name)}'}, 'elements': els, 'display': {
         'thirdperson_righthand': {'rotation': [75, 45, 0], 'translation': [0, 2.5, -.25], 'scale': [.55] * 3},
         'firstperson_righthand': {'rotation': [0, 45, 0], 'translation': [1, 2.5, .5], 'scale': [.4] * 3},
         'ground': {'translation': [0, 1, 0], 'scale': [.6] * 3},
@@ -65,6 +66,6 @@ def model(name, colours, parts, gui):
         'fixed': {'rotation': [-90, 90, 0], 'translation': [0, 0, -2], 'scale': [1.6] * 3}}}
 
 for name, (colours, parts, gui) in HATS.items():
-    texture(colours).save(f'assets/clubtopia/textures/item/{name}.png')
-    json.dump(model(name, colours, parts, gui), open(f'assets/clubtopia/models/item/{name}.json', 'w'), indent=1)
-    json.dump({'model': {'type': 'minecraft:model', 'model': f'clubtopia:item/{name}'}}, open(f'assets/clubtopia/items/{name}.json', 'w'), indent=2)
+    texture(colours).save(f'assets/clubtopia/textures/{item(name)}.png')
+    json.dump(model(name, colours, parts, gui), open(f'assets/clubtopia/models/{item(name)}.json', 'w'), indent=1)
+    json.dump({'model': {'type': 'minecraft:model', 'model': f'clubtopia:{item(name)}'}}, open(f'assets/clubtopia/items/{name}.json', 'w'), indent=2)

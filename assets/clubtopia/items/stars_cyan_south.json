@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "clubtopia:block/stars_cyan"
+    "model": "clubtopia:block/stars/stars_cyan"
   }
 }

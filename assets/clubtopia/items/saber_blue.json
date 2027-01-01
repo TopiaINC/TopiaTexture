@@ -7,13 +7,13 @@
         "when": "gui",
         "model": {
           "type": "minecraft:model",
-          "model": "clubtopia:item/saber_blue_icon"
+          "model": "clubtopia:item/collectibles/sabers/saber_blue_icon"
         }
       }
     ],
     "fallback": {
       "type": "minecraft:model",
-      "model": "clubtopia:item/saber_blue",
+      "model": "clubtopia:item/collectibles/sabers/saber_blue",
       "tints": [
         {
           "type": "minecraft:constant",

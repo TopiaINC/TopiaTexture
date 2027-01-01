@@ -6,6 +6,7 @@
 One face is 32 x 96; every block gets its third, all frames under each other. The whole block is drawn at full
 brightness, so the dark parts stay as dark as they are painted. A frame is drawn from f, 0..1 through the loop.
 """
+from places import block
 import json, os
 import math; from PIL import Image
 def hx(s): return tuple(int(s[i:i+2],16) for i in (0,2,4))
@@ -117,25 +118,25 @@ A = 'assets/clubtopia/'
 def picture(q, tiles, ticks, blend):
     o = Image.new('RGB', (32, 32 * len(tiles)))
     for i, t in enumerate(tiles): o.paste(t, (0, 32 * i))
-    o.quantize(255, dither=Image.Dither.NONE).convert('RGB').save(f'{A}textures/block/{q}.png', optimize=True)
-    if len(tiles) > 1: json.dump({'animation': {'frametime': ticks, 'interpolate': blend}}, open(f'{A}textures/block/{q}.png.mcmeta', 'w'), indent=2)
+    o.quantize(255, dither=Image.Dither.NONE).convert('RGB').save(f'{A}textures/{block(q)}.png', optimize=True)
+    if len(tiles) > 1: json.dump({'animation': {'frametime': ticks, 'interpolate': blend}}, open(f'{A}textures/{block(q)}.png.mcmeta', 'w'), indent=2)
 def write(q, tiles, ticks, blend, inst, note, d, top=None):
     picture(q, tiles, ticks, blend); lit = {'shade': False, 'light_emission': 15} if top else {}
     side = {s: {'uv': [0, 0, 16, 16], 'texture': '#side', 'cullface': s} for s in ('north', 'south', 'east', 'west')}; end = {s: {'uv': [0, 0, 16, 16], 'texture': '#end', 'cullface': s} for s in ('up', 'down')}
-    json.dump({'parent': 'minecraft:block/block', 'ambientocclusion': False, 'textures': {'particle': '#end', 'side': f'clubtopia:block/{q}', 'end': top or 'minecraft:block/black_concrete'},
-               'elements': [{'from': [0, 0, 0], 'to': [16, 16, 16], 'shade': False, 'light_emission': 15, 'faces': side}, {'from': [0, 0, 0], 'to': [16, 16, 16], **lit, 'faces': end}]}, open(f'{A}models/block/{q}.json', 'w'), indent=2)
-    json.dump({'model': {'type': 'minecraft:model', 'model': f'clubtopia:block/{q}'}}, open(f'{A}items/{q}.json', 'w'), indent=2)
-    d['variants'][f'instrument={inst},note={note},powered=true'] = {'model': f'clubtopia:block/{q}'}
+    json.dump({'parent': 'minecraft:block/block', 'ambientocclusion': False, 'textures': {'particle': '#end', 'side': f'clubtopia:{block(q)}', 'end': top or 'minecraft:block/black_concrete'},
+               'elements': [{'from': [0, 0, 0], 'to': [16, 16, 16], 'shade': False, 'light_emission': 15, 'faces': side}, {'from': [0, 0, 0], 'to': [16, 16, 16], **lit, 'faces': end}]}, open(f'{A}models/{block(q)}.json', 'w'), indent=2)
+    json.dump({'model': {'type': 'minecraft:model', 'model': f'clubtopia:{block(q)}'}}, open(f'{A}items/{q}.json', 'w'), indent=2)
+    d['variants'][f'instrument={inst},note={note},powered=true'] = {'model': f'clubtopia:{block(q)}'}
 def teleport_pad(d):
     pics = [pad(i / PAD_FRAMES) for i in range(PAD_FRAMES)]; black = 'minecraft:block/black_concrete'
     for i, part in enumerate(PAD):
         q, x, y = f'teleport_pad_{part}', i % 3 * 32, i // 3 * 32; picture(q, [o.crop((x, y, x + 32, y + 32)) for o in pics], 2, False)
         face = lambda s, t: {'uv': [0, 0, 16, 16], 'texture': t, 'cullface': s}
-        json.dump({'parent': 'minecraft:block/block', 'ambientocclusion': False, 'textures': {'particle': f'clubtopia:block/{q}', 'top': f'clubtopia:block/{q}', 'side': black},
+        json.dump({'parent': 'minecraft:block/block', 'ambientocclusion': False, 'textures': {'particle': f'clubtopia:{block(q)}', 'top': f'clubtopia:{block(q)}', 'side': black},
                    'elements': [{'from': [0, 0, 0], 'to': [16, 16, 16], 'shade': False, 'light_emission': 15, 'faces': {'up': face('up', '#top')}},
-                                {'from': [0, 0, 0], 'to': [16, 16, 16], 'faces': {s: face(s, '#side') for s in ('north', 'south', 'east', 'west', 'down')}}]}, open(f'{A}models/block/{q}.json', 'w'), indent=2)
-        json.dump({'model': {'type': 'minecraft:model', 'model': f'clubtopia:block/{q}'}}, open(f'{A}items/{q}.json', 'w'), indent=2)
-        d['variants'][f'instrument=didgeridoo,note={14 + i},powered=true'] = {'model': f'clubtopia:block/{q}'}
+                                {'from': [0, 0, 0], 'to': [16, 16, 16], 'faces': {s: face(s, '#side') for s in ('north', 'south', 'east', 'west', 'down')}}]}, open(f'{A}models/{block(q)}.json', 'w'), indent=2)
+        json.dump({'model': {'type': 'minecraft:model', 'model': f'clubtopia:{block(q)}'}}, open(f'{A}items/{q}.json', 'w'), indent=2)
+        d['variants'][f'instrument=didgeridoo,note={14 + i},powered=true'] = {'model': f'clubtopia:{block(q)}'}
 def party(P, d, n=64, ticks=3):
     """Party lights: one picture over 4 x 4 blocks, cut in 16. There is a block for every place (x, y, z counted to 4), 64 in all; the plugin
     sets the right one (pattern: 4 in blocks.yml, CustomBlock.patternIndex must count the same way). On the walls the picture runs along x - z:
@@ -161,8 +162,8 @@ def main():
         for k, (part, note) in enumerate(zip({3: ('_bottom', '_middle', '_top'), 2: ('_bottom', '_top'), 1: ('',)}[h], notes)): write(name + part, [p.crop((0, 32 * (h - 1 - k), 32, 32 * (h - k))) for p in pics], ticks, blend, inst, note, d)
     for name, (fn, up, n, ticks, inst, note) in SEAMLESS.items():
         if up != fn: picture(name + '_top', [getattr(P, up)(i / n) for i in range(n)], ticks, False)
-        write(name, [getattr(P, fn)(i / n) for i in range(n)], ticks, False, inst, note, d, f'clubtopia:block/{name}' + ('_top' if up != fn else ''))
-    d['variants']['instrument=bit,note=13,powered=true'] = [{'model': f'clubtopia:block/{q}'} for q in ('lava', 'lava2', 'lava3', 'lava4')]   # the game picks one by place
+        write(name, [getattr(P, fn)(i / n) for i in range(n)], ticks, False, inst, note, d, 'clubtopia:' + block(name + ('_top' if up != fn else '')))
+    d['variants']['instrument=bit,note=13,powered=true'] = [{'model': f'clubtopia:{block(q)}'} for q in ('lava', 'lava2', 'lava3', 'lava4')]   # the game picks one by place
     party(P, d); teleport_pad(d)
     json.dump(d, open(bs, 'w'), separators=(',', ':'))
 if __name__ == '__main__': main()

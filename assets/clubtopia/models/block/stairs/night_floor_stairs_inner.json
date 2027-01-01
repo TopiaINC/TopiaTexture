@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/inner_stairs",
+  "textures": {
+    "bottom": "clubtopia:block/panels/night_floor",
+    "top": "clubtopia:block/panels/night_floor",
+    "side": "clubtopia:block/panels/night_floor"
+  }
+}

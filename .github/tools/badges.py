@@ -84,7 +84,7 @@ BAR = [
  ('gone', dict(w='c8c8d0', a='a8a8b4', b='8c8c98', c='70707c', d='585864', e='40404a', f='303038', k='101014'), """
   ............ ..bbbaakcc.. .awbaakaccd. awbaaakaacdd bbbbbbbkcccd cccwbbckcdee .ccwbbkccde. ..cbbkccde.. ...cbbkce... ....bbce.... .....ce..... ............"""),
 ]
-TITLES = 'assets/minecraft/textures/clubtopia/titles/'
+SHEETS, TITLES, GAME = 'assets/clubtopia/textures/cosmetics/badges/', 'assets/clubtopia/textures/interface/titles/', 'assets/clubtopia/textures/games/lasertag/'
 def disco():
     """A mirror ball: 2 x 2 mirrors, some of them with the light of a lamp in them."""
     im = Image.new('RGBA', (12, 12)); p = im.load(); grey = ['3a4466', '5a6988', '8b9bb4', 'c0cbdc', 'ffffff']; lamp = {(1, 3): 'f0418f', (3, 1): '2ce8f5', (4, 3): '9a5cf4', (3, 4): 'f0418f', (0, 2): '2ce8f5', (2, 4): '0095e9', (4, 1): 'ff84bc', (2, 2): 'ff9cd0'}
@@ -109,23 +109,23 @@ def icon(pal, rows):
             if not p[x, y][3] and any(0 <= x + a < 14 and 0 <= y + b < 14 and p[x + a, y + b][3] for a, b in ((1, 0), (-1, 0), (0, 1), (0, -1))): q[x, y] = (0, 0, 0, 255)
     return o
 def main():
-    tab, item = Image.new('RGBA', (14 * 16, 28)), Image.new('RGBA', (128, 128)); base = json.load(open('assets/clubtopia/models/titles/beta.json'))
+    tab, item = Image.new('RGBA', (14 * 16, 28)), Image.new('RGBA', (128, 128)); base = json.load(open('assets/clubtopia/models/item/cosmetics/badges/beta.json'))
     for n, (name, pal, rows) in enumerate(BADGES):
         im = icon(pal, rows); assert im.getbbox()[2] == 14, name + ' is narrower, that pulls the title to the left'; tab.paste(im, (n % 16 * 14, n // 16 * 14)); x, y = n % 8 * 16 + 1, n // 8 * 16 + 1; item.paste(im, (x, y))
-        m = json.loads(json.dumps(base)); m['textures']['1'] = 'clubtopia:item/badges'
+        m = json.loads(json.dumps(base)); m['textures']['1'] = 'clubtopia:item/cosmetics/badges/badges'
         for f in m['elements'][1]['faces'].values(): f['uv'] = [x / 8, y / 8, (x + 14) / 8, (y + 14) / 8]
-        json.dump(m, open(f'assets/clubtopia/models/titles/{name}.json', 'w'), indent=2)
-        json.dump(dict(model=dict(type='minecraft:model', model='clubtopia:titles/' + name, tints=[dict(type='minecraft:dye', default=-1)])), open(f'assets/clubtopia/items/titles/{name}.json', 'w'), indent=2)
+        json.dump(m, open(f'assets/clubtopia/models/item/cosmetics/badges/{name}.json', 'w'), indent=2)
+        json.dump(dict(model=dict(type='minecraft:model', model='clubtopia:item/cosmetics/badges/' + name, tints=[dict(type='minecraft:dye', default=-1)])), open(f'assets/clubtopia/items/titles/{name}.json', 'w'), indent=2)
     assert len(BADGES) <= 28, 'the last four places are the Laser Tag teams'
     for n, (name, pal, rows) in enumerate(TEAMS):
         im = icon(pal, rows); assert im.getbbox()[2] == 14, name; tab.paste(im, ((12 + n) * 14, 14))
     bar = Image.new('RGBA', (14 * len(BAR), 14))
     for n, (name, pal, rows) in enumerate(BAR):
         im = icon(pal, rows); assert im.getbbox()[2] == 14, name; bar.paste(im, (n * 14, 0))
-    bar.save(TITLES + 'lasertag_bar.png', optimize=True)
-    for sheet in (TITLES + 'title_ico_tab.png', 'assets/clubtopia/textures/item/title_ico_model.png'):
+    bar.save(GAME + 'lasertag_bar.png', optimize=True)
+    for sheet in (SHEETS + 'title_ico_tab.png', 'assets/clubtopia/textures/item/cosmetics/badges/title_ico_model.png'):
         im = Image.open(sheet).convert('RGBA'); im.paste(icon(*BETA[2:]), BETA[:2]); im.save(sheet, optimize=True)
-    tab.save(TITLES + 'badges.png', optimize=True); item.save('assets/clubtopia/textures/item/badges.png', optimize=True)
+    tab.save(SHEETS + 'badges.png', optimize=True); item.save('assets/clubtopia/textures/item/cosmetics/badges/badges.png', optimize=True)
     letters, cells = Image.new('RGBA', (26 * 5, 7)), Image.new('RGBA', (29 * 6, 7))
     for n, ch in enumerate(sorted(FONT)):
         cells.paste((255, 255, 255, 255), (n * 6, 0, n * 6 + 6, 7))

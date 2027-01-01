@@ -9,7 +9,7 @@ import os, sys
 from PIL import Image
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from badges import FONT
-OUT = 'assets/minecraft/textures/clubtopia/titles/vanish_banner.png'
+OUT = 'assets/clubtopia/textures/interface/hud/vanish_banner.png'
 rgb = lambda s: tuple(bytes.fromhex(s)) + (255,)
 H = 15
 INK, LIGHT, MID, LOW, SHADE = map(rgb, ('12122a', 'b994ff', '8657d8', '5c35a0', '3a2068'))

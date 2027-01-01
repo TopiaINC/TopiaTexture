@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "clubtopia:item/sign_coming_soon"
+    "model": "clubtopia:item/lobby/signs/sign_coming_soon"
   }
 }

@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "clubtopia:item/hat_santa"
+    "model": "clubtopia:item/cosmetics/hats/hat_santa"
   }
 }

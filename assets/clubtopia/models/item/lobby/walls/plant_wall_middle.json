@@ -1,0 +1,34 @@
+{
+  "textures": {
+    "0": "clubtopia:item/lobby/walls/plant_wall_middle",
+    "particle": "clubtopia:item/lobby/walls/plant_wall_middle"
+  },
+  "elements": [
+    {
+      "from": [
+        1.6,
+        0,
+        6.464
+      ],
+      "to": [
+        14.4,
+        16,
+        6.464
+      ],
+      "shade": false,
+      "light_emission": 15,
+      "faces": {
+        "south": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#0",
+          "tintindex": 0
+        }
+      }
+    }
+  ]
+}

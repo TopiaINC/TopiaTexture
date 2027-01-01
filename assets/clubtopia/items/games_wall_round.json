@@ -1,7 +1,7 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "clubtopia:item/games_wall_round",
+    "model": "clubtopia:item/lobby/walls/games_wall_round",
     "tints": [
       {
         "type": "minecraft:constant",

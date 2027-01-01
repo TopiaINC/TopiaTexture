@@ -17,7 +17,7 @@ from pathlib import Path
 from PIL import Image, ImageChops, ImageDraw
 
 W, H = 252, 180
-OUT_FILE = Path(__file__).resolve().parents[2] / "assets/minecraft/textures/clubtopia/images/signs/shop_backdrop.png"
+OUT_FILE = Path(__file__).resolve().parents[2] / "assets/clubtopia/textures/lobby/signs/shop_backdrop.png"
 
 
 def c(h):

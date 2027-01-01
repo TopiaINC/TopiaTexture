@@ -160,14 +160,14 @@ def framed(pic, lit):
     o.paste(pic, (4, 4)); return o
 ALL = dict(spawn=spawn, place=place, lasertag=lasertag, battlebox=battlebox, store=store, arcade=arcade, soon1=soon1, soon2=soon2, market=market)
 def main():
-    os.makedirs('assets/clubtopia/textures/font/selector', exist_ok=True); os.makedirs('assets/clubtopia/font/selector', exist_ok=True); sheets = []
+    os.makedirs('assets/clubtopia/textures/lobby/selector_wall', exist_ok=True); os.makedirs('assets/clubtopia/font/selector', exist_ok=True); sheets = []
     for name, draw in ALL.items():
         pic = draw(); shut = maintenance(pic); pic = dark(pic, .8) if name.startswith('soon') else pic       # real games stand out from COMING SOON
         sheet = Image.new('RGBA', (2 * (BW + 8), 2 * (BH + 8)))
         for n, (p, lit) in enumerate(((pic, False), (pic, True), (shut, False), (shut, True))): sheet.paste(framed(p, lit), (n % 2 * (BW + 8), n // 2 * (BH + 8)))
-        sheet.save(f'assets/clubtopia/textures/font/selector/{name}.png', optimize=True); sheets.append(sheet)
+        sheet.save(f'assets/clubtopia/textures/lobby/selector_wall/{name}.png', optimize=True); sheets.append(sheet)
         # An ascent of half the height minus 2 puts the middle of the picture on the point of the display.
-        json.dump({'providers': [{'type': 'bitmap', 'file': f'clubtopia:font/selector/{name}.png', 'ascent': (BH + 8) // 2 - 2, 'height': BH + 8, 'chars': ['ab', 'cd']}]}, open(f'assets/clubtopia/font/selector/{name}.json', 'w'), indent=2)
+        json.dump({'providers': [{'type': 'bitmap', 'file': f'clubtopia:lobby/selector_wall/{name}.png', 'ascent': (BH + 8) // 2 - 2, 'height': BH + 8, 'chars': ['ab', 'cd']}]}, open(f'assets/clubtopia/font/selector/{name}.json', 'w'), indent=2)
     if len(sys.argv) > 1:
         o = Image.new('RGB', (sheets[0].width * 2 + 20, (sheets[0].height + 10) * ((len(sheets) + 1) // 2)), (16, 16, 24))
         for n, q in enumerate(sheets): o.paste(q, (n % 2 * (q.width + 20), n // 2 * (q.height + 10)))

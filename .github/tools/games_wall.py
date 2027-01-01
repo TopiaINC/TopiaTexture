@@ -6,6 +6,7 @@
 It follows the round, stepped wall of the niche: one item model with a piece for every block and for the sides of the steps.
 Without a file name it writes the moving picture, the model and the item for the pack.
 """
+from places import item
 import math, os, random, sys
 from PIL import Image
 sys.dont_write_bytecode = True
@@ -174,7 +175,7 @@ def model(name):
         e = lambda i, j: 0 if (k + i, r + j, (a, b)) in {(*p[:2], p[2]) for p in SIDES} else GAP   # a bit longer at its ends, or a dark line shows where two steps meet
         if a: X = x + 1 - GAP if a < 0 else x + GAP; add((X, y - e(0, 1), d - 1), (X, y + 1 + e(0, -1), d), 'west' if a < 0 else 'east', q)
         else: Y = y + 1 - GAP if b < 0 else y + GAP; add((x - e(1, 0), Y, d - 1), (x + 1 + e(-1, 0), Y, d), 'down' if b < 0 else 'up', q)
-    return {'textures': {'0': f'clubtopia:item/{name}', 'particle': f'clubtopia:item/{name}'}, 'elements': el}
+    return {'textures': {'0': f'clubtopia:{item(name)}', 'particle': f'clubtopia:{item(name)}'}, 'elements': el}
 def main():
     """Writes the moving picture, the model in the shape of the niche and the item; the tint gives full light, see lobby_corners.py."""
     A = C.A; dump = lambda q, f: C.json.dump(q, open(A + f, 'w'), indent=2)
@@ -182,8 +183,8 @@ def main():
         for name in KEEPS:
             fr = pool.map(sheet, [(name, i / C.FRAMES) for i in range(C.FRAMES)], 2); w, h = fr[0].size; o = Image.new('RGB', (w, h * C.FRAMES))
             for i, q in enumerate(fr): o.paste(q, (0, h * i))
-            o.save(f'{A}textures/item/{name}.png', optimize=True); dump({'animation': {'width': w, 'height': h, 'frametime': C.TICKS}}, f'textures/item/{name}.png.mcmeta'); dump(model(name), f'models/item/{name}.json')
-            dump({'model': {'type': 'minecraft:model', 'model': f'clubtopia:item/{name}', 'tints': [{'type': 'minecraft:constant', 'value': 0xFDFEFD}]}}, f'items/{name}.json')
+            o.save(f'{A}textures/{item(name)}.png', optimize=True); dump({'animation': {'width': w, 'height': h, 'frametime': C.TICKS}}, f'textures/{item(name)}.png.mcmeta'); dump(model(name), f'models/{item(name)}.json')
+            dump({'model': {'type': 'minecraft:model', 'model': f'clubtopia:{item(name)}', 'tints': [{'type': 'minecraft:constant', 'value': 0xFDFEFD}]}}, f'items/{name}.json')
 if __name__ == '__main__':
     if len(sys.argv) > 1: C.F = float(sys.argv[2]) if len(sys.argv) > 2 else None; scene()[0].save(sys.argv[1], optimize=True)
     else: main()

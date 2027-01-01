@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "clubtopia:block/purple_cracks"
+    "model": "clubtopia:block/panels/purple_cracks"
   }
 }

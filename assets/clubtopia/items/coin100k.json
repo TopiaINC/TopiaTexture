@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "clubtopia:item/coin100k"
+    "model": "clubtopia:item/currency/coin100k"
   }
 }

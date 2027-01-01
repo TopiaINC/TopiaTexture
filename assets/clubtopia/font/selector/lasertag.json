@@ -2,7 +2,7 @@
   "providers": [
     {
       "type": "bitmap",
-      "file": "clubtopia:font/selector/lasertag.png",
+      "file": "clubtopia:lobby/selector_wall/lasertag.png",
       "ascent": 46,
       "height": 96,
       "chars": [

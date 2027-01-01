@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "clubtopia:block/trapdoor_white_panel_bottom"
+    "model": "clubtopia:block/trapdoors/trapdoor_white_panel_bottom"
   }
 }

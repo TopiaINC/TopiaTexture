@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/outer_stairs",
+  "textures": {
+    "bottom": "clubtopia:block/panels/navy_panel",
+    "top": "clubtopia:block/panels/navy_panel",
+    "side": "clubtopia:block/panels/navy_panel"
+  }
+}

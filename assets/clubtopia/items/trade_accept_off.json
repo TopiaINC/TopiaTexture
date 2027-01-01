@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "clubtopia:item/trade_accept_off"
+    "model": "clubtopia:item/interface/trade_accept_off"
   }
 }

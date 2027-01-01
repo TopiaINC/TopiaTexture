@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "clubtopia:block/arrows_middle"
+    "model": "clubtopia:block/lights/arrows_middle"
   }
 }

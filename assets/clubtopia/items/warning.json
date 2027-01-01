@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "clubtopia:block/warning"
+    "model": "clubtopia:block/panels/warning"
   }
 }

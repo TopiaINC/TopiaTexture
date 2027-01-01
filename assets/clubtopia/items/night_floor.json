@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "clubtopia:block/night_floor"
+    "model": "clubtopia:block/panels/night_floor"
   }
 }

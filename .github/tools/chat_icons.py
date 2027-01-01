@@ -101,7 +101,7 @@ def star():                                                          # for cells
 CELLS = [welcome, link, earn, balance, friend, discord, trade, party, duel]                # the number in sendNotification and in broadcasts.messages
 
 def main():
-    out = sys.argv[1] if len(sys.argv) > 1 else 'assets/minecraft/textures/clubtopia/images/notifications'; os.makedirs(out, exist_ok=True)
+    out = sys.argv[1] if len(sys.argv) > 1 else 'assets/clubtopia/textures/interface/notifications'; os.makedirs(out, exist_ok=True)
     sheet = Image.new('RGBA', (200, 200))
     for n in range(25):
         im = (CELLS[n] if n < len(CELLS) else star)().crop((0, 0, N, N))

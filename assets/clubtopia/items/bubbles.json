@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "clubtopia:block/bubbles"
+    "model": "clubtopia:block/lights/bubbles"
   }
 }

@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "clubtopia:item/link_discord"
+    "model": "clubtopia:item/interface/link_discord"
   }
 }

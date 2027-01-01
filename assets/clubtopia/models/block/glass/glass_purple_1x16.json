@@ -1,8 +1,8 @@
 {
   "parent": "minecraft:block/block",
   "textures": {
-    "all": "clubtopia:block/glass_purple",
-    "particle": "clubtopia:block/glass_purple"
+    "all": "clubtopia:block/glass/glass_purple",
+    "particle": "clubtopia:block/glass/glass_purple"
   },
   "elements": [
     {

@@ -1,7 +1,0 @@
-{
-  "parent": "minecraft:block/template_glazed_terracotta",
-  "textures": {
-    "pattern": "clubtopia:block/stars_magenta",
-    "particle": "clubtopia:block/stars_magenta"
-  }
-}

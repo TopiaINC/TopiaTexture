@@ -2,7 +2,7 @@
   "providers": [
     {
       "type": "bitmap",
-      "file": "clubtopia:font/selector/market.png",
+      "file": "clubtopia:lobby/selector_wall/market.png",
       "ascent": 46,
       "height": 96,
       "chars": [

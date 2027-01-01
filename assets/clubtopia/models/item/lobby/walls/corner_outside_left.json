@@ -1,0 +1,43 @@
+{
+  "textures": {
+    "0": "clubtopia:item/lobby/walls/corner_outside_left",
+    "particle": "clubtopia:item/lobby/walls/corner_outside_left"
+  },
+  "elements": [
+    {
+      "from": [
+        -8,
+        8,
+        0
+      ],
+      "to": [
+        24,
+        8,
+        16
+      ],
+      "rotation": {
+        "origin": [
+          8,
+          8,
+          8
+        ],
+        "axis": "x",
+        "angle": 40
+      },
+      "shade": false,
+      "light_emission": 15,
+      "faces": {
+        "up": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#0",
+          "tintindex": 0
+        }
+      }
+    }
+  ]
+}

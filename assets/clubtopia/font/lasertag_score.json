@@ -2,70 +2,70 @@
   "providers": [
     {
       "type": "bitmap",
-      "file": "minecraft:clubtopia/font/subscript_font/0.png",
+      "file": "clubtopia:fonts/subscript/0.png",
       "ascent": 8,
       "height": 10,
       "chars": ["0"]
     },
     {
       "type": "bitmap",
-      "file": "minecraft:clubtopia/font/subscript_font/1.png",
+      "file": "clubtopia:fonts/subscript/1.png",
       "ascent": 8,
       "height": 10,
       "chars": ["1"]
     },
     {
       "type": "bitmap",
-      "file": "minecraft:clubtopia/font/subscript_font/2.png",
+      "file": "clubtopia:fonts/subscript/2.png",
       "ascent": 8,
       "height": 10,
       "chars": ["2"]
     },
     {
       "type": "bitmap",
-      "file": "minecraft:clubtopia/font/subscript_font/3.png",
+      "file": "clubtopia:fonts/subscript/3.png",
       "ascent": 8,
       "height": 10,
       "chars": ["3"]
     },
     {
       "type": "bitmap",
-      "file": "minecraft:clubtopia/font/subscript_font/4.png",
+      "file": "clubtopia:fonts/subscript/4.png",
       "ascent": 8,
       "height": 10,
       "chars": ["4"]
     },
     {
       "type": "bitmap",
-      "file": "minecraft:clubtopia/font/subscript_font/5.png",
+      "file": "clubtopia:fonts/subscript/5.png",
       "ascent": 8,
       "height": 10,
       "chars": ["5"]
     },
     {
       "type": "bitmap",
-      "file": "minecraft:clubtopia/font/subscript_font/6.png",
+      "file": "clubtopia:fonts/subscript/6.png",
       "ascent": 8,
       "height": 10,
       "chars": ["6"]
     },
     {
       "type": "bitmap",
-      "file": "minecraft:clubtopia/font/subscript_font/7.png",
+      "file": "clubtopia:fonts/subscript/7.png",
       "ascent": 8,
       "height": 10,
       "chars": ["7"]
     },
     {
       "type": "bitmap",
-      "file": "minecraft:clubtopia/font/subscript_font/8.png",
+      "file": "clubtopia:fonts/subscript/8.png",
       "ascent": 8,
       "height": 10,
       "chars": ["8"]
     },
     {
       "type": "bitmap",
-      "file": "minecraft:clubtopia/font/subscript_font/9.png",
+      "file": "clubtopia:fonts/subscript/9.png",
       "ascent": 8,
       "height": 10,
       "chars": ["9"]

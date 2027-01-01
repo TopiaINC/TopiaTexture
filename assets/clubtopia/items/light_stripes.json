@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "clubtopia:block/light_stripes"
+    "model": "clubtopia:block/panels/light_stripes"
   }
 }

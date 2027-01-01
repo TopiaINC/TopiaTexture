@@ -8,7 +8,7 @@ tag_text.png is the white letters. The space characters in default.json pull the
 minus (width of the tag + 1); a tag that changes its width needs a new number there. BadgeManager.tag() puts the three together.
 """
 from PIL import Image
-OUT = 'assets/minecraft/textures/clubtopia/titles'
+OUT = 'assets/clubtopia/textures/interface/tags'
 TAGS = ['ADMIN', 'MANAGER', 'MODERATOR', 'PLAYER', 'PREMIUM']
 FONT = dict(A='.###. #...# ##### #...# #...#', D='####. #...# #...# #...# ####.', E='##### #.... ####. #.... #####', G='.#### #.... #..## #...# .###.', I='##### ..#.. ..#.. ..#.. #####',
             L='#.... #.... #.... #.... #####', M='#...# ##.## #.#.# #...# #...#', N='#...# ##..# #.#.# #..## #...#', O='.###. #...# #...# #...# .###.', P='####. #...# ####. #.... #....',

@@ -2,7 +2,7 @@
   "providers": [
     {
       "type": "bitmap",
-      "file": "minecraft:clubtopia/lasertag/title_1.png",
+      "file": "clubtopia:games/lasertag/title_1.png",
       "ascent": 18,
       "height": 20,
       "chars": [
@@ -11,7 +11,7 @@
     },
     {
       "type": "bitmap",
-      "file": "minecraft:clubtopia/lasertag/title_2.png",
+      "file": "clubtopia:games/lasertag/title_2.png",
       "ascent": 18,
       "height": 20,
       "chars": [
@@ -20,7 +20,7 @@
     },
     {
       "type": "bitmap",
-      "file": "minecraft:clubtopia/lasertag/title_3.png",
+      "file": "clubtopia:games/lasertag/title_3.png",
       "ascent": 18,
       "height": 20,
       "chars": [
@@ -29,7 +29,7 @@
     },
     {
       "type": "bitmap",
-      "file": "minecraft:clubtopia/lasertag/title_fight.png",
+      "file": "clubtopia:games/lasertag/title_fight.png",
       "ascent": 18,
       "height": 20,
       "chars": [
@@ -38,7 +38,7 @@
     },
     {
       "type": "bitmap",
-      "file": "minecraft:clubtopia/lasertag/title_1.png",
+      "file": "clubtopia:games/lasertag/title_1.png",
       "ascent": 23,
       "height": 30,
       "chars": [
@@ -47,7 +47,7 @@
     },
     {
       "type": "bitmap",
-      "file": "minecraft:clubtopia/lasertag/title_2.png",
+      "file": "clubtopia:games/lasertag/title_2.png",
       "ascent": 23,
       "height": 30,
       "chars": [
@@ -56,7 +56,7 @@
     },
     {
       "type": "bitmap",
-      "file": "minecraft:clubtopia/lasertag/title_3.png",
+      "file": "clubtopia:games/lasertag/title_3.png",
       "ascent": 23,
       "height": 30,
       "chars": [
@@ -65,7 +65,7 @@
     },
     {
       "type": "bitmap",
-      "file": "minecraft:clubtopia/lasertag/title_fight.png",
+      "file": "clubtopia:games/lasertag/title_fight.png",
       "ascent": 23,
       "height": 30,
       "chars": [

@@ -11,7 +11,7 @@ from PIL import Image, ImageDraw
 sys.dont_write_bytecode = True
 from badges import TEAMS
 from lasertag_card import TEAM
-TEX, FONT = 'assets/clubtopia/textures/ui/results/', 'assets/clubtopia/font/results.json'
+TEX, FONT = 'assets/clubtopia/textures/games/results/', 'assets/clubtopia/font/results.json'
 wanted = {'BLACK', 'NAVY', 'PLATE', 'GLYPHS', 'SPACES'}
 def names(node): return {n.id for t in node.targets for n in ast.walk(t) if isinstance(n, ast.Name)}
 tools = {'Image': Image, 'ImageDraw': ImageDraw}
@@ -76,7 +76,7 @@ os.makedirs(TEX, exist_ok=True)
 providers = [{'type': 'space', 'advances': SPACES}]
 def add(name, im, y, glyph):
     im.save(TEX + name + '.png')
-    providers.append({'type': 'bitmap', 'file': f'clubtopia:ui/results/{name}.png', 'ascent': 19 - y, 'height': im.height, 'chars': [chr(glyph)]})
+    providers.append({'type': 'bitmap', 'file': f'clubtopia:games/results/{name}.png', 'ascent': 19 - y, 'height': im.height, 'chars': [chr(glyph)]})
 WIDTHS = (80, 79, 53, 52, 39, 40)                                                      # two teams, three, four
 for t, (team, *_) in enumerate(TEAMS):
     key = team.lower(); hi, base, facet, lip, _ = TILES[t]; word = team.upper() + ' WINS'

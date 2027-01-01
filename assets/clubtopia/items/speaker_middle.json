@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "clubtopia:block/speaker_middle"
+    "model": "clubtopia:block/lights/speaker_middle"
   }
 }

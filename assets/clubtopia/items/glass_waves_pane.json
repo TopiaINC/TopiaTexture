@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "clubtopia:item/glass_waves_pane"
+    "model": "clubtopia:block/glass/glass_waves_pane"
   }
 }

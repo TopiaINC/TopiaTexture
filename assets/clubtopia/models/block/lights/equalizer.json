@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:block/cube",
+  "textures": {
+    "particle": "clubtopia:block/lights/equalizer",
+    "north": "clubtopia:block/lights/equalizer",
+    "south": "clubtopia:block/lights/equalizer",
+    "east": "clubtopia:block/lights/equalizer",
+    "west": "clubtopia:block/lights/equalizer",
+    "up": "clubtopia:block/panels/night_floor",
+    "down": "clubtopia:block/panels/night_floor"
+  }
+}

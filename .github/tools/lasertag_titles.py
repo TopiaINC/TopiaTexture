@@ -6,7 +6,7 @@
 The owner chose the lean and the depth, in the colours of the pictures before (2026-12-31). No speed lines behind the word: taken off on request."""
 import os
 from PIL import Image
-OUT = 'assets/minecraft/textures/clubtopia/lasertag/'
+OUT = 'assets/clubtopia/textures/games/lasertag/'
 rgb = lambda s: tuple(bytes.fromhex(s)) + (255,)
 mix = lambda a, b, t: tuple(round(x + (y - x) * t) for x, y in zip(a, b))
 H = 30

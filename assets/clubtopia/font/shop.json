@@ -26,7 +26,7 @@
     },
     {
       "type": "bitmap",
-      "file": "clubtopia:ui/shop/list_hats.png",
+      "file": "clubtopia:interface/shop/list_hats.png",
       "ascent": 19,
       "height": 133,
       "chars": [
@@ -35,7 +35,7 @@
     },
     {
       "type": "bitmap",
-      "file": "clubtopia:ui/shop/list_items.png",
+      "file": "clubtopia:interface/shop/list_items.png",
       "ascent": 19,
       "height": 133,
       "chars": [
@@ -44,7 +44,7 @@
     },
     {
       "type": "bitmap",
-      "file": "clubtopia:ui/shop/list_titles.png",
+      "file": "clubtopia:interface/shop/list_titles.png",
       "ascent": 19,
       "height": 133,
       "chars": [
@@ -53,7 +53,7 @@
     },
     {
       "type": "bitmap",
-      "file": "clubtopia:ui/shop/listings.png",
+      "file": "clubtopia:interface/shop/listings.png",
       "ascent": 19,
       "height": 133,
       "chars": [
@@ -62,7 +62,7 @@
     },
     {
       "type": "bitmap",
-      "file": "clubtopia:ui/shop/confirm.png",
+      "file": "clubtopia:interface/shop/confirm.png",
       "ascent": 19,
       "height": 133,
       "chars": [
@@ -71,7 +71,7 @@
     },
     {
       "type": "bitmap",
-      "file": "clubtopia:ui/shop/card_hats.png",
+      "file": "clubtopia:interface/shop/card_hats.png",
       "ascent": -4,
       "height": 19,
       "chars": [
@@ -80,7 +80,7 @@
     },
     {
       "type": "bitmap",
-      "file": "clubtopia:ui/shop/card_hats.png",
+      "file": "clubtopia:interface/shop/card_hats.png",
       "ascent": -22,
       "height": 19,
       "chars": [
@@ -89,7 +89,7 @@
     },
     {
       "type": "bitmap",
-      "file": "clubtopia:ui/shop/card_hats.png",
+      "file": "clubtopia:interface/shop/card_hats.png",
       "ascent": -40,
       "height": 19,
       "chars": [
@@ -98,7 +98,7 @@
     },
     {
       "type": "bitmap",
-      "file": "clubtopia:ui/shop/card_hats.png",
+      "file": "clubtopia:interface/shop/card_hats.png",
       "ascent": -58,
       "height": 19,
       "chars": [
@@ -107,7 +107,7 @@
     },
     {
       "type": "bitmap",
-      "file": "clubtopia:ui/shop/card_hats.png",
+      "file": "clubtopia:interface/shop/card_hats.png",
       "ascent": -76,
       "height": 19,
       "chars": [
@@ -116,7 +116,7 @@
     },
     {
       "type": "bitmap",
-      "file": "clubtopia:ui/shop/card_items.png",
+      "file": "clubtopia:interface/shop/card_items.png",
       "ascent": -4,
       "height": 19,
       "chars": [
@@ -125,7 +125,7 @@
     },
     {
       "type": "bitmap",
-      "file": "clubtopia:ui/shop/card_items.png",
+      "file": "clubtopia:interface/shop/card_items.png",
       "ascent": -22,
       "height": 19,
       "chars": [
@@ -134,7 +134,7 @@
     },
     {
       "type": "bitmap",
-      "file": "clubtopia:ui/shop/card_items.png",
+      "file": "clubtopia:interface/shop/card_items.png",
       "ascent": -40,
       "height": 19,
       "chars": [
@@ -143,7 +143,7 @@
     },
     {
       "type": "bitmap",
-      "file": "clubtopia:ui/shop/card_items.png",
+      "file": "clubtopia:interface/shop/card_items.png",
       "ascent": -58,
       "height": 19,
       "chars": [
@@ -152,7 +152,7 @@
     },
     {
       "type": "bitmap",
-      "file": "clubtopia:ui/shop/card_items.png",
+      "file": "clubtopia:interface/shop/card_items.png",
       "ascent": -76,
       "height": 19,
       "chars": [
@@ -161,7 +161,7 @@
     },
     {
       "type": "bitmap",
-      "file": "clubtopia:ui/shop/card_titles.png",
+      "file": "clubtopia:interface/shop/card_titles.png",
       "ascent": -4,
       "height": 19,
       "chars": [
@@ -170,7 +170,7 @@
     },
     {
       "type": "bitmap",
-      "file": "clubtopia:ui/shop/card_titles.png",
+      "file": "clubtopia:interface/shop/card_titles.png",
       "ascent": -22,
       "height": 19,
       "chars": [
@@ -179,7 +179,7 @@
     },
     {
       "type": "bitmap",
-      "file": "clubtopia:ui/shop/card_titles.png",
+      "file": "clubtopia:interface/shop/card_titles.png",
       "ascent": -40,
       "height": 19,
       "chars": [
@@ -188,7 +188,7 @@
     },
     {
       "type": "bitmap",
-      "file": "clubtopia:ui/shop/card_titles.png",
+      "file": "clubtopia:interface/shop/card_titles.png",
       "ascent": -58,
       "height": 19,
       "chars": [
@@ -197,7 +197,7 @@
     },
     {
       "type": "bitmap",
-      "file": "clubtopia:ui/shop/card_titles.png",
+      "file": "clubtopia:interface/shop/card_titles.png",
       "ascent": -76,
       "height": 19,
       "chars": [
@@ -206,7 +206,7 @@
     },
     {
       "type": "bitmap",
-      "file": "clubtopia:ui/shop/card_own.png",
+      "file": "clubtopia:interface/shop/card_own.png",
       "ascent": -4,
       "height": 19,
       "chars": [
@@ -215,7 +215,7 @@
     },
     {
       "type": "bitmap",
-      "file": "clubtopia:ui/shop/card_own.png",
+      "file": "clubtopia:interface/shop/card_own.png",
       "ascent": -22,
       "height": 19,
       "chars": [
@@ -224,7 +224,7 @@
     },
     {
       "type": "bitmap",
-      "file": "clubtopia:ui/shop/card_own.png",
+      "file": "clubtopia:interface/shop/card_own.png",
       "ascent": -40,
       "height": 19,
       "chars": [
@@ -233,7 +233,7 @@
     },
     {
       "type": "bitmap",
-      "file": "clubtopia:ui/shop/card_own.png",
+      "file": "clubtopia:interface/shop/card_own.png",
       "ascent": -58,
       "height": 19,
       "chars": [
@@ -242,7 +242,7 @@
     },
     {
       "type": "bitmap",
-      "file": "clubtopia:ui/shop/card_own.png",
+      "file": "clubtopia:interface/shop/card_own.png",
       "ascent": -76,
       "height": 19,
       "chars": [
@@ -251,7 +251,7 @@
     },
     {
       "type": "bitmap",
-      "file": "clubtopia:ui/shop/handle.png",
+      "file": "clubtopia:interface/shop/handle.png",
       "ascent": -16,
       "height": 9,
       "chars": [
@@ -260,7 +260,7 @@
     },
     {
       "type": "bitmap",
-      "file": "clubtopia:ui/shop/handle.png",
+      "file": "clubtopia:interface/shop/handle.png",
       "ascent": -20,
       "height": 9,
       "chars": [
@@ -269,7 +269,7 @@
     },
     {
       "type": "bitmap",
-      "file": "clubtopia:ui/shop/handle.png",
+      "file": "clubtopia:interface/shop/handle.png",
       "ascent": -24,
       "height": 9,
       "chars": [
@@ -278,7 +278,7 @@
     },
     {
       "type": "bitmap",
-      "file": "clubtopia:ui/shop/handle.png",
+      "file": "clubtopia:interface/shop/handle.png",
       "ascent": -28,
       "height": 9,
       "chars": [
@@ -287,7 +287,7 @@
     },
     {
       "type": "bitmap",
-      "file": "clubtopia:ui/shop/handle.png",
+      "file": "clubtopia:interface/shop/handle.png",
       "ascent": -32,
       "height": 9,
       "chars": [
@@ -296,7 +296,7 @@
     },
     {
       "type": "bitmap",
-      "file": "clubtopia:ui/shop/handle.png",
+      "file": "clubtopia:interface/shop/handle.png",
       "ascent": -36,
       "height": 9,
       "chars": [
@@ -305,7 +305,7 @@
     },
     {
       "type": "bitmap",
-      "file": "clubtopia:ui/shop/handle.png",
+      "file": "clubtopia:interface/shop/handle.png",
       "ascent": -40,
       "height": 9,
       "chars": [
@@ -314,7 +314,7 @@
     },
     {
       "type": "bitmap",
-      "file": "clubtopia:ui/shop/handle.png",
+      "file": "clubtopia:interface/shop/handle.png",
       "ascent": -44,
       "height": 9,
       "chars": [
@@ -323,7 +323,7 @@
     },
     {
       "type": "bitmap",
-      "file": "clubtopia:ui/shop/handle.png",
+      "file": "clubtopia:interface/shop/handle.png",
       "ascent": -49,
       "height": 9,
       "chars": [
@@ -332,7 +332,7 @@
     },
     {
       "type": "bitmap",
-      "file": "clubtopia:ui/shop/handle.png",
+      "file": "clubtopia:interface/shop/handle.png",
       "ascent": -53,
       "height": 9,
       "chars": [
@@ -341,7 +341,7 @@
     },
     {
       "type": "bitmap",
-      "file": "clubtopia:ui/shop/handle.png",
+      "file": "clubtopia:interface/shop/handle.png",
       "ascent": -57,
       "height": 9,
       "chars": [
@@ -350,7 +350,7 @@
     },
     {
       "type": "bitmap",
-      "file": "clubtopia:ui/shop/handle.png",
+      "file": "clubtopia:interface/shop/handle.png",
       "ascent": -61,
       "height": 9,
       "chars": [
@@ -359,7 +359,7 @@
     },
     {
       "type": "bitmap",
-      "file": "clubtopia:ui/shop/handle.png",
+      "file": "clubtopia:interface/shop/handle.png",
       "ascent": -65,
       "height": 9,
       "chars": [
@@ -368,7 +368,7 @@
     },
     {
       "type": "bitmap",
-      "file": "clubtopia:ui/shop/handle.png",
+      "file": "clubtopia:interface/shop/handle.png",
       "ascent": -69,
       "height": 9,
       "chars": [
@@ -377,7 +377,7 @@
     },
     {
       "type": "bitmap",
-      "file": "clubtopia:ui/shop/handle.png",
+      "file": "clubtopia:interface/shop/handle.png",
       "ascent": -73,
       "height": 9,
       "chars": [
@@ -386,7 +386,7 @@
     },
     {
       "type": "bitmap",
-      "file": "clubtopia:ui/shop/back.png",
+      "file": "clubtopia:interface/shop/back.png",
       "ascent": -95,
       "height": 15,
       "chars": [
@@ -395,7 +395,7 @@
     },
     {
       "type": "bitmap",
-      "file": "clubtopia:ui/shop/buy_off.png",
+      "file": "clubtopia:interface/shop/buy_off.png",
       "ascent": -76,
       "height": 16,
       "chars": [
@@ -404,7 +404,7 @@
     },
     {
       "type": "bitmap",
-      "file": "clubtopia:ui/shop/market.png",
+      "file": "clubtopia:interface/shop/market.png",
       "ascent": 19,
       "height": 133,
       "chars": [
@@ -413,7 +413,7 @@
     },
     {
       "type": "bitmap",
-      "file": "clubtopia:ui/shop/phone.png",
+      "file": "clubtopia:interface/shop/phone.png",
       "ascent": 19,
       "height": 133,
       "chars": [
@@ -422,7 +422,7 @@
     },
     {
       "type": "bitmap",
-      "file": "clubtopia:ui/shop/phone_servers.png",
+      "file": "clubtopia:interface/shop/phone_servers.png",
       "ascent": 19,
       "height": 133,
       "chars": [
@@ -431,7 +431,7 @@
     },
     {
       "type": "bitmap",
-      "file": "clubtopia:ui/shop/phone_staff.png",
+      "file": "clubtopia:interface/shop/phone_staff.png",
       "ascent": 19,
       "height": 133,
       "chars": [
@@ -440,7 +440,7 @@
     },
     {
       "type": "bitmap",
-      "file": "clubtopia:ui/shop/sell.png",
+      "file": "clubtopia:interface/shop/sell.png",
       "ascent": 19,
       "height": 133,
       "chars": [
@@ -449,7 +449,7 @@
     },
     {
       "type": "bitmap",
-      "file": "clubtopia:ui/shop/sell_off.png",
+      "file": "clubtopia:interface/shop/sell_off.png",
       "ascent": -94,
       "height": 17,
       "chars": [

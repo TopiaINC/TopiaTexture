@@ -26,7 +26,7 @@
     },
     {
       "type": "bitmap",
-      "file": "clubtopia:ui/shop/text_plain.png",
+      "file": "clubtopia:interface/shop/text_plain.png",
       "ascent": 13,
       "height": 13,
       "chars": [

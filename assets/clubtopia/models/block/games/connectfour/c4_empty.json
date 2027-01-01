@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:block/cube",
+  "textures": {
+    "particle": "clubtopia:block/games/connectfour/c4_empty",
+    "north": "clubtopia:block/games/connectfour/c4_empty",
+    "south": "clubtopia:block/games/connectfour/c4_empty",
+    "east": "clubtopia:block/games/connectfour/c4_empty",
+    "west": "clubtopia:block/games/connectfour/c4_empty",
+    "up": "clubtopia:block/games/connectfour/c4_empty",
+    "down": "clubtopia:block/games/connectfour/c4_empty"
+  }
+}

@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "clubtopia:block/ttt_o_tl"
+    "model": "clubtopia:block/games/tictactoe/ttt_o_tl"
   }
 }

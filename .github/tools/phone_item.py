@@ -44,6 +44,6 @@ def frame(t):
 def main():
     steps = sorted({t for t, _ in OUTLINE}); sheet = Image.new('RGBA', (16, 16 * len(steps)))
     for n, t in enumerate(steps): sheet.paste(frame(t), (0, n * 16))
-    p = 'assets/clubtopia/textures/item/mobile_phone.png'
+    p = 'assets/clubtopia/textures/item/interface/mobile_phone.png'
     sheet.save(p, optimize=True); json.dump({'animation': {'frames': [dict(index=steps.index(t), time=n) for t, n in OUTLINE]}}, open(p + '.mcmeta', 'w')); print('phone', len(steps), 'pictures')
 if __name__ == '__main__': main()

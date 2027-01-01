@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "clubtopia:block/glass_cyan"
+    "model": "clubtopia:block/glass/glass_cyan"
   }
 }

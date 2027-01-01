@@ -1,7 +1,7 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "clubtopia:titles/beta",
+    "model": "clubtopia:item/cosmetics/badges/beta",
     "tints": [
       { "type": "minecraft:dye", "default": -1 }
     ]

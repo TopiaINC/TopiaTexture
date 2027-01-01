@@ -129,12 +129,12 @@ def pack():
             # keeps every frame equally wide, so the sign does not shake.
             if im.getpixel((w - 1, 0))[3] == 0: im.putpixel((w - 1, 0), (0, 0, 0, 1))
             sheet.paste(im, (0, f * h))
-        sheet.save(f'assets/clubtopia/textures/font/signs_{name}.png', optimize=True)
-        providers.append({'type': 'bitmap', 'file': f'clubtopia:font/signs_{name}.png', 'ascent': ascent, 'height': height, 'chars': [chr(first + f) for f in range(FRAMES)]})
+        sheet.save(f'assets/clubtopia/textures/lobby/signs/signs_{name}.png', optimize=True)
+        providers.append({'type': 'bitmap', 'file': f'clubtopia:lobby/signs/signs_{name}.png', 'ascent': ascent, 'height': height, 'chars': [chr(first + f) for f in range(FRAMES)]})
     json.dump({'providers': providers}, open('assets/clubtopia/font/signs.json', 'w'), indent=2)
 
 if __name__ == '__main__':
-    os.makedirs('assets/clubtopia/textures/font', exist_ok=True); pack()
+    os.makedirs('assets/clubtopia/textures/lobby/signs', exist_ok=True); pack()
     if len(sys.argv) > 1:
         out = sys.argv[1]; fr = []
         for f in range(FRAMES):

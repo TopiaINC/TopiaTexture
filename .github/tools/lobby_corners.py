@@ -8,6 +8,7 @@ One sheet of four letters of the font, 128 x 64 each: the party left and right o
 Each picture bends round the corner of the wall in its middle (4 + 4 blocks), so nothing stands on the bend.
 Without a file name it also writes the moving pictures: animated textures for item displays, because a letter cannot move.
 """
+from places import item
 import json, math, os, random, sys
 from multiprocessing import Pool
 from PIL import Image
@@ -243,13 +244,13 @@ def moving():
         for h, half in enumerate(('left', 'right')):
             n = f'corner_{name}_{half}'; o = Image.new('RGB', (128, 64 * FRAMES))
             for i, q in enumerate(frames): o.paste(q[k].crop((128 * h, 0, 128 * h + 128, 64)).convert('RGB'), (0, 64 * i))
-            o.save(f'{A}textures/item/{n}.png', optimize=True)
-            json.dump({'animation': {'width': 128, 'height': 64, 'frametime': TICKS}}, open(f'{A}textures/item/{n}.png.mcmeta', 'w'), indent=2)
-            json.dump({'textures': {'0': f'clubtopia:item/{n}', 'particle': f'clubtopia:item/{n}'}, 'elements': [{'from': [-8, 8, 0], 'to': [24, 8, 16], 'rotation': {'origin': [8, 8, 8], 'axis': 'x', 'angle': 40}, 'shade': False, 'light_emission': 15,
-                       'faces': {'up': {'uv': [0, 0, 16, 16], 'texture': '#0', 'tintindex': 0}}}]}, open(f'{A}models/item/{n}.json', 'w'), indent=2)
-            json.dump({'model': {'type': 'minecraft:model', 'model': f'clubtopia:item/{n}', 'tints': [{'type': 'minecraft:constant', 'value': 0xFDFEFD}]}}, open(f'{A}items/{n}.json', 'w'), indent=2)
+            o.save(f'{A}textures/{item(n)}.png', optimize=True)
+            json.dump({'animation': {'width': 128, 'height': 64, 'frametime': TICKS}}, open(f'{A}textures/{item(n)}.png.mcmeta', 'w'), indent=2)
+            json.dump({'textures': {'0': f'clubtopia:{item(n)}', 'particle': f'clubtopia:{item(n)}'}, 'elements': [{'from': [-8, 8, 0], 'to': [24, 8, 16], 'rotation': {'origin': [8, 8, 8], 'axis': 'x', 'angle': 40}, 'shade': False, 'light_emission': 15,
+                       'faces': {'up': {'uv': [0, 0, 16, 16], 'texture': '#0', 'tintindex': 0}}}]}, open(f'{A}models/{item(n)}.json', 'w'), indent=2)
+            json.dump({'model': {'type': 'minecraft:model', 'model': f'clubtopia:{item(n)}', 'tints': [{'type': 'minecraft:constant', 'value': 0xFDFEFD}]}}, open(f'{A}items/{n}.json', 'w'), indent=2)
 def main():
     o = Image.new('RGBA', (BW, 2 * BH)); o.paste(party(), (0, 0)); o.paste(outside(), (0, BH))
-    o.save(sys.argv[1] if len(sys.argv) > 1 else 'assets/minecraft/textures/clubtopia/images/signs/lobby_corners.png', optimize=True)
+    o.save(sys.argv[1] if len(sys.argv) > 1 else 'assets/clubtopia/textures/lobby/signs/lobby_corners.png', optimize=True)
     if len(sys.argv) < 2: moving()
 if __name__ == '__main__': main()

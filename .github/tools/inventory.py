@@ -20,7 +20,7 @@ PEOPLE, CALM = I.PEOPLE, I.CALM
 SLOTS = [(8, 8 + 18 * i) for i in range(4)] + [(8 + 18 * i, 84 + 18 * j) for j in range(3) for i in range(9)] + [(8 + 18 * i, 142) for i in range(9)] + [(77, 62)]
 BLACK, WINDOW, SHADE, NAVY, CELL, DEEP, EDGE = c('000000'), c('c6c6c6'), c('555555'), c('c6c6c6'), c('8b8b8b'), c('373737'), c('ffffff')    # the usual greys of the game: the owner wants them
 PLATES = (98, 116)                                                    # the lower two crafting slots, 98 and 116 / 36: the server puts the Discord and Twitter item there
-GUI = 'assets/minecraft/textures/gui/'; IMG = 'assets/minecraft/textures/clubtopia/images/inventory/'
+GUI = 'assets/minecraft/textures/gui/'; IMG = 'assets/clubtopia/textures/interface/inventory/'
 
 def blank(w=W.W, h=W.H): return Image.new('RGBA', (w, h))
 def put(im, fn, ink=True):
@@ -195,8 +195,8 @@ def main():
     full = blank(256, 256); full.paste(window(), (0, 0)); full.save(GUI + 'container/inventory.png', optimize=True)
     column(LEFT, False).save(IMG + 'left.png', optimize=True); column(RIGHT, True).save(IMG + 'right.png', optimize=True)
     for n, im in zip(('discord', 'twitter'), links()):
-        im.save(f'assets/clubtopia/textures/item/link_{n}.png', optimize=True)
-        json.dump(dict(parent='minecraft:item/generated', textures=dict(layer0=f'clubtopia:item/link_{n}')), open(f'assets/clubtopia/models/item/link_{n}.json', 'w'), indent=2)
-        json.dump(dict(model=dict(type='minecraft:model', model=f'clubtopia:item/link_{n}')), open(f'assets/clubtopia/items/link_{n}.json', 'w'), indent=2)
+        im.save(f'assets/clubtopia/textures/item/interface/link_{n}.png', optimize=True)
+        json.dump(dict(parent='minecraft:item/generated', textures=dict(layer0=f'clubtopia:item/interface/link_{n}')), open(f'assets/clubtopia/models/item/interface/link_{n}.json', 'w'), indent=2)
+        json.dump(dict(model=dict(type='minecraft:model', model=f'clubtopia:item/interface/link_{n}')), open(f'assets/clubtopia/items/link_{n}.json', 'w'), indent=2)
     for n in ('button', 'button_highlighted'): blank(20, 18).save(GUI + f'sprites/recipe_book/{n}.png')    # the recipe book button would lie on our picture
 if __name__ == '__main__': main()

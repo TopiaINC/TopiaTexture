@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "clubtopia:block/dark_weave"
+    "model": "clubtopia:block/panels/dark_weave"
   }
 }

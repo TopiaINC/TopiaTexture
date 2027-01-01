@@ -1,7 +1,7 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "clubtopia:titles/boombox",
+    "model": "clubtopia:item/cosmetics/badges/boombox",
     "tints": [
       {
         "type": "minecraft:dye",

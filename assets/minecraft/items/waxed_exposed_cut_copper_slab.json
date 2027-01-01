@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "clubtopia:block/carbon_slab"
+    "model": "clubtopia:block/slabs/carbon_slab"
   }
 }

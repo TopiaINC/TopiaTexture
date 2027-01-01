@@ -1,7 +1,7 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "clubtopia:titles/astro",
+    "model": "clubtopia:item/cosmetics/badges/astro",
     "tints": [
       {
         "type": "minecraft:dye",

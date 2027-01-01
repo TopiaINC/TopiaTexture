@@ -12,7 +12,7 @@ HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 import shop_backdrop as W, esc_people
 c, cs, mix = W.c, W.cs, W.mix
 PEOPLE = esc_people.people(); INK = c('150a2c'); BW, BH = 152, 88; WHITE = c('ffffff')
-OUT = sys.argv[1] if len(sys.argv) > 1 else 'assets/minecraft/textures/clubtopia/images/selector'
+OUT = sys.argv[1] if len(sys.argv) > 1 else 'assets/clubtopia/textures/interface/game_selector'
 FAT = {'A': '.#####. ####### ##...## ##...## ####### ####### ##...## ##...##', 'C': '.###### ####### ###.... ##..... ##..... ###.... ####### .######', 'E': '####### ####### ##..... ######. ######. ##..... ####### #######',
        'G': '.###### ####### ##..... ##.#### ##.#### ##...## ####### .#####.', 'I': '### ### ### ### ### ### ### ###', 'L': '##..... ##..... ##..... ##..... ##..... ##..... ####### #######',
        'M': '##...## ###.### ####### ####### ##.#.## ##...## ##...## ##...##', 'N': '##...## ###..## ####.## ####### ##.#### ##..### ##...## ##...##', 'O': '.#####. ####### ##...## ##...## ##...## ##...## ####### .#####.',
