@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""Draws the small coin (coin counter, shop, "Worth" in the text of a coin) and the numbers of the counter. Run from the pack root, then shop_art.py:
-it takes the coin out of the counter for the shop and the profile page.
+"""Draws the small coin (coin counter, shop, "Worth" in the text of a coin), the star next to it and the numbers of the counter. Run from the pack root, then
+shop_art.py: it takes the coin and the star out of the counters for the shop and the profile page.
 
     python3 .github/tools/counter.py
 
@@ -22,6 +22,20 @@ osLfmmffffmo
 oosmfffffmoo
 .oosmmmmmoo.
 ..oooooooo..'''.split()
+# the star: the same thick side and soft shine as the coin, with steps between the tones as small as there
+STAR_COLOURS = dict(o='34144c', W='ffffff', L='f0c0ff', m='dc94f8', f='cc7cf0', s='8038b4')
+STAR = '''.....oo.....
+....osWo....
+...osLfLo...
+.ooosLffooo.
+osWLLfffmmfo
+ossLfffmmfso
+.ossLfmmfso.
+..osLmmffo..
+.osLmmffffo.
+.osLmsssLfo.
+.osssoossso.
+..ooo..ooo..'''.split()
 # the coin for a line of the chat, which is 9 high: one for every value. Characters U+E995 to U+E999, CoinMessages.java
 CHAT = '''..ooooo..
 .oWWLLmo.
@@ -36,14 +50,18 @@ CHAT_COLOURS = ('ffec94 ffc448 f4a830 cc7c20 b06420 3c1c14', 'c4dcff 84a8f0 5078
 CHARS = '\u2080\u2081\u2082\u2083\u2084\u2085\u2086\u2087\u2088\u2089.\u1d0b\u1d0d\u0299'      # 0 to 9 . K M B
 NUMBERS = ('.##. #..# #..# #..# .##.', '.#. ##. .#. .#. ###', '.##. #..# ..#. .#.. ####', '.##. #..# ..#. #..# .##.', '#..# #..# #### ...# ...#', '#### #... ###. ...# ###.', '.##. #... ###. #..# .##.',
            '#### ...# ..#. .#.. .#..', '.##. #..# .##. #..# .##.', '.##. #..# .### ...# .##.', '. . . . #', '#..# #.#. ##.. #.#. #..#', '#...# ##.## #.#.# #...# #...#', '###. #..# ###. #..# ###.')
-def coin():
+def picture(art, colours):
     im = Image.new('RGBA', (12, 12))
-    for y, row in enumerate(COIN):
+    for y, row in enumerate(art):
         for x, k in enumerate(row):
-            if k != '.': im.putpixel((x, y), tuple(bytes.fromhex(COLOURS[k])) + (255,))
+            if k != '.': im.putpixel((x, y), tuple(bytes.fromhex(colours[k])) + (255,))
     return im
+def counter(name, icon):
+    """Puts the picture at the end of its dark bar."""
+    file = TEX + f'interface/hud/{name}_hud_backdrop.png'; bar = Image.open(file).convert('RGBA'); bar.paste((0, 0, 0, 0), (33, 0, 45, 12))
+    bar.paste((0, 0, 0, 128), (33, 2, 36, 11)); bar.alpha_composite(icon, (33, 0)); bar.save(file, optimize=True)
 if __name__ == '__main__':
-    c = coin(); bar = Image.open(TEX + 'interface/hud/coin_hud_backdrop.png').convert('RGBA'); bar.paste(c, (33, 0), c); bar.save(TEX + 'interface/hud/coin_hud_backdrop.png', optimize=True); c.save(TEX + 'interface/icons/coin.png', optimize=True)
+    c = picture(COIN, COLOURS); counter('coin', c); counter('star', picture(STAR, STAR_COLOURS)); c.save(TEX + 'interface/icons/coin.png', optimize=True)
     chat = Image.new('RGBA', (9 * len(CHAT_COLOURS), 9))
     for n, colours in enumerate(CHAT_COLOURS):
         palette = dict(zip('Lmfeso', colours.split()), W='ffffff')
