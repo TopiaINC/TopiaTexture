@@ -37,24 +37,36 @@ def sky(im, box, ramp, seed=1, stars=14):
             v = (y - y0) / (y1 - y0 + 1) * len(f); k = int(v); p[x, y] = f[min(len(f) - 1, k + (v - k > .7 and (x + y) % 2))]
     for n in range(stars): x, y = x0 + int(W.h(seed, n, 1) * (x1 - x0)), y0 + int(W.h(seed, n, 2) * (y1 - y0) * .6); p[x, y] = mix(p[x, y], WHITE, .7)
 
-# the logo, small: the letters of the big one with strokes of 2 px
-LOGO = {'C': '.####### ######## ##...... ##...... ##...... ##...... ##...... ######## .#######', 'L': '##..... ##..... ##..... ##..... ##..... ##..... ##..... ####### #######',
-        'U': '##....## ##....## ##....## ##....## ##....## ##....## ##....## ######## .######.', 'B': '#######. ######## ##....## ##....## #######. ##....## ##....## ######## #######.',
-        'T': '######## ######## ...##... ...##... ...##... ...##... ...##... ...##... ...##...', 'P': '#######. ######## ##....## ##....## ######## #######. ##...... ##...... ##......',
-        'I': '## ## ## ## ## ## ## ## ##', 'A': '.######. ######## ##....## ##....## ######## ######## ##....## ##....## ##....##'}
-STAR = ['.....l.....', '....lyy....', '....lyy....', '...lyyyo...', 'llllyyyoooo', '.lyyyyyyyo.', '..lyyyyyo..', '..lyyyyyo..', '.lyyyoyyyo.', '.lyyo.ooyo.', '.oo.....oo.']
+# the logo, small (number 1 of Models/inventory_logo, 2027-01-02): every stroke is 3 thick, every letter 11 high, the walls under them 3, those of the star 2
+LOGO = dict(C='.####### ######## ######## ###..... ###..... ###..... ###..... ###..... ######## ######## .#######', L='###.... ###.... ###.... ###.... ###.... ###.... ###.... ###.... ####### ####### #######',
+ U='###..### ###..### ###..### ###..### ###..### ###..### ###..### ###..### ######## ######## .######.', B='#######. ######## ######## ###..### ######## ######## ######## ###..### ######## ######## #######.',
+ T='######### ######### ######### ...###... ...###... ...###... ...###... ...###... ...###... ...###... ...###...', P='#######. ######## ######## ###..### ###..### ######## ######## #######. ###..... ###..... ###.....',
+ I='### ### ### ### ### ### ### ### ### ### ###', A='.######. ######## ######## ###..### ###..### ######## ######## ######## ###..### ###..### ###..###')
+STAR = '......#...... ......#...... .....###..... .....###..... ############# .###########. ..#########.. ...#######... ...#######... ..#########.. ..####.####.. .###.....###.'.split()
+VIOLET, PINK = (cs('e2a4ff d486ff c668ff b64cff a632f8 9624ec'), cs('5a1a9c 3c0e70')), (cs('ffb0d8 ff90c4 ff70b0 ff529e ff388e f42480'), cs('a0185c 6e0c40'))
 def logo(im, x, y):
-    violet, pink = cs('e79bff cc72ff ab4ff6 8a35ea'), cs('ffb0e4 ff7ad0 ff4fb4 f0359c'); L = W.Layer(); star = None; letters = []
-    for ch in 'CLUBT*PIA':
-        if ch == '*': star = x; x += 11; continue
-        rows = LOGO[ch].split(); letters.append((ch, x, rows)); x += len(rows[0]) + 1
-    for d in (2, 1, 0):
-        for n, (ch, lx, rows) in enumerate(letters):
-            ramp, wall = (violet, c('4c1a9c')) if n < 4 else (pink, c('8c1258'))
-            for j, r in enumerate(rows):
-                for k, v in enumerate(r):
-                    if v == '#': L.px(lx + k, y + j + d, wall if d else WHITE if j == 0 else ramp[min(3, j * 4 // 9)])
-    W.put(im, L.ink(INK)); put(im, lambda L: L.rows(star, y - 1, STAR, I.GOLD)); return x
+    """Faces over their walls: a white line along the top, a light one on the left, and a dark outline around it all."""
+    px = {}; on = lambda rows, a, b: 0 <= b < len(rows) and 0 <= a < len(rows[0]) and rows[b][a] == '#'
+    for n, ch in enumerate('CLUBT*PIA'):
+        rows = STAR if ch == '*' else LOGO[ch].split(); cells = [(a, b) for b in range(len(rows)) for a in range(len(rows[0])) if on(rows, a, b)]
+        ramp, wall = VIOLET if n < 4 else PINK; top = y - (ch == '*')
+        for d in (1, 2) if ch == '*' else (1, 2, 3):
+            for a, b in cells: px.setdefault((x + a, top + b + d), c('a8540f') if ch == '*' else wall[d == 3])
+        for a, b in cells:
+            if ch == '*':
+                shade = not on(rows, a + 1, b) or a > 6 and not (on(rows, a + 1, b + 1) and on(rows, a, b + 1)); light = a <= 6 and not (on(rows, a - 1, b) and on(rows, a, b - 1))
+                col = c('fff0a4' if light else 'f09a22' if shade else 'ffcc3c')
+            else:
+                col = ramp[b * 6 // 11]
+                if not on(rows, a, b - 1) and (b < 2 or not on(rows, a, b - 2)): col = WHITE if b < 2 else mix(col, WHITE, .5)
+                elif a == 0 and b < 10: col = mix(col, WHITE, .4)
+            px[x + a, top + b] = col
+        x += len(rows[0]) + 1
+    p = im.load()
+    for a, b in px:
+        for i, j in ((1, 0), (-1, 0), (0, 1), (0, -1), (1, 1), (-1, 1)):
+            if (a + i, b + j) not in px: p[a + i, b + j] = c('1a0c2c')
+    for q, col in px.items(): p[q] = col
 
 def window():
     im = blank(); L = W.Layer()
@@ -86,7 +98,7 @@ def window():
     # our world, where the crafting grid was
     for y in range(7, 79):
         for x in range(77, 170): p[x, y] = DEEP
-    sky(im, (78, 8, 168, 25), '34207c 482ca0 6440c4', 3, 10); logo(im, 83, 11)
+    sky(im, (78, 8, 168, 25), '34207c 482ca0 6440c4', 3, 10); logo(im, 83, 10)
     sky(im, (78, 27, 168, 77), '34207c 5030a4 7844cc a85ce4 e084f0', 9, 18)
     q = blank()
     W.cloud(q, 92, 29, 0, W.DUSK); W.cloud(q, 128, 36, 1, W.DUSK)
