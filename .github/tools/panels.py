@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Ten block pictures of our own in place of Mineclub's: python3 .github/tools/panels.py. Slabs, stairs, trapdoors, carpet and glass sheets use the
+"""Ten block pictures of our own in place of Mineclub's, and the navy panel (origin unknown): python3 .github/tools/panels.py. Slabs, stairs, trapdoors, carpet and glass sheets use the
 same pictures. Chosen by the owner on 2027-01-01 from Clubtopia/Models/own_panels: fine grain without a visible pattern for the dark ones, clean
 plates for the light ones. All go on at their edges."""
 import json, math, random
@@ -45,6 +45,15 @@ def white():
         if edge(x, y) == 0 or (x in (1, 14) and y in (1, 14)): return 'b4b8c0'
         return 'f2f3f5' if y == 1 else 'c6cad1' if y == 14 else 'd6d9de' if y > 10 else 'dfe1e5'
     return make(fn)
+def navy():
+    """one plate per block, joint right and below, purple light along the top and left"""
+    def fn(x, y):
+        if x == 15 or y == 15: return '06060e'
+        if y == 0: return '1d1658' if 3 <= x <= 11 else '150f42'
+        if x == 0: return '110e33'
+        if y == 14 or x == 14: return '090d1c'
+        return '0e162c' if y < 6 else '0c1327'
+    return make(fn)
 def warning():
     def fn(x, y):
         h, w = y - 3, abs(x - 7.5)
@@ -68,7 +77,7 @@ def cracks(t):
 def glass(col, glint, body, rim): return make(lambda x, y: c(col, rim) if edge(x, y) == 0 else c(glint, 90) if (x, y) in ((2, 2), (3, 2), (2, 3)) else c(col, body))
 def all_():
     return {'night_floor': grain(8, '02050c', [('010409', 30), ('030711', 50), ('040916', 16)]), 'dark_weave': grain(17, '0a0b0f', [('07080b', 44), ('0e1014', 56), ('111318', 14)]),
-            'dark_speckle': grain(28, '11131b', [('0e1016', 44), ('151821', 52), ('1a1e2a', 16)]), 'carbon': carbon(), 'light_stripes': stripes(), 'white_panel': white(), 'warning': warning(),
+            'dark_speckle': grain(28, '11131b', [('0e1016', 44), ('151821', 52), ('1a1e2a', 16)]), 'carbon': carbon(), 'light_stripes': stripes(), 'white_panel': white(), 'navy_panel': navy(), 'warning': warning(),
             'glass_black': glass('17171c', '8f93a6', 54, 96), 'glass_purple': glass('4b1f86', 'b79af0', 100, 168)}
 if __name__ == '__main__':
     T = 'assets/clubtopia/textures/'
