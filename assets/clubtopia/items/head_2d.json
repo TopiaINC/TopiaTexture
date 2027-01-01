@@ -4,6 +4,6 @@
   "model": {
    "type": "minecraft:player_head"
   },
-  "base": "clubtopia:ui/head_2d"
+  "base": "clubtopia:item/interface/head_2d"
  }
 }
