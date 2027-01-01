@@ -16,7 +16,8 @@ import selector as S, games_wall as G
 C = G.C; W = S.W; c, cs, mix = S.c, S.cs, S.mix; INK, WHITE = S.INK, S.WHITE
 BW, BH = 216, 88
 S.FAT.update({'K': '##..### ##.###. #####.. ####... ####... #####.. ##.###. ##..###', ' ': '... ... ... ... ... ... ... ...',
-              'D': '######. ####### ##..### ##...## ##...## ##..### ####### ######.'})
+              'D': '######. ####### ##..### ##...## ##...## ##..### ####### ######.',
+              'B': '######. ####### ##...## ######. ######. ##...## ####### ######.', 'X': '##...## ###.### .#####. ..###.. ..###.. .#####. ###.### ##...##'})
 def new():
     S.BW, S.BH = C.BW, C.BH = BW, BH; G.BW = BW; C.F = None; W.W, W.H = 252, 180
     return Image.new('RGBA', (W.W, W.H))
@@ -51,6 +52,30 @@ def lasertag():
     G.target(im,102,64); G.laser(im,49,101,70,'ff4ca8',0); G.laser(im,115,163,70,'50dcfc',0)
     who(im,'astro',24,85,False,'point'); G.blaster(im,38,68,'ff4ca8'); who(im,'winter',188,85,True,'point'); G.blaster(im,164,68,'50dcfc',True)
     S.title(im,'LASER TAG',2,'ffffff ffd0f4 ff80d8 ff4cb0','6c0c5c a81c88',3,-28); return out(im)
+RUBY, LAPIS = ('7c1030', 'c8243c', 'f04858', 'ff9ca0'), ('1c2c94', '2c54d8', '4c84ff', 'a4ccff')
+def block(L, x, y, n, team):
+    """A block of a team's colour, n wide: a light edge on top, a dark one below, two stitches."""
+    k = [c(v) for v in team]
+    L.rect(x, y, x+n-1, y+n-1, k[2]); L.rect(x, y, x+n-1, y+1, k[3]); L.rect(x, y+n-2, x+n-1, y+n-1, k[1]); L.rect(x+n-1, y+2, x+n-1, y+n-1, k[1])
+    L.rect(x+3, y+4, x+5, y+4, k[1]); L.rect(x+n-6, y+n-5, x+n-4, y+n-5, k[1])
+def carried(im, x, y, n, team): C.draw(im, lambda L: block(L, x, y, n, team))
+def battlebox():
+    """Two teams and the 3 x 3 box both want to fill."""
+    im=new(); red=new(); S.sky(im,'0c1458 142484 1c38b0 2850d4 4478f0',9); S.sky(red,'480820 74102c a01c38 cc3048 ec5060',22)
+    S.hills(im,79,0,20,'14206c 1c309c 2c4ccc 8cb8ff',0); S.hills(red,79,0,20,'5c0c28 88183c b82c4c ff9cac',0)
+    p,q=im.load(),red.load()
+    for y in range(BH):
+        for x in range(BW):
+            if x<108+(44-y)//4: p[x,y]=q[x,y]                                                 # leans like the letters
+    L=W.Layer(); x0,y0=86,38; x1,y1=x0+42,y0+42                                              # blocks of 13 with 2 between them
+    L.rect(x0-5,y0-5,x1+5,y1+5,c('5a6488')); L.rect(x0-5,y0-5,x1+5,y0-4,c('c0cbe4')); L.rect(x0-5,y1+4,x1+5,y1+5,c('3a4466')); L.rect(x0-2,y0-2,x1+2,y1+2,c('140c34'))
+    for j,row in enumerate(('r.b','rbb','rrb')):
+        for i,v in enumerate(row):
+            if v!='.': block(L,x0+i*15,y0+j*15,13,RUBY if v=='r' else LAPIS)
+    W.put(im,L.ink(INK))
+    who(im,'party',22,86,False,'cheer'); carried(im,18,47,11,RUBY); who(im,'dj',60,86,False,'point')
+    who(im,'mage',156,86,True,'point'); who(im,'climber',194,86,True,'cheer'); carried(im,188,46,11,LAPIS)
+    S.title(im,'BATTLE BOX',2,'ffffff fff4ff e8d4ff c4a4ff','2c1060 5424a0',3,-29); return out(im)
 def soon1():
     im=new(); S.sky(im,'40041c 640828 900c3c b8144c e02c60',21); p=im.load()
     for y in range(BH):
@@ -133,7 +158,7 @@ def framed(pic, lit):
     if lit: d.rectangle((1, 1, w - 2, h - 2), fill=(166, 206, 222, 255)); d.rectangle((1, 1, w - 2, 3), fill=WHITE); d.rectangle((1, h - 4, w - 2, h - 2), fill=WHITE)
     else: d.rectangle((1, 1, w - 2, h - 2), fill=(74, 88, 120, 255)); d.rectangle((3, 3, w - 4, h - 4), fill=(38, 46, 78, 255))
     o.paste(pic, (4, 4)); return o
-ALL = dict(spawn=spawn, place=place, lasertag=lasertag, store=store, arcade=arcade, soon1=soon1, soon2=soon2, market=market)
+ALL = dict(spawn=spawn, place=place, lasertag=lasertag, battlebox=battlebox, store=store, arcade=arcade, soon1=soon1, soon2=soon2, market=market)
 def main():
     os.makedirs('assets/clubtopia/textures/font/selector', exist_ok=True); os.makedirs('assets/clubtopia/font/selector', exist_ok=True); sheets = []
     for name, draw in ALL.items():
@@ -144,7 +169,7 @@ def main():
         # An ascent of half the height minus 2 puts the middle of the picture on the point of the display.
         json.dump({'providers': [{'type': 'bitmap', 'file': f'clubtopia:font/selector/{name}.png', 'ascent': (BH + 8) // 2 - 2, 'height': BH + 8, 'chars': ['ab', 'cd']}]}, open(f'assets/clubtopia/font/selector/{name}.json', 'w'), indent=2)
     if len(sys.argv) > 1:
-        o = Image.new('RGB', (sheets[0].width * 2 + 20, (sheets[0].height + 10) * 4), (16, 16, 24))
+        o = Image.new('RGB', (sheets[0].width * 2 + 20, (sheets[0].height + 10) * ((len(sheets) + 1) // 2)), (16, 16, 24))
         for n, q in enumerate(sheets): o.paste(q, (n % 2 * (q.width + 20), n // 2 * (q.height + 10)))
         o.resize((o.width * 2, o.height * 2), 0).save(sys.argv[1])
 if __name__ == '__main__': main()
