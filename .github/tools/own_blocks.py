@@ -3,6 +3,7 @@
 stairs, carpet and trapdoors (waxed looks like unwaxed, so builders lose nothing), item models for glass. Textures are in
 assets/clubtopia/textures/block (see places.py). Writes models, block states, items and names here, and prints the entries for blocks.yml."""
 from places import block
+from star_blocks import names as star_names
 import json, os
 A = 'assets/'; C = A + 'clubtopia/'; V = A + 'minecraft/'
 CUBES = [('navy_panel', 'Navy Panel'), ('glow_panel', 'Glow Panel'), ('carbon', 'Carbon'), ('night_floor', 'Night Floor'), ('light_stripes', 'Light Stripes'),
@@ -37,8 +38,10 @@ for id, name in CUBES:
     if id == 'glow_panel': m['elements'] = [{'from': [0, 0, 0], 'to': [16, 16, 16], 'light_emission': 15, 'faces': {f: {'texture': '#all', 'cullface': f} for f in ('down', 'up', 'north', 'south', 'west', 'east')}}]
     put(f'{C}models/{block(id)}.json', m); note(id, name, id, light=id == 'glow_panel')
 for c, ways in STARS.items():
-    id = 'stars_' + c; put(f'{C}models/{block(id)}.json', {'parent': 'minecraft:block/template_glazed_terracotta', 'textures': {'pattern': tex(id), 'particle': tex(id)}})
-    for w in ways: note(id + ('_' + w if len(ways) > 1 else ''), f"Stars {c.replace('_', ' ').title()}" + (f' ({w.title()})' if len(ways) > 1 else ''), id, TURN[w])
+    id = 'stars_' + c   # pictures and models: star_blocks.py
+    for w in ways:
+        note(id + ('_' + w if len(ways) > 1 else ''), f"Stars {c.replace('_', ' ').title()}" + (f' ({w.title()})' if len(ways) > 1 else ''), id, TURN[w])
+        k = list(states)[-1]; states[k] = [{**turned(name, y=TURN[w]), 'weight': weight} for weight, name in star_names(c)]   # the game picks one by place
 put(f'{C}models/block/panels/smithing_top.json', {'parent': 'minecraft:block/cube_all', 'textures': {'all': 'minecraft:block/smithing_table_top'}}); note('smithing_top', 'Smithing Top', 'smithing_top')
 for g, border in GLASS.items():   # shown by displays over barriers: only top and bottom where sheets lie in the floor, all sides for single blocks
     f = {s: {'uv': [0, 0, 16, 16], 'texture': '#all'} for s in (('down', 'up', 'north', 'south', 'west', 'east') if border else ('down', 'up'))}
