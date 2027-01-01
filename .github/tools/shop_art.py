@@ -759,7 +759,7 @@ def connect_goods(im):
             x, y = 100 + 8 * c, 5 + 7 * r; col = {'.': '#122a66', 'r': '#ff5a5e', 'y': '#ffc83c'}[k]; rect(d, x + 1, y, x + 3, y + 4, col); rect(d, x, y + 1, x + 4, y + 3, col)
 im, d = window(''); im.save(TEX + 'social.png')
 im = Image.new('RGBA', (160, 71), BLACK); im.paste(party_scene(), (1, 1)); im.save(TEX + 'social_party.png')
-game_card(SKYBLUE, 130, False, tictactoe_goods).save(TEX + 'social_tictactoe.png'); game_card(GREY, 40, True, connect_goods).save(TEX + 'social_connect.png')
+game_card(SKYBLUE, 130, False, tictactoe_goods).save(TEX + 'social_tictactoe.png'); game_card(SKYBLUE, 40, False, connect_goods).save(TEX + 'social_connect.png')
 SOCIAL_COLOURS = {'blue': SKYBLUE, 'amber': AMBER, 'red': RED, 'grey': GREY, 'green': GREEN}
 def player_card(w, colours, right):
     """A coloured end for the head and a dark plate for the name."""
