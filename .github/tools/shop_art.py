@@ -709,6 +709,19 @@ def number_card(im, x0, y0, x1, y1, pal, icon):
     rect(d, x0 + 1, y0 + 1, x0 + 18, y0 + 1, pal[0]); rect(d, x0 + 1, y1 - 1, x0 + 18, y1 - 1, pal[3])
     rect(d, x0 + 20, y0 + 1, x1 - 1, y1 - 1, pal[3]); rect(d, x0 + 20, y0 + 1, x1 - 1, y0 + 1, pal[1]); rect(d, x0 + 21, y0 + 2, x1 - 2, y1 - 2, PLATE)
     im.alpha_composite(icon, (x0 + 4, y0 + (y1 - y0 - 11) // 2))
+# the worn badge in the upper right corner of the scene. The server lays three pictures on each other: a white square in the colour of the badge, the frame with
+# the light and the shade, and the badge itself (14 x 14, the same picture as in chat). Without a badge: a grey slot with the outline of the star person.
+im, d = new(16, 16); rect(d, 0, 0, 15, 15, WHITE); im.save(TEX + 'profile_badge_plate.png')
+def badge_frame(): im, d = new(18, 18); rect(d, 0, 0, 17, 17, BLACK); rect(d, 1, 1, 16, 16, (0, 0, 0, 0)); return im, d
+im, d = badge_frame(); dark, light = (0x14, 0x0c, 0x30), (255, 255, 255)
+rect(d, 1, 1, 16, 16, dark + (38,)); rect(d, 1, 1, 16, 1, light + (128,)); rect(d, 1, 2, 1, 16, light + (77,)); rect(d, 1, 16, 16, 16, dark + (128,)); rect(d, 16, 2, 16, 15, dark + (102,))
+im.save(TEX + 'profile_badge_frame.png')
+im, d = badge_frame(); rect(d, 1, 1, 16, 16, '#8b8b8b'); who = Image.open('assets/clubtopia/textures/cosmetics/badges/badges.png').convert('RGBA').crop((0, 0, 14, 14)).getchannel('A')
+inside = lambda x, y: 0 <= x < 14 and 0 <= y < 14 and who.getpixel((x, y)) > 0
+for y in range(14):
+    for x in range(14):
+        if inside(x, y): d.point((x + 2, y + 2), '#7c7c7c' if all(inside(x + a, y + b) for a, b in ((1, 0), (-1, 0), (0, 1), (0, -1))) else '#5c5c5c')
+im.save(TEX + 'profile_badge_none.png')
 clock, d = new(12, 12); L = W.Layer(); L.ball(5.5, 5.5, 4.6, 4.6, W.cs('c4d4e4 ffffff ffffff ffffff')); W.put(clock, L.ink(INKY)); d = ImageDraw.Draw(clock); d.line((5, 3, 5, 6), BLACK); d.line((5, 6, 8, 6), BLACK)
 heart, _ = new(12, 12); sprite(heart, 1, 1, ['.ooo..ooo.', 'orrrooRrro', 'orwrrrrrRo', 'orrrrrrrRo', 'orrrrrrrRo', '.orrrrrRo.', '..orrrRo..', '...orRo...', '....oo....'], {'o': BLACK, 'r': '#ff5a6e', 'R': '#c83058', 'w': '#ffd0d6'})
 im, d = window('MY PROFILE')
@@ -806,6 +819,10 @@ text_rows = [''.join(chars[i:i + COLS]) for i in range(0, len(chars), COLS)]
 # -- fonts. 19 is the ascent that puts a glyph's top edge on the panel's top edge
 SPACES = {chr(0xE000 + i): 2 ** i for i in range(9)} | {chr(0xE010 + i): -2 ** i for i in range(9)}
 def bitmap(f, y, h, *ch): return {'type': 'bitmap', 'file': f'clubtopia:interface/shop/{f}.png', 'ascent': 19 - y, 'height': h, 'chars': list(ch)}
+def badge_sheets(y):
+    """All badges in their real size, with the characters they have in chat."""
+    chat = json.load(open('assets/minecraft/font/default.json'))['providers']
+    return [p | {'ascent': 19 - y, 'height': 14} for p in chat if p.get('file') in ('clubtopia:cosmetics/badges/title_ico_tab.png', 'clubtopia:cosmetics/badges/badges.png')]
 def write(name, providers):
     json.dump({'providers': [{'type': 'space', 'advances': SPACES | {' ': 4}}] + providers}, open(FONT + name + '.json', 'w'), indent=2)
 write('shop', [bitmap('list_hats', 0, 133, '\uE100'), bitmap('list_items', 0, 133, '\uE105'), bitmap('list_titles', 0, 133, '\uE106'),
@@ -815,7 +832,8 @@ write('shop', [bitmap('list_hats', 0, 133, '\uE100'), bitmap('list_items', 0, 13
     bitmap('back', 114, 15, '\uE102'), bitmap('buy_off', 95, 16, '\uE104'),
     bitmap('market', 0, 133, '\uE140'), bitmap('phone', 0, 133, '\uE143'), bitmap('phone_servers', 0, 133, '\uE144'), bitmap('phone_staff', 0, 133, '\uE146'), bitmap('sell', 0, 133, '\uE141'), bitmap('sell_off', 113, 17, '\uE145')])
 write('shop_profile', [bitmap('profile_own', 0, 133, '\uE100'), *(bitmap('profile_view' + n, 0, 133, chr(0xE101 + i)) for i, n in enumerate(('', '_party', '_friend', '_friend_party'))),
-    *(bitmap(f'profile_own_{n}', 24, 71, chr(0xE110 + n)) for n in range(len(BACKGROUNDS))), *(bitmap(f'profile_view_{n}', 24, 89, chr(0xE120 + n)) for n in range(len(BACKGROUNDS)))])
+    *(bitmap(f'profile_own_{n}', 24, 71, chr(0xE110 + n)) for n in range(len(BACKGROUNDS))), *(bitmap(f'profile_view_{n}', 24, 89, chr(0xE120 + n)) for n in range(len(BACKGROUNDS))),
+    bitmap('profile_badge_frame', 25, 18, '\uE130'), bitmap('profile_badge_plate', 26, 16, '\uE131'), bitmap('profile_badge_none', 25, 18, '\uE132'), *badge_sheets(27)])
 write('shop_title', [bitmap('text_plain', 6, TALL, *text_rows)])
 SERVER_TOPS = (24, 60, 96)
 server_cards = [f'{size}_{n}' for size in ('wide', 'narrow') for n in [f'{k}_{t}' for k in SERVER_KINDS if size == 'narrow' or k == 'lobby' for t in ('on', 'here', 'off')] + ['more']]
