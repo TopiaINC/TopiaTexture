@@ -1,6 +1,8 @@
 {
   "pack": {
     "pack_format": 75,
+    "min_format": 75,
+    "max_format": 104,
     "description": [
       "",
       {
@@ -15,11 +17,16 @@
         "text": " /help",
         "color": "#00d0ff"
       }
-    ],
-    "supported_formats": {
-      "min_inclusive": 15,
-      "max_inclusive": 75
-    }
+    ]
+  },
+  "overlays": {
+    "entries": [
+      {
+        "directory": "v26_4",
+        "min_format": 104,
+        "max_format": 104
+      }
+    ]
   },
   "meta": {
     "game_version": "1.21.11"

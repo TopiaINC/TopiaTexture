@@ -246,7 +246,7 @@ def moving():
             for i, q in enumerate(frames): o.paste(q[k].crop((128 * h, 0, 128 * h + 128, 64)).convert('RGB'), (0, 64 * i))
             o.save(f'{A}textures/{item(n)}.png', optimize=True)
             json.dump({'animation': {'width': 128, 'height': 64, 'frametime': TICKS}}, open(f'{A}textures/{item(n)}.png.mcmeta', 'w'), indent=2)
-            json.dump({'textures': {'0': f'clubtopia:{item(n)}', 'particle': f'clubtopia:{item(n)}'}, 'elements': [{'from': [-8, 8, 0], 'to': [24, 8, 16], 'rotation': {'origin': [8, 8, 8], 'axis': 'x', 'angle': 40}, 'shade': False, 'light_emission': 15,
+            json.dump({'textures': {'0': f'clubtopia:{item(n)}', 'particle': f'clubtopia:{item(n)}'}, 'elements': [{'from': [-8, 8, 0], 'to': [24, 8, 16], 'rotation': {'origin': [8, 8, 8], 'axis': 'x', 'angle': 40}, 'shade': False, 'shade_direction_override': 'up', 'light_emission': 15,
                        'faces': {'up': {'uv': [0, 0, 16, 16], 'texture': '#0', 'tintindex': 0}}}]}, open(f'{A}models/{item(n)}.json', 'w'), indent=2)
             json.dump({'model': {'type': 'minecraft:model', 'model': f'clubtopia:{item(n)}', 'tints': [{'type': 'minecraft:constant', 'value': 0xFDFEFD}]}}, open(f'{A}items/{n}.json', 'w'), indent=2)
 def main():

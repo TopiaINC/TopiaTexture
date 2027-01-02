@@ -121,10 +121,10 @@ def picture(q, tiles, ticks, blend):
     o.quantize(255, dither=Image.Dither.NONE).convert('RGB').save(f'{A}textures/{block(q)}.png', optimize=True)
     if len(tiles) > 1: json.dump({'animation': {'frametime': ticks, 'interpolate': blend}}, open(f'{A}textures/{block(q)}.png.mcmeta', 'w'), indent=2)
 def write(q, tiles, ticks, blend, inst, note, d, top=None):
-    picture(q, tiles, ticks, blend); lit = {'shade': False, 'light_emission': 15} if top else {}
+    picture(q, tiles, ticks, blend); lit = {'shade': False, 'shade_direction_override': 'up', 'light_emission': 15} if top else {}
     side = {s: {'uv': [0, 0, 16, 16], 'texture': '#side', 'cullface': s} for s in ('north', 'south', 'east', 'west')}; end = {s: {'uv': [0, 0, 16, 16], 'texture': '#end', 'cullface': s} for s in ('up', 'down')}
     json.dump({'parent': 'minecraft:block/block', 'ambientocclusion': False, 'textures': {'particle': '#end', 'side': f'clubtopia:{block(q)}', 'end': top or 'minecraft:block/black_concrete'},
-               'elements': [{'from': [0, 0, 0], 'to': [16, 16, 16], 'shade': False, 'light_emission': 15, 'faces': side}, {'from': [0, 0, 0], 'to': [16, 16, 16], **lit, 'faces': end}]}, open(f'{A}models/{block(q)}.json', 'w'), indent=2)
+               'elements': [{'from': [0, 0, 0], 'to': [16, 16, 16], 'shade': False, 'shade_direction_override': 'up', 'light_emission': 15, 'faces': side}, {'from': [0, 0, 0], 'to': [16, 16, 16], **lit, 'faces': end}]}, open(f'{A}models/{block(q)}.json', 'w'), indent=2)
     json.dump({'model': {'type': 'minecraft:model', 'model': f'clubtopia:{block(q)}'}}, open(f'{A}items/{q}.json', 'w'), indent=2)
     d['variants'][f'instrument={inst},note={note},powered=true'] = {'model': f'clubtopia:{block(q)}'}
 def teleport_pad(d):
@@ -133,7 +133,7 @@ def teleport_pad(d):
         q, x, y = f'teleport_pad_{part}', i % 3 * 32, i // 3 * 32; picture(q, [o.crop((x, y, x + 32, y + 32)) for o in pics], 2, False)
         face = lambda s, t: {'uv': [0, 0, 16, 16], 'texture': t, 'cullface': s}
         json.dump({'parent': 'minecraft:block/block', 'ambientocclusion': False, 'textures': {'particle': f'clubtopia:{block(q)}', 'top': f'clubtopia:{block(q)}', 'side': black},
-                   'elements': [{'from': [0, 0, 0], 'to': [16, 16, 16], 'shade': False, 'light_emission': 15, 'faces': {'up': face('up', '#top')}},
+                   'elements': [{'from': [0, 0, 0], 'to': [16, 16, 16], 'shade': False, 'shade_direction_override': 'up', 'light_emission': 15, 'faces': {'up': face('up', '#top')}},
                                 {'from': [0, 0, 0], 'to': [16, 16, 16], 'faces': {s: face(s, '#side') for s in ('north', 'south', 'east', 'west', 'down')}}]}, open(f'{A}models/{block(q)}.json', 'w'), indent=2)
         json.dump({'model': {'type': 'minecraft:model', 'model': f'clubtopia:{block(q)}'}}, open(f'{A}items/{q}.json', 'w'), indent=2)
         d['variants'][f'instrument=didgeridoo,note={14 + i},powered=true'] = {'model': f'clubtopia:{block(q)}'}
@@ -150,7 +150,7 @@ def party(P, d, n=64, ticks=3):
         faces = {s: {'uv': [16, 0, 0, 16] if s in ('north', 'west') else [0, 0, 16, 16], 'texture': '#' + s, 'cullface': s} for s in ('north', 'south', 'east', 'west', 'up', 'down')}
         json.dump({'parent': 'minecraft:block/block', 'ambientocclusion': False,
                    'textures': {'particle': t(0, 0), 'north': t(x - z, wall), 'east': t(x - z, wall), 'south': t(x - z - 1, wall), 'west': t(x - z - 1, wall), 'up': t(x, z), 'down': t(x, 3 - z)},
-                   'elements': [{'from': [0, 0, 0], 'to': [16, 16, 16], 'shade': False, 'light_emission': 15, 'faces': faces}]}, open(f'{A}models/block/party_lights/{i}.json', 'w'), indent=2)
+                   'elements': [{'from': [0, 0, 0], 'to': [16, 16, 16], 'shade': False, 'shade_direction_override': 'up', 'light_emission': 15, 'faces': faces}]}, open(f'{A}models/block/party_lights/{i}.json', 'w'), indent=2)
         d['variants'][f"instrument={('pling', 'cow_bell', 'didgeridoo')[i // 25]},note={i % 25},powered=true"] = {'model': T + str(i)}
     json.dump({'model': {'type': 'minecraft:model', 'model': T + '0'}}, open(f'{A}items/party_lights.json', 'w'), indent=2)
 def main():

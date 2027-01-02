@@ -81,7 +81,7 @@ def middle():
 def model(name, w, h):
     """One flat piece on the wall. The item display stands in the middle, half a block in front of the wall, scale h, yaw 180."""
     m = lambda v: round(8 + v * 16 / h, 4)
-    return {'textures': {'0': f'clubtopia:{item(name)}', 'particle': f'clubtopia:{item(name)}'}, 'elements': [{'from': [m(-w / 2), 0, m(-.48)], 'to': [m(w / 2), 16, m(-.48)], 'shade': False, 'light_emission': 15, 'faces': {'south': {'uv': [0, 0, 16, 16], 'texture': '#0', 'tintindex': 0}}}]}
+    return {'textures': {'0': f'clubtopia:{item(name)}', 'particle': f'clubtopia:{item(name)}'}, 'elements': [{'from': [m(-w / 2), 0, m(-.48)], 'to': [m(w / 2), 16, m(-.48)], 'shade': False, 'shade_direction_override': 'up', 'light_emission': 15, 'faces': {'south': {'uv': [0, 0, 16, 16], 'texture': '#0', 'tintindex': 0}}}]}
 def main():
     pics = {'plant_wall_left': islands(True), 'plant_wall_middle': middle(), 'plant_wall_right': islands(False)}
     if len(sys.argv) > 1:

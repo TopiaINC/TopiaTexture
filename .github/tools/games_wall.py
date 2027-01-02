@@ -163,7 +163,7 @@ def model(name):
     KEEP, SIDES, TILES, X0, Y0, SW, PH, SH, N = layout(name)
     m = lambda p: [round(8 + (v - o) * 16 / SCALE, 4) for v, o in zip(p, POS)]
     uv = lambda x0, y0, x1, y1: [round(v * 16 / s, 4) for v, s in zip((x0, y0, x1, y1), (SW, SH, SW, SH))]
-    el = []; add = lambda lo, hi, face, q: el.append({'from': m(lo), 'to': m(hi), 'shade': False, 'light_emission': 15, 'faces': {face: {'uv': q, 'texture': '#0', 'tintindex': 0}}})
+    el = []; add = lambda lo, hi, face, q: el.append({'from': m(lo), 'to': m(hi), 'shade': False, 'shade_direction_override': 'up', 'light_emission': 15, 'faces': {face: {'uv': q, 'texture': '#0', 'tintindex': 0}}})
     for r in range(7):
         for k in range(11):
             d = 44 if name.endswith('round') else DEEP[r][k]             # the corners of the round are stairs: the back wall shows through their steps

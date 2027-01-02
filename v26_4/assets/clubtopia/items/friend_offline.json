@@ -1,0 +1,24 @@
+{
+  "model": {
+    "type": "minecraft:composite",
+    "models": [
+      {
+        "type": "minecraft:special",
+        "model": {
+          "type": "minecraft:player_head"
+        },
+        "base": "clubtopia:item/interface/head_2d",
+        "transformation": {
+          "left_rotation": [1.0, 0.0, 0.0, 0.0],
+          "right_rotation": [0.0, 0.0, 0.0, 1.0],
+          "scale": [1.0, 1.0, 1.0],
+          "translation": [0.5, 0.0, 0.5]
+        }
+      },
+      {
+        "type": "minecraft:model",
+        "model": "clubtopia:item/interface/friend_offline"
+      }
+    ]
+  }
+}
