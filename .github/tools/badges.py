@@ -136,4 +136,20 @@ def main():
                 if x == 4 or row[x + 1] != '#': cells.putpixel((n * 6 + x + 1, y + 1), (184, 184, 184, 255))
     for n, w in ((26, 6), (27, 3), (28, 2)): cells.paste((255, 255, 255, 255), (n * 6, 0, n * 6 + w, 7))      # a space, the left and the right end
     letters.save(TITLES + 'title_letters.png', optimize=True); cells.save(TITLES + 'title_cells.png', optimize=True)
-if __name__ == '__main__': main()
+def popup():
+    """What comes up on the screen when somebody puts a badge on (font badge_popup, BadgePopup in TopiaCore): the badge, big, sparkles around it and the name under
+    it. It is the title of the game, which draws every pixel of a font four times as big. The sparkles have half that size: 60 x 32, shown 16 high."""
+    rays, hearts = Image.new('RGBA', (60, 32)), Image.new('RGBA', (60, 32)); white = (255, 255, 255, 255)
+    for x, y, r in ((7, 8, 2), (51, 6, 2), (11, 24, 1), (48, 23, 1)):
+        for k in range(1, r + 1):
+            for q in ((x + k, y), (x - k, y), (x, y + k), (x, y - k)): rays.putpixel(q, white)
+        hearts.putpixel((x, y), white)
+    for im in (rays, hearts):                                         # nearly invisible corners: the game measures how wide a picture is, and both must be 60
+        im.putpixel((59, 0), (255, 255, 255, 1))
+    sheet = Image.new('RGBA', (60, 64)); sheet.paste(rays, (0, 0)); sheet.paste(hearts, (0, 32)); sheet.save(SHEETS + 'popup_sparkles.png', optimize=True)
+    spaces = {chr(0xE000 + i): 2 ** i for i in range(9)} | {chr(0xE010 + i): -2 ** i for i in range(9)} | {' ': 4}
+    chat = [p for p in json.load(open('assets/minecraft/font/default.json'))['providers'] if p.get('file') in ('clubtopia:cosmetics/badges/title_ico_tab.png', 'clubtopia:cosmetics/badges/badges.png')]; assert len(chat) == 2
+    json.dump(dict(providers=[dict(type='space', advances=spaces), *(p | dict(ascent=1, height=14) for p in chat),
+        dict(type='bitmap', file='clubtopia:cosmetics/badges/popup_sparkles.png', ascent=2, height=16, chars=['\ue100', '\ue101']),
+        dict(type='bitmap', file='clubtopia:interface/titles/title_letters.png', ascent=-15, height=7, chars=[''.join(sorted(FONT))])]), open('assets/clubtopia/font/badge_popup.json', 'w'), indent=2)
+if __name__ == '__main__': main(); popup()
