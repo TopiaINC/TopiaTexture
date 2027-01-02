@@ -1,0 +1,18 @@
+{
+  "model": {
+    "type": "minecraft:composite",
+    "models": [
+      {
+        "type": "minecraft:special",
+        "model": {
+          "type": "minecraft:player_head"
+        },
+        "base": "clubtopia:item/interface/head_2d"
+      },
+      {
+        "type": "minecraft:model",
+        "model": "clubtopia:item/interface/friend_online"
+      }
+    ]
+  }
+}

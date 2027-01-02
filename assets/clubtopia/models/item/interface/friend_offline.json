@@ -1,0 +1,16 @@
+{
+  "parent": "minecraft:item/generated",
+  "gui_light": "front",
+  "textures": {
+    "layer0": "clubtopia:item/interface/friend_offline"
+  },
+  "display": {
+    "gui": {
+      "translation": [
+        0,
+        0,
+        40
+      ]
+    }
+  }
+}

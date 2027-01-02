@@ -1,0 +1,136 @@
+{
+  "providers": [
+    {
+      "type": "space",
+      "advances": {
+        "\ue000": 1,
+        "\ue001": 2,
+        "\ue002": 4,
+        "\ue003": 8,
+        "\ue004": 16,
+        "\ue005": 32,
+        "\ue006": 64,
+        "\ue007": 128,
+        "\ue008": 256,
+        "\ue010": -1,
+        "\ue011": -2,
+        "\ue012": -4,
+        "\ue013": -8,
+        "\ue014": -16,
+        "\ue015": -32,
+        "\ue016": -64,
+        "\ue017": -128,
+        "\ue018": -256,
+        " ": 4
+      }
+    },
+    {
+      "type": "bitmap",
+      "file": "clubtopia:interface/shop/friends_grid.png",
+      "ascent": -23,
+      "height": 71,
+      "chars": [
+        "\ue100"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "clubtopia:interface/shop/friends_empty.png",
+      "ascent": -23,
+      "height": 71,
+      "chars": [
+        "\ue101"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "clubtopia:interface/shop/friends_request.png",
+      "ascent": -23,
+      "height": 17,
+      "chars": [
+        "\ue110"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "clubtopia:interface/shop/friends_request.png",
+      "ascent": -41,
+      "height": 17,
+      "chars": [
+        "\ue111"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "clubtopia:interface/shop/friends_request.png",
+      "ascent": -59,
+      "height": 17,
+      "chars": [
+        "\ue112"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "clubtopia:interface/shop/friends_request.png",
+      "ascent": -77,
+      "height": 17,
+      "chars": [
+        "\ue113"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "clubtopia:interface/shop/friends_left_off.png",
+      "ascent": -95,
+      "height": 16,
+      "chars": [
+        "\ue120"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "clubtopia:interface/shop/friends_left_on.png",
+      "ascent": -95,
+      "height": 16,
+      "chars": [
+        "\ue121"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "clubtopia:interface/shop/friends_right_off.png",
+      "ascent": -95,
+      "height": 16,
+      "chars": [
+        "\ue122"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "clubtopia:interface/shop/friends_right_on.png",
+      "ascent": -95,
+      "height": 16,
+      "chars": [
+        "\ue123"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "clubtopia:interface/shop/friends_plate.png",
+      "ascent": -95,
+      "height": 16,
+      "chars": [
+        "\ue124"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "clubtopia:interface/shop/friends_count.png",
+      "ascent": -2,
+      "height": 10,
+      "chars": [
+        "\ue130\ue131\ue132\ue133\ue134\ue135\ue136\ue137\ue138\ue139"
+      ]
+    }
+  ]
+}

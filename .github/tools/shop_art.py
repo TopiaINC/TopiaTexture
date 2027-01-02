@@ -801,6 +801,39 @@ for i in range(7): d.point((3 - abs(3 - i), i), STEEL_L)
 im.save(TEX + 'settings_more.png')
 im, d = new(160, 17); rect(d, 0, 0, 159, 16, BLACK); rect(d, 1, 1, 158, 15, PLATE); rect(d, 1, 15, 158, 15, NAVY_D); im.save(TEX + 'social_plate.png')
 
+# the friends menu (font shop_friends, FriendsMenu in TopiaCore). Tabs are the social buttons. Row 1 to 4: nine friends each, or one request; row 5: the arrows
+im, d = new(160, 71)
+for r in range(4):
+    for c in range(9): rect(d, 18 * c, 18 * r, 18 * c + 15, 18 * r + 15, PLATE); rect(d, 18 * c, 18 * r, 18 * c + 15, 18 * r, NAVY_D)
+im.save(TEX + 'friends_grid.png')
+def friends_sign(im, x, y, points, low):
+    d = ImageDraw.Draw(im)
+    for col, down in ((low, 1), (WHITE, 0)):
+        for a, b in points: rect(d, x + a, y + b + down, x + a + 1, y + b + down, col)
+im, d = new(160, 17); rect(d, 0, 0, 123, 16, BLACK); rect(d, 1, 1, 122, 15, PLATE); rect(d, 1, 15, 122, 15, NAVY_D); rect(d, 16, 0, 17, 16, BLACK)
+tile(im, 124, 0, 141, 16, RED, 3); friends_sign(im, 129, 4, [(i, i) for i in range(7)] + [(6 - i, i) for i in range(7)], RED[3])
+tile(im, 142, 0, 159, 16, GREEN, 3); friends_sign(im, 146, 4, ((0, 3), (1, 4), (2, 5), (3, 6), (4, 5), (5, 4), (6, 3), (7, 2), (8, 1)), GREEN[3]); im.save(TEX + 'friends_request.png')
+for side, x, way in (('left', 16, 1), ('right', 19, -1)):
+    for state, colours in (('on', SKYBLUE), ('off', GREY)):
+        im, d = new(36, 16); tile(im, 0, 0, 35, 15, colours, 3)
+        for i in range(4): rect(d, x + way * i, 7 - i, x + way * i, 7 + i, WHITE)
+        im.save(TEX + f'friends_{side}_{state}.png')
+im, d = new(88, 16); rect(d, 0, 0, 87, 15, BLACK); rect(d, 1, 1, 86, 14, PLATE); im.save(TEX + 'friends_plate.png')
+im = sky(158, 69, 190); ringed(im, 18, 14, 6, FIRE); ringed(im, 141, 16, 5, OCEAN); platform(im, 22, 135, 57, BERRY, 5, (40, 118), 69)      # when the page is empty
+player(im, 34, 56, 'phones', ((17, 27), (12, 28), (10, 31)), ((27, 27), (32, 23), (35, 16)), STAND); player(im, 76, 56, 'keeper', ((17, 27), (12, 28), (10, 31)), ((27, 27), (32, 23), (35, 16)), STAND, True); im.alpha_composite(heart, (73, 22))
+frame = Image.new('RGBA', (160, 71), BLACK); frame.paste(im.crop((0, 0, 158, 69)), (1, 1)); frame.save(TEX + 'friends_empty.png')
+COUNTS = [str(n) for n in range(1, 10)] + ['9+']                     # how many requests wait, in red over the corner of the tab; all end at the right edge
+im, _ = new(18 * len(COUNTS), 10)
+for n, t in enumerate(COUNTS):
+    d = ImageDraw.Draw(im); x1 = 18 * n + 17; x0 = x1 - width(t) - 5; rect(d, x0, 0, x1, 9, BLACK); rect(d, x0 + 1, 1, x1 - 1, 8, RED[1]); text(im, x0 + 3, 2, t, WHITE)
+im.save(TEX + 'friends_count.png')
+# the dot on a friend's head, online or not: an item of its own on top of the head (items/friend_*.json)
+for state, col in (('online', GREEN[1]), ('offline', STEEL)):
+    im, d = new(16, 16); rect(d, 10, 10, 15, 15, BLACK); rect(d, 11, 11, 14, 14, col); im.save(f'assets/clubtopia/textures/item/interface/friend_{state}.png')
+    json.dump({'parent': 'minecraft:item/generated', 'gui_light': 'front', 'textures': {'layer0': f'clubtopia:item/interface/friend_{state}'}, 'display': {'gui': {'translation': [0, 0, 40]}}}, open(f'assets/clubtopia/models/item/interface/friend_{state}.json', 'w'), indent=2)
+    flat = json.load(open('assets/clubtopia/items/head_2d.json'))['model']
+    json.dump({'model': {'type': 'minecraft:composite', 'models': [flat, {'type': 'minecraft:model', 'model': f'clubtopia:item/interface/friend_{state}'}]}}, open(f'assets/clubtopia/items/friend_{state}.json', 'w'), indent=2)
+
 # -- text sheet: white, tinted by the component's colour, with a see-through shadow that suits any tile
 chars = list(GLYPHS); COLS = 8
 while len(chars) % COLS: chars.append('\0')
@@ -835,6 +868,8 @@ write('shop_profile', [bitmap('profile_own', 0, 133, '\uE100'), *(bitmap('profil
     *(bitmap(f'profile_own_{n}', 24, 71, chr(0xE110 + n)) for n in range(len(BACKGROUNDS))), *(bitmap(f'profile_view_{n}', 24, 89, chr(0xE120 + n)) for n in range(len(BACKGROUNDS))),
     bitmap('profile_badge_frame', 25, 18, '\uE130'), bitmap('profile_badge_plate', 26, 16, '\uE131'), bitmap('profile_badge_none', 25, 18, '\uE132'), *badge_sheets(27)])
 write('shop_title', [bitmap('text_plain', 6, TALL, *text_rows)])
+write('shop_friends', [bitmap('friends_grid', 42, 71, '\uE100'), bitmap('friends_empty', 42, 71, '\uE101'), *(bitmap('friends_request', 42 + 18 * r, 17, chr(0xE110 + r)) for r in range(4)),
+    *(bitmap(f'friends_{n}', 114, 16, chr(0xE120 + i)) for i, n in enumerate(('left_off', 'left_on', 'right_off', 'right_on', 'plate'))), bitmap('friends_count', 21, 10, ''.join(chr(0xE130 + n) for n in range(len(COUNTS))))])
 SERVER_TOPS = (24, 60, 96)
 server_cards = [f'{size}_{n}' for size in ('wide', 'narrow') for n in [f'{k}_{t}' for k in SERVER_KINDS if size == 'narrow' or k == 'lobby' for t in ('on', 'here', 'off')] + ['more']]
 write('shop_servers', [bitmap('servers', 0, 133, '\uE100'), bitmap('servers_staff', 0, 133, '\uE101')]
